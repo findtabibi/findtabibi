@@ -117,6 +117,29 @@ def address_line(rec):
     return (rec.get('addr_ar') or rec.get('addr_display') or '').strip()
 
 
+def qualifier_notes(rec):
+    """Short caveats that keep a field from reading as registry-confirmed when it is not.
+
+    A record can carry a specialty that came from a published page or from the directory
+    owner while the syndicate registry records a different one, and hours or a phone that
+    only the owner supplied. The card in the app shows these; the generated page has to
+    show them too, because that page is what a search result lands on.
+    """
+    notes = []
+    if (rec.get('spec_pub') or '').strip():
+        notes.append('التخصص كما نشره المصدر: %s' % esc(rec['spec_pub'].strip()))
+    if (rec.get('registry_spec') or '').strip():
+        line = 'التخصص المسجل في النقابة: %s' % esc(rec['registry_spec'].strip())
+        if (rec.get('registry_name') or '').strip():
+            line += ' · الاسم في السجل: %s' % esc(rec['registry_name'].strip())
+        notes.append(line)
+    if (rec.get('hours_text') or '').strip() and rec.get('owner_hours'):
+        notes.append('المواعيد من صاحب الدليل، مش منشورة')
+    if (rec.get('phone_source') or '').strip():
+        notes.append('التليفون من: %s' % esc(rec['phone_source'].strip()))
+    return notes
+
+
 def card(rec, date_ar):
     name = esc(rec.get('name_ar') or '')
     addr = esc(address_line(rec))
@@ -126,6 +149,8 @@ def card(rec, date_ar):
         parts.append('<span class="ad">الطبيب: %s</span>' % doctor)
     if addr:
         parts.append('<span class="ad">%s</span>' % addr)
+    for note in qualifier_notes(rec):
+        parts.append('<span class="ad" style="display:block;color:#ffcc3d;margin-top:4px">%s</span>' % note)
     parts.append('<span class="meta">%s</span>' % source_line(rec, date_ar))
     query = ' '.join(x for x in (name, addr, esc(rec.get('gov_ar') or '')) if x)
     parts.append('<a class="ad" href="https://www.google.com/maps/search/?api=1&query=%s"'
