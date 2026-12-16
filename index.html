@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FindTabibi — دليل العيادات الخاصة في مصر</title>
-<meta name="description" content="ابحث عن عيادة خاصة في محافظات مصر — بالمنطقة والتخصص: العنوان، المنطقة، ونوع العيادة، ببيانات متحققة من سجل نقابة أطباء مصر.">
+<meta name="description" content="دليل عيادات خاصة في محافظات مصر — بالمنطقة والتخصص. الاسم والعنوان مأخوذان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر، مع تاريخ آخر تحديث.">
 <link rel="canonical" href="https://findtabibi.github.io/findtabibi/">
 <meta property="og:title" content="FindTabibi — دليل العيادات الخاصة في مصر">
-<meta property="og:description" content="بيانات متحققة من سجل نقابة أطباء مصر. ابحث بالمنطقة والتخصص.">
+<meta property="og:description" content="دليل عيادات خاصة في محافظات مصر. بيانات من سجل المنشآت الطبية المنشور بنقابة أطباء مصر، مع تاريخ آخر تحديث.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d63b0'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -141,6 +141,7 @@ body[dir=ltr] .arealinks a{margin:0 8px 0 0}
 @media(min-width:760px){.footgrid{grid-template-columns:1.5fr 1fr 1fr}}
 .footcol b{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}
 .footcol p{margin:0 0 6px;font-size:12px;color:var(--muted);line-height:1.7}
+.footlinks a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--line)}
 .footline{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line-2);padding:12px 0 30px;color:var(--muted);font-size:11.5px;flex-wrap:wrap}
 
 .motion .reveal{opacity:0;transform:translateY(12px)}
@@ -217,7 +218,7 @@ body[dir=ltr] .rtl-flip{transform:none}
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="badge"><i></i><span id="badgeTxt">بيانات متحققة من سجل نقابة أطباء مصر</span></div>
+      <div class="badge"><i></i><span id="badgeTxt">بيانات مأخوذة من سجل المنشآت الطبية المنشور بنقابة أطباء مصر</span></div>
       <h1 id="h1">دوّر على عيادة خاصة قريبة منك</h1>
       <p class="hero-sub" id="sub">دليل عيادات خاصة في محافظات مصر — بالمنطقة والتخصص، من سجل نقابة أطباء مصر ومصادر منشورة.</p>
       <div class="searchbar">
@@ -244,7 +245,7 @@ body[dir=ltr] .rtl-flip{transform:none}
   </section>
 
   <section class="wrap band reveal">
-    <div class="sec-head"><h2 id="resHead">عيادات متحققة</h2><span class="count" id="count"></span></div>
+    <div class="sec-head"><h2 id="resHead">عيادات في الدليل</h2><span class="count" id="count"></span></div>
     <div class="empty" id="empty" hidden></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -265,7 +266,7 @@ body[dir=ltr] .rtl-flip{transform:none}
   </section>
 
   <section class="note wrap reveal">
-    <h2 id="noteTitle">إيه اللي متحقق وإيه اللي لسه</h2>
+    <h2 id="noteTitle">إيه اللي في السجل وإيه اللي لسه</h2>
     <ul id="noteList"></ul>
   </section>
 </main>
@@ -274,7 +275,7 @@ body[dir=ltr] .rtl-flip{transform:none}
   <div class="wrap footgrid">
     <div class="footcol">
       <b>FindTabibi</b>
-      <p id="foot1">FindTabibi — دليل عيادات خاصة في مصر. كل سجل مبني على بيانات سجل المنشآت الطبية بنقابة أطباء مصر، ومتحقق بتاريخ موضح على كل نتيجة.</p>
+      <p id="foot1">FindTabibi — دليل عيادات خاصة في مصر. الدليل مستقل، وغير تابع لنقابة أطباء مصر ولا لوزارة الصحة ولا لأي محافظة، وغير معتمد منهم.</p>
     </div>
     <div class="footcol">
       <b id="footSourceH">المصدر</b>
@@ -287,7 +288,11 @@ body[dir=ltr] .rtl-flip{transform:none}
       <p><a href="https://wa.me/201211422324" target="_blank" rel="noopener" id="footWa">كلّمنا على واتساب</a></p>
     </div>
   </div>
-  <div class="wrap footline"><span>© 2026 FindTabibi</span><span id="footNote">مفيش أي بيانات مكتوبة بالتخمين.</span></div>
+  <div class="wrap footline">
+    <span>© 2026 FindTabibi</span>
+    <span class="footlinks"><a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">الخصوصية</a> · <a href="#" id="footRemove">شيل بيانات عيادتي</a></span>
+    <span id="footNote">مفيش أي بيانات مكتوبة بالتخمين.</span>
+  </div>
 </footer>
 
 
@@ -298,9 +303,9 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
 (function(){
   const T = {
     ar: {
-      tagline:"دليل عيادات خاصة متحققة",
+      tagline:"دليل عيادات خاصة في مصر",
       h1:"دوّر على عيادة خاصة قريبة منك",
-      sub:"دليل عيادات خاصة من سجل المنشآت الطبية بنقابة أطباء مصر، في محافظات مصر — البيانات متحققة، والتاريخ مكتوب على كل نتيجة.",
+      sub:"دليل عيادات خاصة في محافظات مصر. الاسم والعنوان مأخوذان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر، وتاريخ آخر تحديث مكتوب على كل نتيجة.",
       ph:"اكتب اسم العيادة أو المنطقة… مثل: جلدية مدينة نصر",
       allGov:"كل المحافظات", allArea:"كل المناطق", allCat:"كل التخصصات", govCG:"القاهرة والجيزة",
       publishedBadge:"من مصدر منشور — يحتاج تأكيد",
@@ -312,36 +317,37 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       geoNeed:"ترتيب حسب المسافة محتاج إذن الموقع.",
       geoOnly:"مرتب بالأقرب لمنطقتك — المسافة الدقيقة معروفة لـ {{n}} عيادة هنا.",
       backAll:"رجوع للدليل كله",
+      removeLink:"شيل بيانات عيادتي",
       alsoRegistry:"ومسجلة كذلك في سجل النقابة",
       publishedNote:"بيانات من مصدر منشور، مش من سجل النقابة، ومحتاجة تأكيد",
       allClinics:"كل العيادات في النطاق", knownNote:"منها {{k}} عيادة بتخصص مذكور في السجل، والباقي تخصصه غير مذكور.",
-      nearest:"الأقرب الأول", count:"عيادة متحققة",
+      nearest:"الأقرب الأول", count:"عيادة في الدليل",
       countOf:"من إجمالي {{total}} في الدليل",
-      verified:"متحقق", on:"في", source:"المصدر",
+      verified:"مأخوذ من السجل المنشور", on:"بتاريخ", source:"المصدر",
       directions:"الاتجاهات على الخريطة", call:"اتصال", page:"صفحة العيادة الرسمية", location:"الموقع",
       gsearch:"ابحث عن العيادة على جوجل",
       noPhone:"الرقم لسه متحققش", fix:"استلم عيادتك على واتساب", doctor:"الطبيب",
       hoursUnknown:"المواعيد مش متحققة", price:"الكشف",
       claimedOn:"بيانات مقدمة من العيادة في", selfReported:"مش متحقق منها من طرفنا لسه",
-      badge:"بيانات متحققة من سجل نقابة أطباء مصر",
+      badge:"بيانات مأخوذة من سجل المنشآت الطبية المنشور بنقابة أطباء مصر",
       guideTitle:"دليل الموقع",
-      guide:[["إيه FindTabibi","دليل عيادات خاصة في محافظات مصر، عربي وإنجليزي، بلا إعلانات."],
-             ["البيانات متحققة","كل عيادة مأخوذة من سجل المنشآت الطبية بنقابة أطباء مصر، وتاريخ التحقق مكتوب على كل نتيجة."],
+      guide:[["إيه FindTabibi","دليل عيادات خاصة في محافظات مصر، عربي وإنجليزي، بلا إعلانات. الدليل مستقل: غير تابع لنقابة أطباء مصر ولا لوزارة الصحة ولا لأي محافظة، وغير معتمد منهم."],
+             ["من أين تأتي البيانات","الاسم والعنوان مأخوذان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر، وتاريخ آخر تحديث مكتوب على كل نتيجة. الدليل مستقل، وغير تابع للنقابة ولا معتمد منها."],
              ["إزاي تدوّر","اكتب اسم العيادة أو الطبيب، أو اختار المحافظة والمنطقة والتخصص، أو رتّب بالأقرب."],
              ["استلام العيادة","لو العيادة بتاعتك، اضغط «استلم عيادتك» على الكارت وابعتلنا على واتساب."]],
-      catHead:"التخصصات", resHead:"عيادات متحققة", areasHead:"دوّر بالمنطقة",
+      catHead:"التخصصات", resHead:"عيادات في الدليل", areasHead:"دوّر بالمنطقة",
       claimHead:"عيادتك مش موجودة؟", claimSub:"ابعتلنا اسم العيادة والمنطقة على واتساب، وهنراجع السجل ونضيفها.", claimBtn:"كلّمنا على واتساب",
       catPeds:"أطفال", catDerm:"جلدية", catInternal:"باطنة", catAll:"كل التخصصات",
-      heroMeta:"{{n}} عيادة متحققة · {{a}} منطقة · {{g}}",
+      heroMeta:"{{n}} عيادة في الدليل · {{a}} منطقة · {{g}}",
       footSourceH:"المصدر", footClaimH:"استلام العيادة", footNote:"مفيش أي بيانات مكتوبة بالتخمين.",
       emptyTitle:"مفيش نتيجة لـ «{{q}}»",
       emptyBody:"مفيش عيادة بالاسم ده في الدليل. دي أقرب العيادات {{where}} — ولو العيادة اللي بتدور عليها ناقصة، ابعتلنا اسمها.",
       emptyWa:"ابعتلنا اسم العيادة على واتساب",
       whereArea:"في {{area}}", whereGov:"في {{gov}}", whereAll:"في محافظات مصر",
       empty:"مفيش نتايج بالبحث ده.", more:"اعرض المزيد",
-      noteTitle:"إيه اللي متحقق وإيه اللي لسه",
+      noteTitle:"إيه اللي في السجل وإيه اللي لسه",
       notes:[
-        "الاسم والعنوان ونوع المنشأة: من سجل المنشآت الطبية الرسمي بنقابة أطباء مصر، متحقق بتاريخ {{d}}.",
+        "الاسم والعنوان ونوع المنشأة: مأخوذة من سجل المنشآت الطبية المنشور بنقابة أطباء مصر، بتاريخ {{d}}.",
         "المنطقة: مستخرجة من نص العنوان، فممكن تكون تقريبية لو العنوان مكتوب بشكل مختلف.",
         "المسافة تقديرية على مستوى المنطقة، مش موقع العيادة بالظبط.",
         "التليفون والمواعيد وسعر الكشف: لسه مش متحققة، عشان كده مش ظاهرة.",
@@ -350,8 +356,8 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
         "زر «ابحث عن العيادة على جوجل» بيفتح بحث بنفس الاسم والعنوان المسجل، عشان تشوف أي نتايج تانية بنفسك.",
         "مفيش أي بيانات هنا مكتوبة بالتخمين."
       ],
-      foot1:"FindTabibi — دليل عيادات خاصة في مصر.",
-      foot2:"كل نتيجة مبنية على سجل المنشآت الطبية بنقابة أطباء مصر، والتاريخ مكتوب عليها. لو لقيت غلط، اضغط «صحّح البيانات».",
+      foot1:"FindTabibi — دليل عيادات خاصة في مصر. الدليل مستقل، وغير تابع لنقابة أطباء مصر ولا لوزارة الصحة ولا لأي محافظة، وغير معتمد منهم.",
+      foot2:"الاسم والعنوان مأخوذان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر، مع تاريخ آخر تحديث. لو لقيت غلط، اضغط «صحّح البيانات».",
       foot3:"الأرقام والمواعيد بتتضاف بعد التحقق منها — مش بنكتبها من عندنا.",
       mTitle:"استلم عيادتك", mLabelName:"اسمك", mLabelRole:"دورك في العيادة (طبيب / مدير / مسؤول الحجز)",
       mLabelPhone:"تليفون العيادة", mLabelPage:"صفحة العيادة على فيسبوك أو موقعها (اختياري)",
@@ -360,7 +366,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       mSub:"لو العيادة دي عيادتك، ابعتلنا التليفون والمواعيد وسعر الكشف، وهنعرضهم على السجل باسم العيادة وتاريخ الإرسال."
     },
     en: {
-      tagline:"Verified private clinics",
+      tagline:"Private clinics across Egypt",
       h1:"Find a private clinic near you",
       sub:"Private clinics drawn from the Egyptian Medical Syndicate's facility registry, across Egypt's governorates — each result carries its verification date.",
       ph:"Search a clinic or area…",
@@ -374,34 +380,35 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       geoNeed:"Sorting by distance needs your location.",
       geoOnly:"Sorted by nearest to you — exact distance known for {{n}} clinics here.",
       backAll:"Back to the whole directory",
+      removeLink:"Remove my clinic",
       alsoRegistry:"also in the syndicate registry",
       publishedNote:"Published-source data, not the syndicate registry; unconfirmed",
       allClinics:"All clinics in scope", knownNote:"{{k}} of them have a specialty stated in the registry; the rest do not.",
-      nearest:"Nearest first", count:"verified clinics",
+      nearest:"Nearest first", count:"clinics in the directory",
       countOf:"of {{total}} in the directory",
-      verified:"Verified", on:"on", source:"Source",
+      verified:"From the published registry", on:"dated", source:"Source",
       directions:"Directions", call:"Call", page:"Clinic's official page", location:"Location",
       gsearch:"Search this clinic on Google",
       noPhone:"Phone not verified yet", fix:"Claim your clinic on WhatsApp", doctor:"Doctor",
       hoursUnknown:"Hours not verified", price:"Fee",
       claimedOn:"Supplied by the clinic on", selfReported:"not independently checked yet",
-      badge:"Verified against the Egyptian Medical Syndicate registry",
+      badge:"Taken from the Medical Syndicate's published facility registry",
       guideTitle:"Site guide",
-      guide:[["What FindTabibi is","A directory of private clinics across Egypt, in Arabic and English, with no ads."],
+      guide:[["What FindTabibi is","A directory of private clinics across Egypt, in Arabic and English, with no ads. It is independent: not affiliated with, endorsed by or approved by the Medical Syndicate, the Ministry of Health or any governorate."],
              ["Where the data comes from","Every clinic comes from the Medical Syndicate's facility registry, and each result carries its verification date."],
              ["How to search","Type a clinic or doctor name, or pick governorate, area and specialty, or sort by nearest."],
              ["Claiming a clinic","If the clinic is yours, tap Claim on the card and message us on WhatsApp."]],
-      catHead:"Specialties", resHead:"Verified clinics", areasHead:"Browse by area",
+      catHead:"Specialties", resHead:"Clinics in the directory", areasHead:"Browse by area",
       claimHead:"Clinic not listed?", claimSub:"Send us the clinic name and area on WhatsApp and we will check the registry.", claimBtn:"Message us on WhatsApp",
       catPeds:"Pediatrics", catDerm:"Dermatology", catInternal:"Internal medicine", catAll:"All specialties",
-      heroMeta:"{{n}} verified clinics · {{a}} areas · {{g}}",
+      heroMeta:"{{n}} clinics in the directory · {{a}} areas · {{g}}",
       footSourceH:"Source", footClaimH:"Claim a clinic", footNote:"Nothing here is written from guesswork.",
       emptyTitle:"Nothing matched “{{q}}”",
       emptyBody:"No clinic in the directory has that name. These are the nearest clinics {{where}} — if the clinic you want is missing, send us its name.",
       emptyWa:"Send us the clinic name on WhatsApp",
       whereArea:"in {{area}}", whereGov:"in {{gov}}", whereAll:"across Egypt",
       empty:"No matches.", more:"Show more",
-      noteTitle:"What is verified and what is not",
+      noteTitle:"What comes from the registry and what does not",
       notes:[
         "Name, address and facility type come from the Egyptian Medical Syndicate's official facility registry, verified on {{d}}.",
         "Area is derived from the address text, so it can be approximate when the address is written differently.",
@@ -413,7 +420,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
         "Nothing here is filled in by guesswork."
       ],
       foot1:"FindTabibi — a directory of private clinics in Egypt.",
-      foot2:"Each result is built from the Egyptian Medical Syndicate facility registry, with its verification date shown. Spotted an error? Use “Fix this listing”.",
+      foot2:"Name and address are taken from the Medical Syndicate's published facility registry, with the last-updated date shown. Spotted an error? Use “Fix this listing”.",
       foot3:"Phone numbers and hours are added only after verification — never guessed.",
       mTitle:"Claim your clinic", mLabelName:"Your name", mLabelRole:"Your role (doctor / manager / reception)",
       mLabelPhone:"Clinic phone", mLabelPage:"Clinic Facebook page or website (optional)",
@@ -587,8 +594,8 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       </div>
       ${(r.phones||[]).some(p=>phoneInfo(p).adj) ? `<div class="phnote">${esc(t.asPublished)}: ${(r.phones||[]).filter(p=>phoneInfo(p).adj).map(p=>esc(p)).join(" · ")}</div>` : ""}
       ${r.imported
-        ? `<div class="verify verify-src"><span class="dot"></span>${esc(r.source_note || t.publishedNote)}${r.merged ? " · " + esc(t.alsoRegistry) : ""}</div>`
-        : `<div class="verify"><span class="dot"></span>${esc(t.verified)} ${esc(t.on)} ${esc(dt)} · <a href="${r.source}" target="_blank" rel="noopener">${esc(t.source)}</a></div>`}
+        ? `<div class="verify verify-src"><span class="dot"></span>${esc(r.source_note || t.publishedNote)}${r.merged ? " · " + esc(t.alsoRegistry) : ""} · <a href="${removeHref(r.name_ar)}" target="_blank" rel="noopener">${esc(t.removeLink)}</a></div>`
+        : `<div class="verify"><span class="dot"></span>${esc(t.verified)} ${esc(t.on)} ${esc(dt)} · <a href="${r.source}" target="_blank" rel="noopener">${esc(t.source)}</a> · <a href="${removeHref(r.name_ar)}" target="_blank" rel="noopener">${esc(t.removeLink)}</a></div>`}
     </article>`;
   }
 
@@ -730,6 +737,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
   $("fCat").addEventListener("change", e=>{ state.cat=e.target.value; state.shown=24; render(); });
   $("sortBtn").addEventListener("click", ()=>{ state.nearest=!state.nearest; render(); });
 
+  const removeHref = name => "https://wa.me/201211422324?text=" + encodeURIComponent("طلب إزالة بيانات عيادة من FindTabibi" + (name ? ": " + name : ""));
   const permalink = id => location.origin + location.pathname.replace(/index\.html$/, "") + "?clinic=" + encodeURIComponent(id);
   const recordById = id => (DATA.records || []).filter(r=>r.id===id)[0] || null;
 
@@ -794,6 +802,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
     }
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
+  if($("footRemove")) $("footRemove").addEventListener("click", e=>{ e.preventDefault(); window.open(removeHref(""), "_blank", "noopener"); });
   $("menuBtn").addEventListener("click", openDrawer);
   $("drawerClose").addEventListener("click", closeDrawer);
   $("drawer").addEventListener("click", e=>{ if(e.target.id==="drawer") closeDrawer(); });
