@@ -2,7 +2,7 @@
  "generated": "2026-12-16",
  "gov": "assiut",
  "markaz": "ديروط",
- "note": "Per-village counts for the 43 Dairut villages from the Wikipedia category «قرى ديروط», matched against area_ar and address text. The town of ديروط is separate: 42 records.",
+ "note": "Per-village counts for the 43 Dairut villages, matched against area_ar and address text with word boundaries so a name like ساويرس is not read as the village ساو. The town of ديروط is separate: 42 records.",
  "villages": [
   {
    "village": "أبو الهدر",
