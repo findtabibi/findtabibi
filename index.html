@@ -20,10 +20,10 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:15px}
+body{font-family:"FT Sans","Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;font-size:15px}
 body[dir=ltr]{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 a{color:var(--blue)}
-h1,h2,h3{letter-spacing:-.2px}
+h1,h2,h3{letter-spacing:0;font-family:"FT Naskh","Segoe UI","Noto Naskh Arabic",Georgia,serif;font-weight:500}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:20;background:rgba(10,17,32,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:12px;height:60px}
@@ -35,9 +35,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,17,32,.93);backdrop-f
 .lang{border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
 .lang:hover{border-color:var(--gold);color:var(--gold);background:var(--card-2)}
 .hero{padding:26px 0 4px}
-.hero h1{font-size:clamp(22px,4.6vw,32px);line-height:1.32;margin:0 0 8px;font-weight:700;color:var(--ink)}
+.hero h1{font-size:clamp(26px,6.4vw,44px);line-height:1.22;margin:0 0 10px;font-weight:500;color:var(--ink);max-width:22ch}
 .hero p{margin:0 0 16px;color:var(--muted);font-size:14.5px;max-width:62ch}
-.badge{display:inline-flex;align-items:center;gap:7px;background:var(--tint);color:var(--gold);border:1px solid #2b3a55;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:600;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:10.5px;font-weight:600;margin-bottom:16px}
+body[dir=ltr] .badge{text-transform:uppercase;letter-spacing:.14em}
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
 .searchbar{position:relative}
 .searchbar input{width:100%;height:50px;padding:0 44px 0 16px;border:1px solid var(--line);border-radius:14px;font-size:15.5px;background:var(--card);outline:none;font-family:inherit;color:var(--ink);transition:.15s}
@@ -60,7 +61,7 @@ select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255
 @media(min-width:820px){.grid{grid-template-columns:1fr 1fr;gap:14px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:.16s}
 .card:hover{box-shadow:var(--shadow-2);border-color:#33456a;transform:translateY(-1px)}
-.card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;color:var(--ink)}
+.card h3{margin:0;font-size:17.5px;line-height:1.4;font-weight:500;color:var(--ink)}
 .doc{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#a9c9ff;background:rgba(99,164,255,.14);border-radius:8px;padding:3px 8px;align-self:flex-start}
 .doc b{font-weight:700}
 .wanum{font-size:11.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -99,9 +100,9 @@ body[dir=ltr] .arealinks a{margin:0 8px 0 0}
 
 .band{padding:26px 0 6px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.sec-head h2{font-size:16.5px;margin:0;color:var(--ink);font-weight:700}
+.sec-head h2{font-size:19px;margin:0;color:var(--ink);font-weight:500}
 .hero{padding:34px 0 16px;background:linear-gradient(180deg,#0d1729 0%,var(--bg) 100%);border-bottom:1px solid var(--line-2)}
-.hero-sub{margin:0 0 16px;color:var(--muted);font-size:14.5px;max-width:62ch}
+.hero-sub{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.8;max-width:34ch}
 .hero-meta{color:var(--muted);font-size:12px;margin:12px 0 0}
 .catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:760px){.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -146,6 +147,9 @@ select,.searchbar input,.btn,.cat,.sortbtn{transition:background-color .18s ease
 }
 .rtl-flip{transform:scaleX(-1)}
 body[dir=ltr] .rtl-flip{transform:none}
+</style>
+<style>@font-face{font-family:"FT Naskh";src:url("fonts/naskh.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"FT Sans";src:url("fonts/plex.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
 </style>
 </head>
 <script>document.documentElement.classList.add("motion")</script>
