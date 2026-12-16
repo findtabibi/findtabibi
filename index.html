@@ -74,9 +74,9 @@ select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255
 .addr{display:flex;gap:7px;color:var(--muted);font-size:13px;line-height:1.55}
 .hrsbox{align-items:flex-start}
 .hrs{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
-.hrow{display:flex;gap:8px;justify-content:space-between;white-space:nowrap}
-.hd{color:var(--ink-2);font-weight:600}
-.ht{direction:ltr;unicode-bidi:isolate;text-align:left;font-variant-numeric:tabular-nums}
+.drow{display:flex;gap:10px;justify-content:space-between;white-space:nowrap;line-height:1.9}
+.dname{color:var(--ink-2);font-weight:600}
+.dtime{direction:ltr;unicode-bidi:isolate;text-align:left;font-variant-numeric:tabular-nums}
 .addr svg{flex:0 0 auto;margin-top:3px;opacity:.55}
 .verify{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ok);border-top:1px solid var(--line-2);padding-top:9px;margin-top:auto}
 .verify .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto}
@@ -589,7 +589,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
           const i = row.indexOf(": ");
           const d = i > 0 ? row.slice(0, i) : row;
           const v = i > 0 ? row.slice(i + 2) : "";
-          return `<span class="hrow"><span class="hd">${esc(d)}</span><span class="ht" dir="ltr">${esc(v)}</span></span>`;
+          return `<span class="drow"><span class="dname">${esc(d)}</span><span class="dtime" dir="ltr">${esc(v)}</span></span>`;
         }).join("")}</span>
       </div>`
         : `<div class="addr" style="font-size:12.5px">
