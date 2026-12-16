@@ -100,6 +100,17 @@ def fill(template, tokens):
     return out
 
 
+def count_phrase(rows):
+    """'3 عيادات خاصة ومستشفى' — clinics first, hospitals named separately."""
+    clinics = sum(1 for r in rows if (r.get('spec') or '') != 'hospital')
+    hospitals = len(rows) - clinics
+    if not hospitals:
+        return '%d عيادة خاصة' % clinics
+    if not clinics:
+        return '%d مستشفى' % hospitals
+    return '%d عيادة خاصة و%d مستشفى' % (clinics, hospitals)
+
+
 def source_line(rec, date_ar):
     """The one line that credits where a record came from.
 
@@ -181,9 +192,12 @@ def main():
     govs = [{'code': code, 'ar': gov_meta[code][0], 'en': gov_meta[code][1], 'n': gov_counts[code]}
             for code in gov_order() if code in gov_meta]
 
-    by_spec = Counter(r.get('spec') or 'unknown' for r in records)
+    # hospitals are a separate category: never folded into clinic counts
+    clinic_recs = [r for r in records if (r.get('spec') or '') != 'hospital']
+    hospital_recs = [r for r in records if (r.get('spec') or '') == 'hospital']
+    by_spec = Counter(r.get('spec') or 'unknown' for r in clinic_recs)
     stats_rich = OrderedDict()
-    stats_rich['total'] = len(records)
+    stats_rich['total'] = len(clinic_recs)
     stats_rich['by_spec'] = OrderedDict((k, by_spec.get(k, 0)) for k in specs)
     stats_rich['cairo'] = gov_counts.get('cairo', 0)
     stats_rich['giza'] = gov_counts.get('giza', 0)
@@ -197,9 +211,11 @@ def main():
         key = (r['gov'], area)
         area_order.setdefault(key, []).append(r)
     stats_rich['areas'] = len(area_order)
-    stats_rich['phones'] = sum(1 for r in records if r.get('phones'))
+    stats_rich['phones'] = sum(1 for r in clinic_recs if r.get('phones'))
+    stats_rich['hospitals'] = len(hospital_recs)
 
-    stats_pub = OrderedDict([('total', len(records)), ('verified_at', verified_at)])
+    stats_pub = OrderedDict([('total', len(records)), ('verified_at', verified_at),
+                             ('hospitals', len(hospital_recs))])
 
     # ---------------- data files ----------------
     write('data-all.json', jdump(OrderedDict([
@@ -237,17 +253,25 @@ def main():
             groups.append('<li style="background:none;border:0;padding:6px 2px 0">'
                           '<b style="font-size:14px">%s (%d)</b></li>' % (label, len(spec_recs)))
             groups.extend(card(r, date_ar) for r in spec_recs)
+        clinics_n = sum(1 for r in rows if (r.get('spec') or '') != 'hospital')
+        hosp_n = len(rows) - clinics_n
+        if hosp_n and not clinics_n:
+            heading = 'مستشفى في %s' % area
+        elif hosp_n:
+            heading = 'عيادات ومستشفيات في %s' % area
+        else:
+            heading = 'عيادات خاصة في %s' % area
         page = fill(read_tpl('page_area.html'), {
-            'TITLE': 'عيادات خاصة في %s — %s | FindTabibi' % (area, gov_ar),
-            'DESC': '%d عيادة خاصة في %s (%s) بعناوينها وتخصصاتها، مأخوذة من سجل المنشآت '
-                    'الطبية المنشور بنقابة أطباء مصر.' % (n, area, gov_ar),
+            'TITLE': '%s — %s | FindTabibi' % (heading, gov_ar),
+            'DESC': '%s في %s (%s) بعناوينها وتخصصاتها، مأخوذة من سجل المنشآت '
+                    'الطبية المنشور بنقابة أطباء مصر.' % (count_phrase(rows), area, gov_ar),
             'CANON': '%s/areas/%s-%s.html' % (BASE, gov, stem),
             'CRUMB': '<a href="../">FindTabibi</a> › %s › %s' % (gov_ar, area),
-            'H1': 'عيادات خاصة في %s' % area,
-            'LEAD': '%d عيادة خاصة في %s — الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة '
+            'H1': heading,
+            'LEAD': '%s في %s — الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة '
                     'أطباء مصر، ومن مصادر منشورة أخرى (بيانات مستشفيات جامعية وأدلة عيادات '
                     'وروابط خرائط أرسلها صاحب الدليل)، بتاريخ %s. كل عيادة مكتوب تحتها مصدرها.'
-                    % (n, gov_ar, date_ar),
+                    % (count_phrase(rows), gov_ar, date_ar),
             'CARDS': ''.join(groups),
             'FOOTER': 'الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر ومن مصادر '
                       'منشورة أخرى، وكل عيادة مكتوب تحتها مصدرها. التليفون والمواعيد لسه مش '
@@ -259,7 +283,8 @@ def main():
     for g in govs:
         code, gov_ar, n = g['code'], g['ar'], g['n']
         sub = [r for r in records if r['gov'] == code]
-        gov_spec = Counter(r.get('spec') or 'unknown' for r in sub)
+        gov_spec = Counter(r.get('spec') or 'unknown' for r in sub
+                           if (r.get('spec') or '') != 'hospital')
         spec_rows = ''.join(
             '<tr><th>%s</th><td>%d</td></tr>' % (specs[k][0], gov_spec.get(k, 0))
             for k in specs if gov_spec.get(k, 0))
@@ -268,6 +293,12 @@ def main():
         for i, r in enumerate(sub):
             first_seen.setdefault((r.get('area_ar') or UNSPECIFIED).strip(), i)
         gov_areas.sort(key=lambda t: (-t[1], first_seen.get(t[0], 0)))
+        gov_hosp = [r for r in sub if (r.get('spec') or '') == 'hospital']
+        hospitals_html = ''
+        if gov_hosp:
+            names = ' · '.join(esc(r.get('name_ar') or '') for r in gov_hosp)
+            hospitals_html = ('<h2>المستشفيات في %s</h2>\n<p class="lead">%d مستشفى من سجل '
+                              'المنشآت الطبية: %s</p>\n' % (gov_ar, len(gov_hosp), names))
         chips = ' '.join('<a class="chip" href="../areas/%s-%s.html">%s <b>%d</b></a>'
                          % (code, slug(area), area, cnt) for area, cnt, _ in gov_areas)
         page = fill(read_tpl('page_gov.html'), {
@@ -282,6 +313,7 @@ def main():
             'SPECHEAD': 'التخصصات في %s' % gov_ar,
             'SPECROWS': spec_rows,
             'CHIPS': chips,
+            'HOSPITALS': hospitals_html,
             'FOOTER': 'الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر. التليفون '
                       'والمواعيد لسه مش متحققة، عشان كده مش مكتوبة.',
         })

@@ -677,13 +677,14 @@ const DATA = {{DATA}};
   function buildCats(){
     const t=T[lang];
     const counts = {};
-    let total=0;
-    DATA.records.forEach(r=>{ if(!inGov(r)) return; total++; counts[r.spec]=(counts[r.spec]||0)+1; });
+    let total=0, hosp=0;
+    DATA.records.forEach(r=>{ if(!inGov(r)) return; if(r.spec==="hospital"){hosp++; return;} total++; counts[r.spec]=(counts[r.spec]||0)+1; });
     const top = Object.keys(counts).filter(k=>k!=="unknown").sort((a,b)=>counts[b]-counts[a]).slice(0,6)
       .map(k=>[k, (SPECS[k]||[k,k])[lang==="ar"?0:1]]);
-    const items = top;
+    // hospitals are their own category: a separate tile, never inside the clinic counts
+    const items = hosp ? [["hospital", (SPECS["hospital"]||["مستشفيات","Hospitals"])[lang==="ar"?0:1]]].concat(top) : top;
     $("catGrid").innerHTML = items.map(([k,label])=>{
-      const n = k==="all" ? total : (counts[k]||0);
+      const n = k==="all" ? total : (k==="hospital" ? hosp : (counts[k]||0));
       const on = (k==="all" ? state.cat==="all" : state.cat===k);
       return `<button type="button" class="cat${on?" on":""}" data-cat="${k}"><span class="catn">${n}</span><span class="catl">${esc(label)}</span></button>`;
     }).join("");
