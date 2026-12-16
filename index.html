@@ -819,7 +819,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     if(_g){ state.gov = _g; }
     state.only = _clinic;
     const bar = $("onlyBar");
-    bar.innerHTML = '<a href="' + location.pathname + '">' + esc(t.backAll) + '</a>';
+    bar.innerHTML = '<a href="' + location.pathname + '">' + esc((T[lang]||T.ar).backAll) + '</a>';
     bar.hidden = false;
     _loadGov(); render();
   }
