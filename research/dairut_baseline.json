@@ -24,7 +24,7 @@
    "village": "أمشول",
    "records": 2,
    "hospitals": 0,
-   "doctor": 0,
+   "doctor": 1,
    "phone": 0,
    "fee": 0
   },
@@ -152,7 +152,7 @@
    "village": "دشلوط",
    "records": 3,
    "hospitals": 0,
-   "doctor": 1,
+   "doctor": 2,
    "phone": 0,
    "fee": 0
   },
@@ -160,7 +160,7 @@
    "village": "ديروط الشريف",
    "records": 13,
    "hospitals": 0,
-   "doctor": 11,
+   "doctor": 12,
    "phone": 5,
    "fee": 0
   },
@@ -200,7 +200,7 @@
    "village": "صنبو",
    "records": 8,
    "hospitals": 0,
-   "doctor": 4,
+   "doctor": 6,
    "phone": 2,
    "fee": 0
   },
@@ -352,7 +352,7 @@
  "totals": {
   "clinics": 31,
   "hospitals": 1,
-  "with_doctor": 17,
+  "with_doctor": 22,
   "with_phone": 7,
   "with_fee": 0
  },

@@ -37,6 +37,7 @@ def main():
 
     sys.path.insert(0, HERE)
     from dairut_report import mentions
+    from doctor_name import derive_doctor
 
     with open(os.path.join(HERE, 'dairut_villages.json'), encoding='utf-8') as fh:
         villages = json.load(fh)['villages']
@@ -70,7 +71,7 @@ def main():
             'area_ar': village, 'area_en': village,
             'lat': 27.1809, 'lng': 31.1837, 'exact_area': True,
             'cat': 'general', 'spec': 'hospital' if is_hosp else 'unknown',
-            'doctor_ar': None, 'degree': None, 'phones': [], 'hours': None,
+            'doctor_ar': derive_doctor(name), 'degree': None, 'phones': [], 'hours': None,
             'price': None, 'photos': [], 'hours_text': None, 'owner_hours': False,
             'registry_spec': None, 'registry_name': None, 'fee_text': None,
             'imported': False, 'owner_added': False, 'source_name': None,
