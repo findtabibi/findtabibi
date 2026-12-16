@@ -518,6 +518,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
         <span>${esc(r.addr_ar)}</span>
       </div>
+      ${r.alt_addr ? `<div class="altaddr">${esc(t.publishedAddr)}: ${esc(r.alt_addr)}</div>` : ""}
       <div class="addr" style="font-size:12.5px">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         <span>${esc(r.hours_text || t.hoursUnknown)}</span>
@@ -531,7 +532,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
         <a class="btn wa" href="${waHref(r)}" target="_blank" rel="noopener">${esc(t.fix)}</a>
       </div>
       ${r.imported
-        ? `<div class="verify verify-src"><span class="dot"></span>${esc(t.publishedNote)}${r.source_name ? " · " + esc(r.source_name) : ""}${r.source_note ? " — " + esc(r.source_note) : ""}${r.merged ? " · " + esc(t.alsoRegistry) : ""}</div>`
+        ? `<div class="verify verify-src"><span class="dot"></span>${esc(r.source_note || t.publishedNote)}${r.merged ? " · " + esc(t.alsoRegistry) : ""}</div>`
         : `<div class="verify"><span class="dot"></span>${esc(t.verified)} ${esc(t.on)} ${esc(dt)} · <a href="${r.source}" target="_blank" rel="noopener">${esc(t.source)}</a></div>`}
     </article>`;
   }
