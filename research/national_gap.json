@@ -1,0 +1,191 @@
+[
+ {
+  "gov": "cairo",
+  "gov_ar": "القاهرة",
+  "queries": 2,
+  "seen": 18,
+  "new": 0
+ },
+ {
+  "gov": "giza",
+  "gov_ar": "الجيزة",
+  "queries": 2,
+  "seen": 20,
+  "new": 0
+ },
+ {
+  "gov": "alex",
+  "gov_ar": "الإسكندرية",
+  "queries": 2,
+  "seen": 0,
+  "new": 0
+ },
+ {
+  "gov": "dakahlia",
+  "gov_ar": "الدقهلية",
+  "queries": 2,
+  "seen": 18,
+  "new": 18
+ },
+ {
+  "gov": "redsea",
+  "gov_ar": "البحر الأحمر",
+  "queries": 2,
+  "seen": 0,
+  "new": 0
+ },
+ {
+  "gov": "beheira",
+  "gov_ar": "البحيرة",
+  "queries": 2,
+  "seen": 19,
+  "new": 19
+ },
+ {
+  "gov": "fayoum",
+  "gov_ar": "الفيوم",
+  "queries": 2,
+  "seen": 18,
+  "new": 17
+ },
+ {
+  "gov": "gharbia",
+  "gov_ar": "الغربية",
+  "queries": 2,
+  "seen": 19,
+  "new": 0
+ },
+ {
+  "gov": "ismailia",
+  "gov_ar": "الإسماعيلية",
+  "queries": 2,
+  "seen": 0,
+  "new": 0
+ },
+ {
+  "gov": "menoufia",
+  "gov_ar": "المنوفية",
+  "queries": 2,
+  "seen": 19,
+  "new": 19
+ },
+ {
+  "gov": "minya",
+  "gov_ar": "المنيا",
+  "queries": 2,
+  "seen": 22,
+  "new": 22
+ },
+ {
+  "gov": "qalyubia",
+  "gov_ar": "القليوبية",
+  "queries": 2,
+  "seen": 19,
+  "new": 19
+ },
+ {
+  "gov": "newvalley",
+  "gov_ar": "الوادي الجديد",
+  "queries": 2,
+  "seen": 18,
+  "new": 18
+ },
+ {
+  "gov": "suez",
+  "gov_ar": "السويس",
+  "queries": 2,
+  "seen": 20,
+  "new": 20
+ },
+ {
+  "gov": "aswan",
+  "gov_ar": "أسوان",
+  "queries": 2,
+  "seen": 0,
+  "new": 0
+ },
+ {
+  "gov": "assiut",
+  "gov_ar": "أسيوط",
+  "queries": 2,
+  "seen": 0,
+  "new": 0
+ },
+ {
+  "gov": "benisuef",
+  "gov_ar": "بني سويف",
+  "queries": 2,
+  "seen": 16,
+  "new": 16
+ },
+ {
+  "gov": "portsaid",
+  "gov_ar": "بورسعيد",
+  "queries": 2,
+  "seen": 18,
+  "new": 18
+ },
+ {
+  "gov": "damietta",
+  "gov_ar": "دمياط",
+  "queries": 2,
+  "seen": 19,
+  "new": 19
+ },
+ {
+  "gov": "sharqia",
+  "gov_ar": "الشرقية",
+  "queries": 2,
+  "seen": 19,
+  "new": 19
+ },
+ {
+  "gov": "southsinai",
+  "gov_ar": "جنوب سيناء",
+  "queries": 2,
+  "seen": 21,
+  "new": 21
+ },
+ {
+  "gov": "kafrelsheikh",
+  "gov_ar": "كفر الشيخ",
+  "queries": 2,
+  "seen": 20,
+  "new": 20
+ },
+ {
+  "gov": "matrouh",
+  "gov_ar": "مطروح",
+  "queries": 2,
+  "seen": 20,
+  "new": 20
+ },
+ {
+  "gov": "luxor",
+  "gov_ar": "الأقصر",
+  "queries": 2,
+  "seen": 20,
+  "new": 19
+ },
+ {
+  "gov": "qena",
+  "gov_ar": "قنا",
+  "queries": 2,
+  "seen": 21,
+  "new": 20
+ },
+ {
+  "gov": "northsinai",
+  "gov_ar": "شمال سيناء",
+  "queries": 2,
+  "seen": 20,
+  "new": 20
+ },
+ {
+  "gov": "sohag",
+  "gov_ar": "سوهاج",
+  "queries": 2,
+  "seen": 20,
+  "new": 20
+ }
+]
