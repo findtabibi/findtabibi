@@ -51,9 +51,11 @@ def village_rows(records, villages):
                     continue
                 seen.add(r['id'])
                 hit.append(r)
+        hosp = sum(1 for r in hit if (r.get('spec') or '') == 'hospital')
         rows.append({
             'village': v,
-            'records': len(hit),
+            'records': len(hit) - hosp,
+            'hospitals': hosp,
             'doctor': sum(1 for r in hit if (r.get('doctor_ar') or '').strip()),
             'phone': sum(1 for r in hit if r.get('phones')),
             'fee': sum(1 for r in hit if r.get('price') or r.get('fee_text')),
@@ -69,8 +71,9 @@ def main():
     rows = village_rows(records, villages)
     for r in rows:
         if r['records']:
-            print('%-28s %3d  doctor %2d  phone %2d  fee %d'
-                  % (r['village'], r['records'], r['doctor'], r['phone'], r['fee']))
+            extra = '  hospital %d' % r['hospitals'] if r.get('hospitals') else ''
+            print('%-28s %3d  doctor %2d  phone %2d  fee %d%s'
+                  % (r['village'], r['records'], r['doctor'], r['phone'], r['fee'], extra))
     empty = [r['village'] for r in rows if not r['records']]
     print('\n%d of %d villages hold nothing' % (len(empty), len(rows)))
     print(' · '.join(empty))

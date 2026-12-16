@@ -1,12 +1,13 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "gov": "assiut",
  "markaz": "ديروط",
- "note": "Per-village counts for the 43 Dairut villages, matched against area_ar and address text with word boundaries. The town of ديروط is separate and holds 43 records.",
+ "note": "Per-village counts for the 43 Dairut villages. Clinics and hospitals are counted separately. The town of ديروط is not a village and holds 43 clinics.",
  "villages": [
   {
    "village": "أبو الهدر",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -14,6 +15,7 @@
   {
    "village": "أبو كريم",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -21,6 +23,7 @@
   {
    "village": "أمشول",
    "records": 1,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -28,6 +31,7 @@
   {
    "village": "الحوطا الشرقية",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -35,6 +39,7 @@
   {
    "village": "الحوطا الغربية",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -42,6 +47,7 @@
   {
    "village": "الرياض",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -49,6 +55,7 @@
   {
    "village": "الشراقوة",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -56,6 +63,7 @@
   {
    "village": "المحمودية",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -63,6 +71,7 @@
   {
    "village": "المطاوعة",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -70,6 +79,7 @@
   {
    "village": "المناشي",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -77,6 +87,7 @@
   {
    "village": "المندرة بحري",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -84,6 +95,7 @@
   {
    "village": "النهاية",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -91,6 +103,7 @@
   {
    "village": "بانوب ظهر الجمل",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -98,6 +111,7 @@
   {
    "village": "باويط",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -105,6 +119,7 @@
   {
    "village": "ببلاو",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -112,6 +127,7 @@
   {
    "village": "بني يحيى بحري",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -119,6 +135,7 @@
   {
    "village": "جرف سرحان",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -126,6 +143,7 @@
   {
    "village": "خارفة",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -133,6 +151,7 @@
   {
    "village": "دشلوط",
    "records": 2,
+   "hospitals": 0,
    "doctor": 1,
    "phone": 0,
    "fee": 0
@@ -140,6 +159,7 @@
   {
    "village": "ديروط الشريف",
    "records": 12,
+   "hospitals": 0,
    "doctor": 11,
    "phone": 5,
    "fee": 0
@@ -147,6 +167,7 @@
   {
    "village": "زاوية هارون",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -154,6 +175,7 @@
   {
    "village": "ساو",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -161,6 +183,7 @@
   {
    "village": "سرقنا",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -168,6 +191,7 @@
   {
    "village": "شلش",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -175,6 +199,7 @@
   {
    "village": "صنبو",
    "records": 6,
+   "hospitals": 0,
    "doctor": 4,
    "phone": 2,
    "fee": 0
@@ -182,6 +207,7 @@
   {
    "village": "عرامية الخضيري",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -189,6 +215,7 @@
   {
    "village": "عواجة",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -196,6 +223,7 @@
   {
    "village": "قصر حيدر",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -203,6 +231,7 @@
   {
    "village": "كودية الإسلام",
    "records": 2,
+   "hospitals": 0,
    "doctor": 1,
    "phone": 0,
    "fee": 0
@@ -210,6 +239,7 @@
   {
    "village": "كوم أنجاشة",
    "records": 2,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -217,6 +247,7 @@
   {
    "village": "كوم بوها بحري",
    "records": 1,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -224,13 +255,15 @@
   {
    "village": "مزينة",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
   },
   {
    "village": "مسارة",
-   "records": 1,
+   "records": 0,
+   "hospitals": 1,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -238,6 +271,7 @@
   {
    "village": "نجع خضر",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -245,6 +279,7 @@
   {
    "village": "نزلة العوامر",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -252,6 +287,7 @@
   {
    "village": "نزلة بدوي",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -259,6 +295,7 @@
   {
    "village": "نزلة ساو",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -266,6 +303,7 @@
   {
    "village": "نزلة سرقنا",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -273,6 +311,7 @@
   {
    "village": "نزلة ظاهر",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -280,6 +319,7 @@
   {
    "village": "نزلة عبد الله",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -287,6 +327,7 @@
   {
    "village": "نزلة فرج محمود",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -294,6 +335,7 @@
   {
    "village": "نزلة مصطفى عبد الحليم",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -301,11 +343,19 @@
   {
    "village": "نزله ضاهر",
    "records": 0,
+   "hospitals": 0,
    "doctor": 0,
    "phone": 0,
    "fee": 0
   }
  ],
+ "totals": {
+  "clinics": 26,
+  "hospitals": 1,
+  "with_doctor": 17,
+  "with_phone": 7,
+  "with_fee": 0
+ },
  "empty": [
   "أبو الهدر",
   "أبو كريم",
@@ -342,11 +392,5 @@
   "نزلة فرج محمود",
   "نزلة مصطفى عبد الحليم",
   "نزله ضاهر"
- ],
- "totals": {
-  "records": 27,
-  "with_doctor": 17,
-  "with_phone": 7,
-  "with_fee": 0
- }
+ ]
 }
