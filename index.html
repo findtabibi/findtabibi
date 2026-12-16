@@ -102,6 +102,11 @@ footer a{color:var(--blue)}
 .arealinks{margin-top:14px;line-height:2.2}
 .arealinks a{display:inline-block;margin:0 0 0 8px;font-size:11.5px;color:var(--blue);text-decoration:none;border-bottom:1px dotted #2b3a55}
 body[dir=ltr] .arealinks a{margin:0 8px 0 0}
+.chip.geo{background:rgba(95,211,148,.14);color:#8fe3b6;border-color:#26543c}
+.geo-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.onlybar{font-size:13px;margin:10px 0 0}
+.onlybar a{color:var(--gold)}
+.btn.share{background:var(--tint);color:var(--ink-2)}
 .srcbadge{background:rgba(255,204,61,.12);border:1px solid #3d3520;color:#f5cd74;border-radius:10px;padding:6px 10px;font-size:11.5px;line-height:1.5}
 .verify-src{color:#e8c883}
 .verify-src .dot{background:#e8c883}
@@ -224,7 +229,10 @@ body[dir=ltr] .rtl-flip{transform:none}
         <select id="fArea" aria-label="المنطقة"></select>
         <select id="fCat" aria-label="نوع العيادة"></select>
         <button class="sortbtn" id="sortBtn" type="button" aria-pressed="false">الأقرب الأول</button>
+        <button class="sortbtn" id="geoBtn" type="button" aria-pressed="false">قريب مني</button>
       </div>
+      <p class="geo-note" id="geoNote" hidden></p>
+      <p class="onlybar" id="onlyBar" hidden></p>
       <p class="hero-meta" id="heroMeta"></p>
     </div>
   </section>
@@ -298,6 +306,12 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       publishedBadge:"من مصدر منشور — يحتاج تأكيد",
       publishedAddr:"العنوان في المصدر المنشور",
       asPublished:"الرقم كما نُشر",
+      share:"مشاركة",
+      away:"على بعد {{d}} كم",
+      geoOn:"مرتب حسب الأقرب لمنطقتك. المسافة الدقيقة مش معروفة لعيادات لسه، فبنعرض المنطقة بدلها.",
+      geoNeed:"ترتيب حسب المسافة محتاج إذن الموقع.",
+      geoOnly:"مسافة دقيقة متاحة لـ {{n}} عيادة من {{t}} في النطاق الحالي.",
+      backAll:"رجوع للدليل كله",
       alsoRegistry:"ومسجلة كذلك في سجل النقابة",
       publishedNote:"بيانات من مصدر منشور، مش من سجل النقابة، ومحتاجة تأكيد",
       allClinics:"كل العيادات في النطاق", knownNote:"منها {{k}} عيادة بتخصص مذكور في السجل، والباقي تخصصه غير مذكور.",
@@ -354,6 +368,12 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       publishedBadge:"From a published source — needs confirmation",
       publishedAddr:"Address in the published source",
       asPublished:"Number as published",
+      share:"Share",
+      away:"{{d}} km away",
+      geoOn:"Sorted by nearest to you. Exact distances are not known for most clinics yet, so the area is shown instead.",
+      geoNeed:"Sorting by distance needs your location.",
+      geoOnly:"Exact distance available for {{n}} of {{t}} clinics in the current scope.",
+      backAll:"Back to the whole directory",
       alsoRegistry:"also in the syndicate registry",
       publishedNote:"Published-source data, not the syndicate registry; unconfirmed",
       allClinics:"All clinics in scope", knownNote:"{{k}} of them have a specialty stated in the registry; the rest do not.",
@@ -406,7 +426,28 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
   const SPECS = DATA.specs;
   let lang = localStorage.getItem("fd_lang") || "ar";
   const DEFAULT_GOVS = ["cairo","giza"];
-  let state = {gov:"cg", area:"all", cat:"all", q:"", nearest:false, shown:24};
+  let state = {gov:"cg", area:"all", cat:"all", q:"", nearest:false, shown:24, geo:null, only:null};
+  // a record owns its coordinate only when its point is not just its governorate's centroid
+  const GOV_POINT = {};
+  (function(){
+    const tally = {};
+    DATA.records.forEach(r=>{
+      if(!isFinite(r.lat) || !isFinite(r.lng)) return;
+      const k = r.gov+"|"+r.lat.toFixed(4)+","+r.lng.toFixed(4);
+      tally[k] = (tally[k]||0)+1;
+    });
+    Object.keys(tally).forEach(k=>{
+      const [g,pt] = k.split("|");
+      if(!GOV_POINT[g] || tally[k] > GOV_POINT[g].n) GOV_POINT[g] = {pt:pt, n:tally[k]};
+    });
+  })();
+  function ownCoord(r){
+    if(!isFinite(r.lat) || !isFinite(r.lng)) return false;
+    const g = GOV_POINT[r.gov];
+    if(!g) return true;
+    const [la,ln] = g.pt.split(",").map(Number);
+    return distKm(la, ln, r.lat, r.lng) > 0.5;
+  }
   function inGov(r){
     if(state.gov==="all") return true;
     if(state.gov==="cg") return DEFAULT_GOVS.indexOf(r.gov)>=0;
@@ -477,9 +518,18 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       inGov(r) &&
       (state.area==="all" || (r.gov+"|"+r.area_ar)===state.area) &&
       (state.cat==="all" || r.spec===state.cat) &&
-      matches(r, state.q)
+      matches(r, state.q) &&
+      (!state.only || r.id===state.only)
     );
-    if(state.nearest){
+    if(state.geo){
+      const g = state.geo;
+      out = out.map(r=>{
+        const own = ownCoord(r);
+        return Object.assign({}, r, {_own:own, _d: own ? distKm(g[0],g[1],r.lat,r.lng) : null,
+                                     _ad: distKm(g[0],g[1],r.lat,r.lng)});
+      });
+      out.sort((x,y)=> x._own===y._own ? (x._own ? x._d-y._d : x._ad-y._ad) : (x._own?-1:1));
+    } else if(state.nearest){
       const [a,b]=refPoint();
       out = out.map(r=>({r, d:distKm(a,b,r.lat,r.lng)})).sort((x,y)=>x.d-y.d).map(x=>({...x.r, _d:x.d}));
     } else {
@@ -523,6 +573,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       <div class="chips">
         <span class="chip">${esc(cat)}</span>
         <span class="chip area">${esc(lang==="ar"?r.area_ar:r.area_en)} · ${esc(lang==="ar"?r.gov_ar:r.gov_en)}</span>
+        ${(state.geo && r._own) ? `<span class="chip geo">${esc(t.away.replace("{{d}}", r._d.toFixed(1)))}</span>` : ""}
       </div>
       ${r.imported ? `<div class="srcbadge">${esc(t.publishedBadge)}${r.source_name ? " · " + esc(r.source_name) : ""}</div>` : ""}
       ${(r.photos && r.photos.length) ? `<div class="gal">${r.photos.slice(0,3).map(p=>`<img src="${esc(p)}" alt="" loading="lazy" decoding="async">`).join("")}</div>` : ""}
@@ -544,6 +595,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
                   : `<span class="btn tel plain" dir="ltr">${esc(pi.show)}</span>`;}).join("")
                 : `<span class="chip" style="background:#fdf3e6;color:#a8641a;align-self:center">${esc(t.noPhone)}</span>`}
         ${r.page_url ? `<a class="btn" href="${r.page_url}" target="_blank" rel="noopener">${esc(t.page)}</a>` : ""}
+        <button class="btn share" type="button" data-share="${esc(r.id)}">${esc(t.share)}</button>
         <a class="btn wa" href="${waHref(r)}" target="_blank" rel="noopener">${esc(t.fix)}</a>
       </div>
       ${(r.phones||[]).some(p=>phoneInfo(p).adj) ? `<div class="phnote">${esc(t.asPublished)}: ${(r.phones||[]).filter(p=>phoneInfo(p).adj).map(p=>esc(p)).join(" · ")}</div>` : ""}
@@ -689,6 +741,50 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
   $("fArea").addEventListener("change", e=>{ state.area=e.target.value; state.shown=24; render(); });
   $("fCat").addEventListener("change", e=>{ state.cat=e.target.value; state.shown=24; render(); });
   $("sortBtn").addEventListener("click", ()=>{ state.nearest=!state.nearest; render(); });
+
+  const permalink = id => location.origin + location.pathname.replace(/index\.html$/, "") + "?clinic=" + encodeURIComponent(id);
+  const recordById = id => (DATA.records || []).filter(r=>r.id===id)[0] || null;
+
+  function setGeoNote(){
+    const el = $("geoNote");
+    if(!state.geo){ el.hidden = true; return; }
+    const all = DATA.records || [];
+    const own = all.filter(r=>ownCoord(r)).length;
+    el.textContent = t.geoOnly.replace("{{n}}", own).replace("{{t}}", all.length);
+    el.hidden = false;
+  }
+
+  $("geoBtn").addEventListener("click", ()=>{
+    const btn = $("geoBtn");
+    if(state.geo){ state.geo=null; btn.setAttribute("aria-pressed","false"); setGeoNote(); render(); return; }
+    if(!navigator.geolocation){
+      $("geoNote").textContent = t.geoNeed; $("geoNote").hidden = false; return;
+    }
+    btn.disabled = true;
+    navigator.geolocation.getCurrentPosition(pos=>{
+      btn.disabled = false;
+      state.geo = [pos.coords.latitude, pos.coords.longitude];
+      state.nearest = false; state.shown = 24;
+      btn.setAttribute("aria-pressed","true");
+      setGeoNote(); render();
+    }, ()=>{
+      btn.disabled = false;
+      $("geoNote").textContent = t.geoNeed; $("geoNote").hidden = false;
+    }, {enableHighAccuracy:false, timeout:8000, maximumAge:300000});
+  });
+
+  document.addEventListener("click", async e=>{
+    const b = e.target.closest("[data-share]");
+    if(!b) return;
+    const r = recordById(b.getAttribute("data-share"));
+    if(!r) return;
+    const url = permalink(r.id) + "&gov=" + encodeURIComponent(r.gov);
+    const text = r.name_ar + " — " + (r.addr_ar||"") + "\n" + url;
+    if(navigator.share){
+      try{ await navigator.share({title:r.name_ar, text:r.name_ar + " — " + (r.addr_ar||""), url}); return; }catch(err){ if(err && err.name==="AbortError") return; }
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
   $("menuBtn").addEventListener("click", openDrawer);
   $("drawerClose").addEventListener("click", closeDrawer);
   $("drawer").addEventListener("click", e=>{ if(e.target.id==="drawer") closeDrawer(); });
@@ -716,6 +812,17 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       }
     }).catch(()=>{});
   };
+  const _params = new URLSearchParams(location.search);
+  const _clinic = _params.get("clinic");
+  if(_clinic){
+    const _g = _params.get("gov");
+    if(_g){ state.gov = _g; }
+    state.only = _clinic;
+    const bar = $("onlyBar");
+    bar.innerHTML = '<a href="' + location.pathname + '">' + esc(t.backAll) + '</a>';
+    bar.hidden = false;
+    _loadGov(); render();
+  }
   if("requestIdleCallback" in window){ requestIdleCallback(_load, {timeout:1500}); } else { setTimeout(_load, 300); }
   if("IntersectionObserver" in window){
     const io=new IntersectionObserver(es=>{
