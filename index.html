@@ -250,7 +250,7 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       nearest:"الأقرب الأول", count:"عيادة متحققة",
       countOf:"من إجمالي {{total}} في الدليل",
       verified:"متحقق", on:"في", source:"المصدر",
-      directions:"الاتجاهات على الخريطة", call:"اتصال", page:"صفحة العيادة الرسمية",
+      directions:"الاتجاهات على الخريطة", call:"اتصال", page:"صفحة العيادة الرسمية", location:"الموقع",
       gsearch:"ابحث عن العيادة على جوجل",
       noPhone:"الرقم لسه متحققش", fix:"استلم عيادتك على واتساب", doctor:"الطبيب",
       waLine:"أو ابعت واتساب على",
@@ -296,7 +296,7 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       nearest:"Nearest first", count:"verified clinics",
       countOf:"of {{total}} in the directory",
       verified:"Verified", on:"on", source:"Source",
-      directions:"Directions", call:"Call", page:"Clinic's official page",
+      directions:"Directions", call:"Call", page:"Clinic's official page", location:"Location",
       gsearch:"Search this clinic on Google",
       noPhone:"Phone not verified yet", fix:"Claim your clinic on WhatsApp", doctor:"Doctor",
       waLine:"Or message us on WhatsApp",
@@ -450,8 +450,7 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       </div>
       ${r.fee_text ? `<div class="addr" style="font-size:12.5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>${esc(t.price)}: ${esc(r.fee_text)}</span></div>` : ""}
       <div class="actions">
-        <a class="btn primary" href="${maps}" target="_blank" rel="noopener">${esc(t.directions)}</a>
-        <a class="btn" href="${gsearch}" target="_blank" rel="noopener">${esc(t.gsearch)}</a>
+        <a class="btn primary" href="${maps}" target="_blank" rel="noopener">${esc(t.location)}</a>
         ${phone ? `<a class="btn" href="${telHref(phone)}">${esc(t.call)}</a>`
                 : `<span class="chip" style="background:#fdf3e6;color:#a8641a;align-self:center">${esc(t.noPhone)}</span>`}
         ${r.page_url ? `<a class="btn" href="${r.page_url}" target="_blank" rel="noopener">${esc(t.page)}</a>` : ""}
