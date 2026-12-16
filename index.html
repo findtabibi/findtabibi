@@ -518,10 +518,10 @@ const DATA = {"records":[{"name_ar":"ايهاب ابراهيم ابو العيو
     const t=T[lang];
     const govs = [["all", t.allGov], ["cairo", lang==="ar"?"القاهرة":"Cairo"], ["giza", lang==="ar"?"الجيزة":"Giza"]];
     $("fGov").innerHTML = govs.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");
-    const govs = [];
+    const govlist = [];
     const gseen = new Set();
-    DATA.records.forEach(r=>{ if(!gseen.has(r.gov)){ gseen.add(r.gov); govs.push([r.gov, (lang==="ar"?r.gov_ar:r.gov_en)]); } });
-    const gopts = [["cg", t.govCG], ...govs, ["all", t.allGov]];
+    DATA.records.forEach(r=>{ if(!gseen.has(r.gov)){ gseen.add(r.gov); govlist.push([r.gov, (lang==="ar"?r.gov_ar:r.gov_en)]); } });
+    const gopts = [["cg", t.govCG], ...govlist, ["all", t.allGov]];
     $("fGov").innerHTML = gopts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("");
     $("fGov").value = gopts.some(g=>g[0]===state.gov) ? state.gov : "cg";
     if($("fGov").value!==state.gov) state.gov = "cg";
