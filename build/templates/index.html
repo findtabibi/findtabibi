@@ -754,7 +754,11 @@ const DATA = {{DATA}};
     }
     $("empty").hidden = true;
     $("empty").innerHTML = "";
-    $("count").innerHTML = `<b>${rows.length}</b> ${esc(t.count)}` + (rows.length < DATA.records.length ? ` — ${esc(t.countOf.replace("{{total}}", DATA.records.length))}` : "");
+    const _clinicPool = DATA.records.filter(r=>r.spec!=="hospital").length;
+    const _isHosp = state.cat==="hospital";
+    const _label = _isHosp ? (lang==="ar" ? "مستشفى" : "hospitals") : t.count;
+    $("count").innerHTML = `<b>${rows.length}</b> ${esc(_label)}` +
+      (!_isHosp && rows.length < _clinicPool ? ` — ${esc(t.countOf.replace("{{total}}", _clinicPool))}` : "");
     const slice = rows.slice(0, state.shown);
     $("grid").innerHTML = slice.map(card).join("") + (rows.length > state.shown
       ? `<button type="button" class="btn more" id="moreBtn">${esc(t.more)} (${rows.length - state.shown})</button>` : "");
