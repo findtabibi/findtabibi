@@ -624,7 +624,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
         <a class="btn wa" href="${waHref(r)}" target="_blank" rel="noopener">${esc(t.fix)}</a>
       </div>
       ${(r.phones||[]).some(p=>phoneInfo(p).adj) ? `<div class="phnote">${esc(t.asPublished)}: ${(r.phones||[]).filter(p=>phoneInfo(p).adj).map(p=>esc(p)).join(" · ")}</div>` : ""}
-      ${r.imported
+      ${(r.imported || r.owner_added)
         ? `<div class="verify verify-src"><span class="dot"></span>${esc(r.owner_added ? t.ownerNote : (r.source_note || t.publishedNote))}${r.merged ? " · " + esc(t.alsoRegistry) : ""} · <a href="${removeHref(r.name_ar)}" target="_blank" rel="noopener">${esc(t.removeLink)}</a></div>`
         : `<div class="verify"><span class="dot"></span>${esc(t.verified)} ${esc(t.on)} ${esc(dt)} · <a href="${r.source}" target="_blank" rel="noopener">${esc(t.source)}</a> · <a href="${removeHref(r.name_ar)}" target="_blank" rel="noopener">${esc(t.removeLink)}</a></div>`}
     </article>`;
