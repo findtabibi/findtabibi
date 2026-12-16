@@ -262,7 +262,7 @@ body[dir=ltr] .rtl-flip{transform:none}
     <div class="footcol">
       <b id="footClaimH">استلام العيادة</b>
       <p id="foot2">البيانات بتاعة العيادات مش بيانات شخصية عن الأطباء. لو لقيت بيانات غلط، ابعتلنا على واتساب.</p>
-      <p><a href="https://wa.me/201211422324" target="_blank" rel="noopener" dir="ltr">01211422324</a></p>
+      <p><a href="https://wa.me/201211422324" target="_blank" rel="noopener" id="footWa">كلّمنا على واتساب</a></p>
     </div>
   </div>
   <div class="wrap footline"><span>© 2026 FindTabibi</span><span id="footNote">مفيش أي بيانات مكتوبة بالتخمين.</span></div>
@@ -274,7 +274,6 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
 </script>
 <script>
 (function(){
-  const WA_DISPLAY = "01211422324";
   const T = {
     ar: {
       tagline:"دليل عيادات خاصة متحققة",
@@ -288,7 +287,6 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       directions:"الاتجاهات على الخريطة", call:"اتصال", page:"صفحة العيادة الرسمية", location:"الموقع",
       gsearch:"ابحث عن العيادة على جوجل",
       noPhone:"الرقم لسه متحققش", fix:"استلم عيادتك على واتساب", doctor:"الطبيب",
-      waLine:"أو ابعت واتساب على",
       hoursUnknown:"المواعيد مش متحققة", price:"الكشف",
       claimedOn:"بيانات مقدمة من العيادة في", selfReported:"مش متحقق منها من طرفنا لسه",
       badge:"بيانات متحققة من سجل نقابة أطباء مصر",
@@ -339,7 +337,6 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       directions:"Directions", call:"Call", page:"Clinic's official page", location:"Location",
       gsearch:"Search this clinic on Google",
       noPhone:"Phone not verified yet", fix:"Claim your clinic on WhatsApp", doctor:"Doctor",
-      waLine:"Or message us on WhatsApp",
       hoursUnknown:"Hours not verified", price:"Fee",
       claimedOn:"Supplied by the clinic on", selfReported:"not independently checked yet",
       badge:"Verified against the Egyptian Medical Syndicate registry",
@@ -501,7 +498,6 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
         ${r.page_url ? `<a class="btn" href="${r.page_url}" target="_blank" rel="noopener">${esc(t.page)}</a>` : ""}
         <a class="btn wa" href="${waHref(r)}" target="_blank" rel="noopener">${esc(t.fix)}</a>
       </div>
-      <div class="wanum">${esc(t.waLine)} <a href="${waHref(r)}" target="_blank" rel="noopener" dir="ltr">${WA_DISPLAY}</a></div>
       <div class="verify"><span class="dot"></span>${esc(t.verified)} ${esc(t.on)} ${esc(dt)} · <a href="${r.source}" target="_blank" rel="noopener">${esc(t.source)}</a></div>
     </article>`;
   }
