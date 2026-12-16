@@ -280,7 +280,8 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     if(!q) return true;
     let nq = norm(q);
     SYN.forEach(([a,b])=>{ nq = nq.split(" ").map(t=>t===norm(a)?norm(b):t).join(" "); });
-    const sp = SPECS[r.spec] || ["",""], ct = CATS[r.cat] || ["",""];
+    const sp = SPECS[r.spec] || ["",""];
+    const ct = (r.spec==="peds" && CATS[r.cat]) ? CATS[r.cat] : ["",""];
     const hay = norm([r.name_ar, r.doctor_ar||"", r.addr_ar, r.area_ar, r.area_en, r.gov_ar, r.gov_en, sp[0], sp[1], ct[0], ct[1]].join(" "));
     return nq.split(" ").filter(Boolean).every(t => hit(t, hay));
   }
