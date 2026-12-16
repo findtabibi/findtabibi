@@ -733,7 +733,7 @@ const DATA = {{DATA}};
     const _recs = Array.isArray(DATA.records) ? DATA.records : [];
     const _areaCount = new Set(_recs.map(r=>r.gov+"|"+r.area_ar)).size;
     const _govLabel = state.gov==="all" ? t.allGov : (selText("fGov") || t.allGov);
-    const _nShow = FULL ? (_recs.length || 0) : ((DATA.stats && DATA.stats.total) || _recs.length || 0);
+    const _nShow = FULL ? (_recs.filter(r=>r.spec!=="hospital").length || 0) : ((DATA.stats && DATA.stats.total) || _recs.length || 0);
     const _aShow = FULL ? (_areaCount || 0) : ((DATA.stats && DATA.stats.areas) || _areaCount || 0);
     $("heroMeta").textContent = t.heroMeta
       .replace("{{n}}", String(_nShow))
