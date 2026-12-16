@@ -219,7 +219,7 @@ body[dir=ltr] .rtl-flip{transform:none}
     <div class="wrap">
       <div class="badge"><i></i><span id="badgeTxt">بيانات متحققة من سجل نقابة أطباء مصر</span></div>
       <h1 id="h1">دوّر على عيادة خاصة قريبة منك</h1>
-      <p class="hero-sub" id="sub">أطفال، جلدية، باطنة — بيانات متحققة من سجل المنشآت الطبية بنقابة أطباء مصر، القاهرة والجيزة.</p>
+      <p class="hero-sub" id="sub">دليل عيادات خاصة في محافظات مصر — بالمنطقة والتخصص، من سجل نقابة أطباء مصر ومصادر منشورة.</p>
       <div class="searchbar">
         <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
         <input id="q" type="search" autocomplete="off" placeholder="اكتب اسم العيادة أو المنطقة… مثل: أطفال مدينة نصر">
@@ -325,7 +325,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       claimedOn:"بيانات مقدمة من العيادة في", selfReported:"مش متحقق منها من طرفنا لسه",
       badge:"بيانات متحققة من سجل نقابة أطباء مصر",
       guideTitle:"دليل الموقع",
-      guide:[["إيه FindTabibi","دليل عيادات خاصة في القاهرة والجيزة، عربي وإنجليزي، بلا إعلانات."],
+      guide:[["إيه FindTabibi","دليل عيادات خاصة في محافظات مصر، عربي وإنجليزي، بلا إعلانات."],
              ["البيانات متحققة","كل عيادة مأخوذة من سجل المنشآت الطبية بنقابة أطباء مصر، وتاريخ التحقق مكتوب على كل نتيجة."],
              ["إزاي تدوّر","اكتب اسم العيادة أو الطبيب، أو اختار المحافظة والمنطقة والتخصص، أو رتّب بالأقرب."],
              ["استلام العيادة","لو العيادة بتاعتك، اضغط «استلم عيادتك» على الكارت وابعتلنا على واتساب."]],
@@ -337,7 +337,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       emptyTitle:"مفيش نتيجة لـ «{{q}}»",
       emptyBody:"مفيش عيادة بالاسم ده في الدليل. دي أقرب العيادات {{where}} — ولو العيادة اللي بتدور عليها ناقصة، ابعتلنا اسمها.",
       emptyWa:"ابعتلنا اسم العيادة على واتساب",
-      whereArea:"في {{area}}", whereGov:"في {{gov}}", whereAll:"حوالين القاهرة والجيزة",
+      whereArea:"في {{area}}", whereGov:"في {{gov}}", whereAll:"في محافظات مصر",
       empty:"مفيش نتايج بالبحث ده.", more:"اعرض المزيد",
       noteTitle:"إيه اللي متحقق وإيه اللي لسه",
       notes:[
@@ -387,7 +387,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       claimedOn:"Supplied by the clinic on", selfReported:"not independently checked yet",
       badge:"Verified against the Egyptian Medical Syndicate registry",
       guideTitle:"Site guide",
-      guide:[["What FindTabibi is","A directory of private clinics in Cairo and Giza, in Arabic and English, with no ads."],
+      guide:[["What FindTabibi is","A directory of private clinics across Egypt, in Arabic and English, with no ads."],
              ["Where the data comes from","Every clinic comes from the Medical Syndicate's facility registry, and each result carries its verification date."],
              ["How to search","Type a clinic or doctor name, or pick governorate, area and specialty, or sort by nearest."],
              ["Claiming a clinic","If the clinic is yours, tap Claim on the card and message us on WhatsApp."]],
@@ -399,7 +399,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       emptyTitle:"Nothing matched “{{q}}”",
       emptyBody:"No clinic in the directory has that name. These are the nearest clinics {{where}} — if the clinic you want is missing, send us its name.",
       emptyWa:"Send us the clinic name on WhatsApp",
-      whereArea:"in {{area}}", whereGov:"in {{gov}}", whereAll:"around Cairo and Giza",
+      whereArea:"in {{area}}", whereGov:"in {{gov}}", whereAll:"across Egypt",
       empty:"No matches.", more:"Show more",
       noteTitle:"What is verified and what is not",
       notes:[
@@ -595,8 +595,6 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
   function fillSelects(){
     // specialty select lists known specialties only; the unknown bucket is reachable by name and by area
     const t=T[lang];
-    const govs = [["all", t.allGov], ["cairo", lang==="ar"?"القاهرة":"Cairo"], ["giza", lang==="ar"?"الجيزة":"Giza"]];
-    $("fGov").innerHTML = govs.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");
     const govlist = (DATA.govs && DATA.govs.length)
       ? DATA.govs.map(g=>[g.code, lang==="ar"?g.ar:g.en])
       : Array.from(new Set(DATA.records.map(r=>r.gov))).map(c=>{ const r=DATA.records.find(x=>x.gov===c); return [c, lang==="ar"?r.gov_ar:r.gov_en]; });
