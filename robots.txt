@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://findtabibi.github.io/findtabibi/sitemap.xml
