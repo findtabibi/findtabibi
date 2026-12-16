@@ -96,6 +96,33 @@ footer a{color:var(--blue)}
 .arealinks a{display:inline-block;margin:0 0 0 8px;font-size:11.5px;color:var(--blue);text-decoration:none;border-bottom:1px dotted #2b3a55}
 body[dir=ltr] .arealinks a{margin:0 8px 0 0}
 .claimbadge{background:rgba(99,164,255,.12);border:1px solid #2b3a55;color:#b9d3f7;border-radius:10px;padding:6px 10px;font-size:11.5px;line-height:1.5}
+
+.band{padding:26px 0 6px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head h2{font-size:16.5px;margin:0;color:var(--ink);font-weight:700}
+.hero{padding:34px 0 16px;background:linear-gradient(180deg,#0d1729 0%,var(--bg) 100%);border-bottom:1px solid var(--line-2)}
+.hero-sub{margin:0 0 16px;color:var(--muted);font-size:14.5px;max-width:62ch}
+.hero-meta{color:var(--muted);font-size:12px;margin:12px 0 0}
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-family:inherit;text-align:start;transition:.15s;color:inherit}
+.cat:hover{border-color:#33456a;transform:translateY(-1px)}
+.cat.on{border-color:var(--gold);background:rgba(255,204,61,.08)}
+.catn{font-size:19px;font-weight:800;color:var(--gold);line-height:1.2}
+.catl{font-size:13px;color:var(--ink-2);font-weight:600}
+.areagrid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.areagrid a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.areagrid a:hover{border-color:var(--gold);color:var(--gold)}
+.claimband{background:linear-gradient(180deg,#101c33,#0c1526);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:26px;padding:22px 0}
+.claiminner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.claimtext h2{margin:0 0 4px;font-size:16px;color:var(--ink)}
+.claimtext p{margin:0;color:var(--muted);font-size:13px}
+.claimbtn{height:44px;padding:0 18px;font-size:13.5px}
+.footgrid{display:grid;grid-template-columns:1fr;gap:18px;padding:26px 0 10px}
+@media(min-width:760px){.footgrid{grid-template-columns:1.5fr 1fr 1fr}}
+.footcol b{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}
+.footcol p{margin:0 0 6px;font-size:12px;color:var(--muted);line-height:1.7}
+.footline{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line-2);padding:12px 0 30px;color:var(--muted);font-size:11.5px;flex-wrap:wrap}
 .rtl-flip{transform:scaleX(-1)}
 body[dir=ltr] .rtl-flip{transform:none}
 </style>
@@ -112,40 +139,76 @@ body[dir=ltr] .rtl-flip{transform:none}
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <section class="hero">
-    <div class="badge"><i></i><span id="badgeTxt">بيانات متحققة من سجل نقابة أطباء مصر</span></div>
-    <h1 id="h1">دوّر على عيادة خاصة قريبة منك</h1>
-    <p id="sub">أطفال، جلدية، باطنة — بيانات متحققة من سجل المنشآت الطبية بنقابة أطباء مصر، القاهرة والجيزة.</p>
-    <div class="searchbar">
-      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
-      <input id="q" type="search" autocomplete="off" placeholder="اكتب اسم العيادة أو المنطقة… مثل: أطفال مدينة نصر">
-    </div>
-    <div class="filters">
-      <select id="fGov" aria-label="المحافظة"></select>
-      <select id="fArea" aria-label="المنطقة"></select>
-      <select id="fCat" aria-label="نوع العيادة"></select>
-      <button class="sortbtn" id="sortBtn" type="button" aria-pressed="false">الأقرب الأول</button>
+    <div class="wrap">
+      <div class="badge"><i></i><span id="badgeTxt">بيانات متحققة من سجل نقابة أطباء مصر</span></div>
+      <h1 id="h1">دوّر على عيادة خاصة قريبة منك</h1>
+      <p class="hero-sub" id="sub">أطفال، جلدية، باطنة — بيانات متحققة من سجل المنشآت الطبية بنقابة أطباء مصر، القاهرة والجيزة.</p>
+      <div class="searchbar">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="اكتب اسم العيادة أو المنطقة… مثل: أطفال مدينة نصر">
+      </div>
+      <div class="filters">
+        <select id="fGov" aria-label="المحافظة"></select>
+        <select id="fArea" aria-label="المنطقة"></select>
+        <select id="fCat" aria-label="نوع العيادة"></select>
+        <button class="sortbtn" id="sortBtn" type="button" aria-pressed="false">الأقرب الأول</button>
+      </div>
+      <p class="hero-meta" id="heroMeta"></p>
     </div>
   </section>
 
-  <p class="count" id="count"></p>
-  <div class="empty" id="empty" hidden></div>
-  <div class="grid" id="grid"></div>
+  <section class="wrap band">
+    <div class="sec-head"><h2 id="catHead">التخصصات</h2></div>
+    <div class="catgrid" id="catGrid"></div>
+  </section>
 
-  <section class="note">
+  <section class="wrap band">
+    <div class="sec-head"><h2 id="resHead">عيادات متحققة</h2><span class="count" id="count"></span></div>
+    <div class="empty" id="empty" hidden></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap band">
+    <div class="sec-head"><h2 id="areasHead">دوّر بالمنطقة</h2></div>
+    <div class="areagrid" id="areaGrid"><a href="areas/cairo-nasr-city.html">عيادات مدينة نصر (18)</a> <a href="areas/giza-mohandessin.html">عيادات المهندسين (17)</a> <a href="areas/cairo-heliopolis.html">عيادات مصر الجديدة (14)</a> <a href="areas/giza-6th-of-october.html">عيادات 6 أكتوبر (13)</a> <a href="areas/cairo-maadi.html">عيادات المعادي (11)</a> <a href="areas/giza-haram.html">عيادات الهرم (10)</a> <a href="areas/cairo-new-cairo.html">عيادات القاهرة الجديدة (8)</a> <a href="areas/giza-dokki.html">عيادات الدقي (7)</a> <a href="areas/giza-faisal.html">عيادات فيصل (6)</a> <a href="areas/cairo-kasr-el-aini.html">عيادات قصر العيني (6)</a> <a href="areas/cairo-el-zeitoun.html">عيادات الزيتون (5)</a> <a href="areas/giza-omraneya.html">عيادات العمرانية (5)</a> <a href="areas/cairo-helwan.html">عيادات حلوان (5)</a> <a href="areas/cairo-downtown.html">عيادات وسط البلد (5)</a> <a href="areas/giza-imbaba.html">عيادات إمبابة (4)</a> <a href="areas/giza-giza-city.html">عيادات الجيزة (4)</a> <a href="areas/giza-agouza.html">عيادات العجوزة (4)</a> <a href="areas/cairo-el-marg.html">عيادات المرج (4)</a> <a href="areas/giza-badr-city.html">عيادات بدر (4)</a> <a href="areas/cairo-hadayek-el-kobba.html">عيادات حدائق القبة (4)</a> <a href="areas/giza-hawamdeya.html">عيادات الحوامدية (3)</a> <a href="areas/cairo-el-darb-el-ahmar.html">عيادات الدرب الأحمر (3)</a> <a href="areas/cairo-el-zawya-el-hamra.html">عيادات الزاوية الحمراء (3)</a> <a href="areas/cairo-el-sayeda-zeinab.html">عيادات السيدة زينب (3)</a> <a href="areas/cairo-el-abbassia.html">عيادات العباسية (3)</a> <a href="areas/cairo-moqattam.html">عيادات المقطم (3)</a> <a href="areas/cairo-gisr-el-suez.html">عيادات جسر السويس (3)</a> <a href="areas/cairo-ain-shams.html">عيادات عين شمس (3)</a> <a href="areas/cairo-rehab-city.html">عيادات الرحاب (2)</a> <a href="areas/giza-sheikh-zayed.html">عيادات الشيخ زايد (2)</a> <a href="areas/cairo-el-zaher.html">عيادات الظاهر (2)</a> <a href="areas/giza-ayat.html">عيادات العياط (2)</a> <a href="areas/cairo-manial.html">عيادات المنيل (2)</a> <a href="areas/giza-el-nozha.html">عيادات النزهة (2)</a> <a href="areas/cairo-el-nozha.html">عيادات النزهة (2)</a> <a href="areas/cairo-shubra.html">عيادات شبرا (2)</a> <a href="areas/giza-kafr-tohormos.html">عيادات كفر طهرمس (2)</a> <a href="areas/cairo-el-salam-city.html">عيادات مدينة السلام (2)</a> <a href="areas/giza-manshiyet-el-qanater.html">عيادات منشأة القناطر (2)</a> <a href="areas/giza-abu-el-nomros.html">عيادات أبو النمرس (1)</a> <a href="areas/giza-ard-el-lewa.html">عيادات أرض اللواء (1)</a> <a href="areas/giza-awsim.html">عيادات أوسيم (1)</a> <a href="areas/cairo-el-khalifa.html">عيادات الخليفة (1)</a> <a href="areas/cairo-zamalek.html">عيادات الزمالك (1)</a> <a href="areas/giza-el-saff.html">عيادات الصف (1)</a> <a href="areas/giza-moneeb.html">عيادات المنيب (1)</a> <a href="areas/cairo-badr-city.html">عيادات بدر (1)</a> <a href="areas/giza-boulaq-el-dakrour.html">عيادات بولاق الدكرور (1)</a> <a href="areas/giza-hadayek-el-ahram.html">عيادات حدائق الأهرام (1)</a> <a href="areas/giza-helwan.html">عيادات حلوان (1)</a> <a href="areas/cairo-ezbet-el-nakhl.html">عيادات عزبة النخل (1)</a> <a href="areas/cairo-madinaty.html">عيادات مدينتي (1)</a> <a href="areas/cairo-old-cairo.html">عيادات مصر القديمة (1)</a> <a href="areas/giza-downtown.html">عيادات وسط البلد (1)</a></div>
+  </section>
+
+  <section class="claimband">
+    <div class="wrap claiminner">
+      <div class="claimtext">
+        <h2 id="claimHead">عيادتك مش موجودة؟</h2>
+        <p id="claimSub">ابعتلنا اسم العيادة والمنطقة على واتساب، وهنراجع السجل ونضيفها.</p>
+      </div>
+      <a class="btn primary claimbtn" id="claimBtn" href="https://wa.me/201211422324" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+    </div>
+  </section>
+
+  <section class="note wrap">
     <h2 id="noteTitle">إيه اللي متحقق وإيه اللي لسه</h2>
     <ul id="noteList"></ul>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p id="foot1">FindTabibi — دليل عيادات خاصة في مصر. كل سجل مبني على بيانات سجل المنشآت الطبية بنقابة أطباء مصر، ومتحقق بتاريخ موضح على كل نتيجة.</p>
-    <p id="foot2">البيانات بتاعة العيادات مش بيانات شخصية عن الأطباء. لو لقيت بيانات غلط، اضغط «صحّح البيانات» على النتيجة.</p>
-    <p id="foot3">لسه بنضيف أرقام التليفون والمواعيد — مش بنكتبها من عندنا.</p>
-    <div class="arealinks" id="areaLinks"><a href="areas/cairo-nasr-city.html">عيادات مدينة نصر (18)</a> <a href="areas/giza-mohandessin.html">عيادات المهندسين (17)</a> <a href="areas/cairo-heliopolis.html">عيادات مصر الجديدة (14)</a> <a href="areas/giza-6th-of-october.html">عيادات 6 أكتوبر (13)</a> <a href="areas/cairo-maadi.html">عيادات المعادي (11)</a> <a href="areas/giza-haram.html">عيادات الهرم (10)</a> <a href="areas/cairo-new-cairo.html">عيادات القاهرة الجديدة (8)</a> <a href="areas/giza-dokki.html">عيادات الدقي (7)</a> <a href="areas/giza-faisal.html">عيادات فيصل (6)</a> <a href="areas/cairo-kasr-el-aini.html">عيادات قصر العيني (6)</a> <a href="areas/cairo-el-zeitoun.html">عيادات الزيتون (5)</a> <a href="areas/giza-omraneya.html">عيادات العمرانية (5)</a> <a href="areas/cairo-helwan.html">عيادات حلوان (5)</a> <a href="areas/cairo-downtown.html">عيادات وسط البلد (5)</a> <a href="areas/giza-imbaba.html">عيادات إمبابة (4)</a> <a href="areas/giza-giza-city.html">عيادات الجيزة (4)</a> <a href="areas/giza-agouza.html">عيادات العجوزة (4)</a> <a href="areas/cairo-el-marg.html">عيادات المرج (4)</a> <a href="areas/giza-badr-city.html">عيادات بدر (4)</a> <a href="areas/cairo-hadayek-el-kobba.html">عيادات حدائق القبة (4)</a> <a href="areas/giza-hawamdeya.html">عيادات الحوامدية (3)</a> <a href="areas/cairo-el-darb-el-ahmar.html">عيادات الدرب الأحمر (3)</a> <a href="areas/cairo-el-zawya-el-hamra.html">عيادات الزاوية الحمراء (3)</a> <a href="areas/cairo-el-sayeda-zeinab.html">عيادات السيدة زينب (3)</a> <a href="areas/cairo-el-abbassia.html">عيادات العباسية (3)</a> <a href="areas/cairo-moqattam.html">عيادات المقطم (3)</a> <a href="areas/cairo-gisr-el-suez.html">عيادات جسر السويس (3)</a> <a href="areas/cairo-ain-shams.html">عيادات عين شمس (3)</a> <a href="areas/cairo-rehab-city.html">عيادات الرحاب (2)</a> <a href="areas/giza-sheikh-zayed.html">عيادات الشيخ زايد (2)</a> <a href="areas/cairo-el-zaher.html">عيادات الظاهر (2)</a> <a href="areas/giza-ayat.html">عيادات العياط (2)</a> <a href="areas/cairo-manial.html">عيادات المنيل (2)</a> <a href="areas/giza-el-nozha.html">عيادات النزهة (2)</a> <a href="areas/cairo-el-nozha.html">عيادات النزهة (2)</a> <a href="areas/cairo-shubra.html">عيادات شبرا (2)</a> <a href="areas/giza-kafr-tohormos.html">عيادات كفر طهرمس (2)</a> <a href="areas/cairo-el-salam-city.html">عيادات مدينة السلام (2)</a> <a href="areas/giza-manshiyet-el-qanater.html">عيادات منشأة القناطر (2)</a> <a href="areas/giza-abu-el-nomros.html">عيادات أبو النمرس (1)</a> <a href="areas/giza-ard-el-lewa.html">عيادات أرض اللواء (1)</a> <a href="areas/giza-awsim.html">عيادات أوسيم (1)</a> <a href="areas/cairo-el-khalifa.html">عيادات الخليفة (1)</a> <a href="areas/cairo-zamalek.html">عيادات الزمالك (1)</a> <a href="areas/giza-el-saff.html">عيادات الصف (1)</a> <a href="areas/giza-moneeb.html">عيادات المنيب (1)</a> <a href="areas/cairo-badr-city.html">عيادات بدر (1)</a> <a href="areas/giza-boulaq-el-dakrour.html">عيادات بولاق الدكرور (1)</a> <a href="areas/giza-hadayek-el-ahram.html">عيادات حدائق الأهرام (1)</a> <a href="areas/giza-helwan.html">عيادات حلوان (1)</a> <a href="areas/cairo-ezbet-el-nakhl.html">عيادات عزبة النخل (1)</a> <a href="areas/cairo-madinaty.html">عيادات مدينتي (1)</a> <a href="areas/cairo-old-cairo.html">عيادات مصر القديمة (1)</a> <a href="areas/giza-downtown.html">عيادات وسط البلد (1)</a></div>
+  <div class="wrap footgrid">
+    <div class="footcol">
+      <b>FindTabibi</b>
+      <p id="foot1">FindTabibi — دليل عيادات خاصة في مصر. كل سجل مبني على بيانات سجل المنشآت الطبية بنقابة أطباء مصر، ومتحقق بتاريخ موضح على كل نتيجة.</p>
+    </div>
+    <div class="footcol">
+      <b id="footSourceH">المصدر</b>
+      <p><a href="https://www.ems.org.eg/services/inquiry?type=facilities" target="_blank" rel="noopener" id="footSourceL">سجل المنشآت الطبية — نقابة أطباء مصر</a></p>
+      <p id="foot3">الأرقام والمواعيد بتتضاف بعد التحقق منها — مش بنكتبها من عندنا.</p>
+    </div>
+    <div class="footcol">
+      <b id="footClaimH">استلام العيادة</b>
+      <p id="foot2">البيانات بتاعة العيادات مش بيانات شخصية عن الأطباء. لو لقيت بيانات غلط، ابعتلنا على واتساب.</p>
+      <p><a href="https://wa.me/201211422324" target="_blank" rel="noopener" dir="ltr">01211422324</a></p>
+    </div>
   </div>
+  <div class="wrap footline"><span>© 2026 FindTabibi</span><span id="footNote">مفيش أي بيانات مكتوبة بالتخمين.</span></div>
 </footer>
 
 
@@ -172,6 +235,11 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       hoursUnknown:"المواعيد مش متحققة", price:"الكشف",
       claimedOn:"بيانات مقدمة من العيادة في", selfReported:"مش متحقق منها من طرفنا لسه",
       badge:"بيانات متحققة من سجل نقابة أطباء مصر",
+      catHead:"التخصصات", resHead:"عيادات متحققة", areasHead:"دوّر بالمنطقة",
+      claimHead:"عيادتك مش موجودة؟", claimSub:"ابعتلنا اسم العيادة والمنطقة على واتساب، وهنراجع السجل ونضيفها.", claimBtn:"كلّمنا على واتساب",
+      catPeds:"أطفال", catDerm:"جلدية", catInternal:"باطنة", catAll:"كل التخصصات",
+      heroMeta:"{{n}} عيادة متحققة · {{a}} منطقة · القاهرة والجيزة",
+      footSourceH:"المصدر", footClaimH:"استلام العيادة", footNote:"مفيش أي بيانات مكتوبة بالتخمين.",
       emptyTitle:"مفيش نتيجة لـ «{{q}}»",
       emptyBody:"مفيش عيادة بالاسم ده في الدليل. دي أقرب العيادات {{where}} — ولو العيادة اللي بتدور عليها ناقصة، ابعتلنا اسمها.",
       emptyWa:"ابعتلنا اسم العيادة على واتساب",
@@ -213,6 +281,11 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       hoursUnknown:"Hours not verified", price:"Fee",
       claimedOn:"Supplied by the clinic on", selfReported:"not independently checked yet",
       badge:"Verified against the Egyptian Medical Syndicate registry",
+      catHead:"Specialties", resHead:"Verified clinics", areasHead:"Browse by area",
+      claimHead:"Clinic not listed?", claimSub:"Send us the clinic name and area on WhatsApp and we will check the registry.", claimBtn:"Message us on WhatsApp",
+      catPeds:"Pediatrics", catDerm:"Dermatology", catInternal:"Internal medicine", catAll:"All specialties",
+      heroMeta:"{{n}} verified clinics · {{a}} areas · Cairo and Giza",
+      footSourceH:"Source", footClaimH:"Claim a clinic", footNote:"Nothing here is written from guesswork.",
       emptyTitle:"Nothing matched “{{q}}”",
       emptyBody:"No clinic in the directory has that name. These are the nearest clinics {{where}} — if the clinic you want is missing, send us its name.",
       emptyWa:"Send us the clinic name on WhatsApp",
@@ -399,6 +472,19 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     const msg = "السلام عليكم، عايز أضيف عيادة مش موجودة في FindTabibi" + (q ? ": «"+q+"»" : "") + " (" + where + ").";
     return "https://wa.me/201211422324?text=" + encodeURIComponent(msg);
   }
+  function buildCats(){
+    const t=T[lang];
+    const items=[["peds",t.catPeds],["derm",t.catDerm],["internal",t.catInternal],["all",t.catAll]];
+    $("catGrid").innerHTML = items.map(([k,label])=>{
+      const n = k==="all" ? DATA.records.length : DATA.records.filter(r=>r.spec===k).length;
+      const on = (k==="all" ? state.cat==="all" : state.cat===k);
+      return `<button type="button" class="cat${on?" on":""}" data-cat="${k}"><span class="catn">${n}</span><span class="catl">${esc(label)}</span></button>`;
+    }).join("");
+    $("catGrid").querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{
+      state.cat=b.dataset.cat; render();
+      const g=document.getElementById("grid"); if(g) g.scrollIntoView({behavior:"smooth",block:"start"});
+    }));
+  }
   function selText(id){ const el=$(id); return el && el.selectedOptions[0] ? el.selectedOptions[0].textContent : ""; }
 
   function render(){
@@ -420,6 +506,17 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     $("foot3").textContent = t.foot3;
     fillSelects();
     $("badgeTxt").textContent = t.badge;
+    $("catHead").textContent = t.catHead;
+    $("resHead").textContent = t.resHead;
+    $("areasHead").textContent = t.areasHead;
+    $("claimHead").textContent = t.claimHead;
+    $("claimSub").textContent = t.claimSub;
+    $("claimBtn").textContent = t.claimBtn;
+    $("footSourceH").textContent = t.footSourceH;
+    $("footClaimH").textContent = t.footClaimH;
+    $("footNote").textContent = t.footNote;
+    $("heroMeta").textContent = t.heroMeta.replace("{{n}}", DATA.records.length).replace("{{a}}", DATA.stats.areas);
+    buildCats();
     const rows = filtered();
     if(rows.length === 0){
       const where = state.area!=="all" ? t.whereArea.replace("{{area}}", selText("fArea"))
