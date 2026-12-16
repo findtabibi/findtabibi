@@ -2,7 +2,7 @@
  "generated": "2026-12-16",
  "gov": "assiut",
  "markaz": "ديروط",
- "note": "Per-village counts for the 43 Dairut villages, matched against area_ar and address text with word boundaries so a name like ساويرس is not read as the village ساو. The town of ديروط is separate: 42 records.",
+ "note": "Per-village counts for the 43 Dairut villages, matched against area_ar and address text with word boundaries. The town of ديروط is separate and holds 43 records.",
  "villages": [
   {
    "village": "أبو الهدر",
@@ -230,7 +230,7 @@
   },
   {
    "village": "مسارة",
-   "records": 0,
+   "records": 1,
    "doctor": 0,
    "phone": 0,
    "fee": 0
@@ -332,7 +332,6 @@
   "عواجة",
   "قصر حيدر",
   "مزينة",
-  "مسارة",
   "نجع خضر",
   "نزلة العوامر",
   "نزلة بدوي",
@@ -345,7 +344,7 @@
   "نزله ضاهر"
  ],
  "totals": {
-  "records": 26,
+  "records": 27,
   "with_doctor": 17,
   "with_phone": 7,
   "with_fee": 0
