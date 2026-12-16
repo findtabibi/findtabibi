@@ -145,6 +145,25 @@ select,.searchbar input,.btn,.cat,.sortbtn{transition:background-color .18s ease
   *,*::before,*::after{animation:none!important;transition:none!important}
   .motion .reveal{opacity:1!important;transform:none!important}
 }
+
+.hdr-mark{display:flex;align-items:center}
+.hdr-mark svg{width:30px;height:30px;display:block}
+.menu{width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0}
+.menu span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px}
+.menu:active{transform:translateY(1px)}
+.drawer{position:fixed;inset:0;background:rgba(4,8,16,.62);display:none;z-index:60;padding:0}
+.drawer.open{display:block}
+.drawerbox{position:absolute;inset-block:0;inset-inline-start:0;width:min(86vw,360px);background:var(--card);border-inline-end:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;transform:translateX(0);animation:drawerIn .22s ease}
+body[dir=ltr] .drawerbox{animation:drawerInL .22s ease}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes drawerInL{from{transform:translateX(-100%)}to{transform:none}}
+.drawerhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drawerhead h2{font-size:18px;margin:0;color:var(--ink);font-weight:500}
+.drawerclose{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.drawerlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.drawerlist li{font-size:13.5px;color:var(--muted);line-height:1.8;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.drawerlist b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px;font-weight:600}
+.drawerfoot{margin-top:auto}
 .rtl-flip{transform:scaleX(-1)}
 body[dir=ltr] .rtl-flip{transform:none}
 </style>
@@ -156,14 +175,26 @@ body[dir=ltr] .rtl-flip{transform:none}
 <body dir="rtl">
 <header>
   <div class="wrap hrow">
-    <a class="logo" href="./" aria-label="FindTabibi">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d63b0"/><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14.5 24.5h3.6l1.9-3.4 2.4 6 1.7-2.6h2.4" stroke="#cfe7fb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><b>FindTabibi</b><span id="tagline">دليل عيادات خاصة متحققة</span></span>
-    </a>
+    <button class="menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
     <div class="spacer"></div>
-    <button class="lang" id="langBtn" type="button">English</button>
+    <span class="hdr-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0d63b0"/><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span>
   </div>
 </header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawerbox">
+    <div class="drawerhead">
+      <h2 id="drawerTitle">دليل الموقع</h2>
+      <button class="drawerclose" id="drawerClose" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <ul class="drawerlist" id="drawerList"></ul>
+    <div class="drawerfoot">
+      <button class="lang" id="langBtn" type="button">English</button>
+    </div>
+  </div>
+</div>
 
 <main>
   <section class="hero">
@@ -261,6 +292,11 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       hoursUnknown:"المواعيد مش متحققة", price:"الكشف",
       claimedOn:"بيانات مقدمة من العيادة في", selfReported:"مش متحقق منها من طرفنا لسه",
       badge:"بيانات متحققة من سجل نقابة أطباء مصر",
+      guideTitle:"دليل الموقع",
+      guide:[["إيه FindTabibi","دليل عيادات خاصة في القاهرة والجيزة، عربي وإنجليزي، بلا إعلانات."],
+             ["البيانات متحققة","كل عيادة مأخوذة من سجل المنشآت الطبية بنقابة أطباء مصر، وتاريخ التحقق مكتوب على كل نتيجة."],
+             ["إزاي تدوّر","اكتب اسم العيادة أو الطبيب، أو اختار المحافظة والمنطقة والتخصص، أو رتّب بالأقرب."],
+             ["استلام العيادة","لو العيادة بتاعتك، اضغط «استلم عيادتك» على الكارت وابعتلنا على واتساب."]],
       catHead:"التخصصات", resHead:"عيادات متحققة", areasHead:"دوّر بالمنطقة",
       claimHead:"عيادتك مش موجودة؟", claimSub:"ابعتلنا اسم العيادة والمنطقة على واتساب، وهنراجع السجل ونضيفها.", claimBtn:"كلّمنا على واتساب",
       catPeds:"أطفال", catDerm:"جلدية", catInternal:"باطنة", catAll:"كل التخصصات",
@@ -307,6 +343,11 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       hoursUnknown:"Hours not verified", price:"Fee",
       claimedOn:"Supplied by the clinic on", selfReported:"not independently checked yet",
       badge:"Verified against the Egyptian Medical Syndicate registry",
+      guideTitle:"Site guide",
+      guide:[["What FindTabibi is","A directory of private clinics in Cairo and Giza, in Arabic and English, with no ads."],
+             ["Where the data comes from","Every clinic comes from the Medical Syndicate's facility registry, and each result carries its verification date."],
+             ["How to search","Type a clinic or doctor name, or pick governorate, area and specialty, or sort by nearest."],
+             ["Claiming a clinic","If the clinic is yours, tap Claim on the card and message us on WhatsApp."]],
       catHead:"Specialties", resHead:"Verified clinics", areasHead:"Browse by area",
       claimHead:"Clinic not listed?", claimSub:"Send us the clinic name and area on WhatsApp and we will check the registry.", claimBtn:"Message us on WhatsApp",
       catPeds:"Pediatrics", catDerm:"Dermatology", catInternal:"Internal medicine", catAll:"All specialties",
@@ -497,6 +538,13 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     const msg = "السلام عليكم، عايز أضيف عيادة مش موجودة في FindTabibi" + (q ? ": «"+q+"»" : "") + " (" + where + ").";
     return "https://wa.me/201211422324?text=" + encodeURIComponent(msg);
   }
+  function renderGuide(){
+    const t=T[lang];
+    $("drawerTitle").textContent = t.guideTitle;
+    $("drawerList").innerHTML = t.guide.map(g=>`<li><b>${esc(g[0])}</b>${esc(g[1])}</li>`).join("");
+  }
+  function openDrawer(){ $("drawer").classList.add("open"); $("menuBtn").setAttribute("aria-expanded","true"); }
+  function closeDrawer(){ $("drawer").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded","false"); }
   function buildCats(){
     const t=T[lang];
     const counts = {};
@@ -546,6 +594,7 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     $("footNote").textContent = t.footNote;
     $("heroMeta").textContent = t.heroMeta.replace("{{n}}", DATA.records.length).replace("{{a}}", DATA.stats.areas);
     buildCats();
+    renderGuide();
     const rows = filtered();
     if(rows.length === 0){
       const where = state.area!=="all" ? t.whereArea.replace("{{area}}", selText("fArea"))
@@ -569,6 +618,10 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
   $("fArea").addEventListener("change", e=>{ state.area=e.target.value; render(); });
   $("fCat").addEventListener("change", e=>{ state.cat=e.target.value; render(); });
   $("sortBtn").addEventListener("click", ()=>{ state.nearest=!state.nearest; render(); });
+  $("menuBtn").addEventListener("click", openDrawer);
+  $("drawerClose").addEventListener("click", closeDrawer);
+  $("drawer").addEventListener("click", e=>{ if(e.target.id==="drawer") closeDrawer(); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDrawer(); });
   render();
   if("IntersectionObserver" in window){
     const io=new IntersectionObserver(es=>{
