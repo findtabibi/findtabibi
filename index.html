@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FindTabibi — دليل العيادات الخاصة في مصر: القاهرة، الجيزة، الإسكندرية، الغربية، أسيوط</title>
-<meta name="description" content="ابحث عن عيادة خاصة في القاهرة والجيزة — أطفال، جلدية، باطنة: العنوان، المنطقة، ونوع العيادة، ببيانات متحققة من سجل نقابة أطباء مصر.">
+<title>FindTabibi — دليل العيادات الخاصة في مصر</title>
+<meta name="description" content="ابحث عن عيادة خاصة في محافظات مصر — بالمنطقة والتخصص: العنوان، المنطقة، ونوع العيادة، ببيانات متحققة من سجل نقابة أطباء مصر.">
 <link rel="canonical" href="https://findtabibi.github.io/findtabibi/">
-<meta property="og:title" content="FindTabibi — دليل العيادات الخاصة في القاهرة والجيزة">
+<meta property="og:title" content="FindTabibi — دليل العيادات الخاصة في مصر">
 <meta property="og:description" content="بيانات متحققة من سجل نقابة أطباء مصر. ابحث بالمنطقة والتخصص.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d63b0'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -285,7 +285,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     ar: {
       tagline:"دليل عيادات خاصة متحققة",
       h1:"دوّر على عيادة خاصة قريبة منك",
-      sub:"بيانات متحققة من سجل المنشآت الطبية بنقابة أطباء مصر — القاهرة، الجيزة، الإسكندرية، الغربية، أسيوط.",
+      sub:"دليل عيادات خاصة من سجل المنشآت الطبية بنقابة أطباء مصر، في محافظات مصر — البيانات متحققة، والتاريخ مكتوب على كل نتيجة.",
       ph:"اكتب اسم العيادة أو المنطقة… مثل: جلدية مدينة نصر",
       allGov:"كل المحافظات", allArea:"كل المناطق", allCat:"كل التخصصات", govCG:"القاهرة والجيزة",
       allClinics:"كل العيادات في النطاق", knownNote:"منها {{k}} عيادة بتخصص مذكور في السجل، والباقي تخصصه غير مذكور.",
@@ -336,7 +336,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     en: {
       tagline:"Verified private clinics",
       h1:"Find a private clinic near you",
-      sub:"Verified against the Egyptian Medical Syndicate's facility registry — Cairo, Giza, Alexandria, Gharbia and Assiut.",
+      sub:"Private clinics drawn from the Egyptian Medical Syndicate's facility registry, across Egypt's governorates — each result carries its verification date.",
       ph:"Search a clinic or area…",
       allGov:"All governorates", allArea:"All areas", allCat:"All specialties", govCG:"Cairo and Giza",
       allClinics:"All clinics in scope", knownNote:"{{k}} of them have a specialty stated in the registry; the rest do not.",
@@ -620,9 +620,13 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     $("footSourceH").textContent = t.footSourceH;
     $("footClaimH").textContent = t.footClaimH;
     $("footNote").textContent = t.footNote;
-    const _areaCount = new Set(DATA.records.map(r=>r.gov+"|"+r.area_ar)).size;
-    $("heroMeta").textContent = t.heroMeta.replace("{{n}}", DATA.records.length).replace("{{a}}", _areaCount)
-      .replace("{{g}}", state.gov==="cg" ? t.govCG : (state.gov==="all" ? t.allGov : (selText("fGov")||t.allGov)));
+    const _recs = Array.isArray(DATA.records) ? DATA.records : [];
+    const _areaCount = new Set(_recs.map(r=>r.gov+"|"+r.area_ar)).size;
+    const _govLabel = state.gov==="cg" ? t.govCG : (state.gov==="all" ? t.allGov : (selText("fGov") || t.allGov));
+    $("heroMeta").textContent = t.heroMeta
+      .replace("{{n}}", String(_recs.length || 0))
+      .replace("{{a}}", String(_areaCount || 0))
+      .replace("{{g}}", _govLabel || "");
     buildCats();
     renderGuide();
     const rows = filtered();
