@@ -694,9 +694,11 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
     const _recs = Array.isArray(DATA.records) ? DATA.records : [];
     const _areaCount = new Set(_recs.map(r=>r.gov+"|"+r.area_ar)).size;
     const _govLabel = state.gov==="all" ? t.allGov : (selText("fGov") || t.allGov);
+    const _nShow = FULL ? (_recs.length || 0) : ((DATA.stats && DATA.stats.total) || _recs.length || 0);
+    const _aShow = FULL ? (_areaCount || 0) : ((DATA.stats && DATA.stats.areas) || _areaCount || 0);
     $("heroMeta").textContent = t.heroMeta
-      .replace("{{n}}", String(_recs.length || 0))
-      .replace("{{a}}", String(_areaCount || 0))
+      .replace("{{n}}", String(_nShow))
+      .replace("{{a}}", String(_aShow))
       .replace("{{g}}", _govLabel || "");
     buildCats();
     renderGuide();
