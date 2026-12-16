@@ -100,17 +100,21 @@ def fill(template, tokens):
     return out
 
 
-def is_registry(rec):
-    """Records imported from a published directory carry imported=true; everything else,
-    including owner-supplied rows that were folded into a registry record, shows the
-    registry as its source."""
-    return not rec.get('imported')
-
-
 def source_line(rec, date_ar):
-    if is_registry(rec):
-        return 'مأخوذ من السجل المنشور · %s' % date_ar
-    return 'من مصدر منشور · %s' % (rec.get('source_name') or '').strip()
+    """The one line that credits where a record came from.
+
+    Owner-supplied rows credit the owner first and mention the registry only when the row
+    really is in it. Imported rows name their published source. Everything else is the
+    syndicate registry.
+    """
+    if rec.get('owner_added'):
+        line = 'بمعرفة صاحب الدليل'
+        if rec.get('merged'):
+            line += ' · ومسجلة كذلك في سجل النقابة'
+        return line
+    if rec.get('imported'):
+        return 'من مصدر منشور · %s' % (rec.get('source_name') or '').strip()
+    return 'مأخوذ من السجل المنشور · %s' % date_ar
 
 
 def address_line(rec):
