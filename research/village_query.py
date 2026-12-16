@@ -50,7 +50,7 @@ def main():
                     continue
                 calls += 1
                 rows = None
-                for attempt in range(3):
+                for attempt in range(2):
                     try:
                         rows = query('اسيوط', t, v)
                     except Exception as exc:
@@ -58,7 +58,7 @@ def main():
                         rows = None
                     if rows:
                         break
-                    time.sleep(1.2 + attempt)
+                    time.sleep(0.8 + attempt)
                 for row in rows or []:
                     key = ((row.get('NAME') or '').strip(),
                            (row.get('CLINIC_DETAILS') or '').strip())
