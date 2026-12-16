@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""FindTabibi static site builder.
+
+The whole site is generated from one data store: build/data/data-all.json.
+Nothing else is a source. Edit records there, re-run this, commit.
+
+Usage, from the repository root:
+
+    python3 build/build.py
+
+    OUT_DIR=/tmp/preview BASE_URL='http://localhost:8000' python3 build/build.py
+
+Environment:
+    OUT_DIR   where to write the site (default: the repository root)
+    BASE_URL  absolute site URL used in canonical links, the sitemap and robots.txt
+              (default: https://findtabibi.github.io/findtabibi)
+
+Writes: index.html, data.json, data-<gov>.json (27), data-cg.json, data-all.json,
+gov/<gov>.html (27), areas/<slug>.html (one per area), sitemap.xml, robots.txt,
+terms.html, privacy.html, the Google verification file and fonts/.
+
+Record fields consumed: name_ar, addr_ar, addr_display, gov, gov_ar, gov_en,
+area_ar, area_en, spec, doctor_ar, phones, verified_at, source, id.
+"""
+
+import html
+import json
+import os
+import re
+import shutil
+from collections import Counter, OrderedDict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STORE = os.path.join(HERE, 'data', 'data-all.json')
+TPL = os.path.join(HERE, 'templates')
+STATIC = os.path.join(HERE, 'static')
+
+OUT = os.environ.get('OUT_DIR') or os.path.dirname(HERE)
+BASE = (os.environ.get('BASE_URL') or 'https://findtabibi.github.io/findtabibi').rstrip('/')
+
+UNSPECIFIED = 'غير محدد'
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+DEFAULT_SOURCE = 'https://www.ems.org.eg/services/inquiry?type=facilities'
+
+
+def arabic_date(iso):
+    """2026-12-15 -> 15 ديسمبر 2026"""
+    y, m, d = iso.split('-')[:3]
+    return '%d %s %s' % (int(d), AR_MONTHS[int(m) - 1], y)
+
+
+def slug(text):
+    """Area name -> filename stem. Runs of anything non-word become one dash."""
+    s = re.sub(r'[^\w\u0621-\u064A0-9]+', '-', text, flags=re.U)
+    return s.strip('-')
+
+
+def esc(text):
+    """Escape a data value for HTML. Only the characters that change meaning; quotes stay
+    as published, and the map link keeps its own unescaped &."""
+    return html.escape(text or '')
+
+
+def jdump(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+
+
+def write(path, text):
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+
+
+def gov_order():
+    """Display order for governorate lists, kept in build/gov_order.txt.
+
+    It is not a ranking: the order was set on the live site and is preserved here so a
+    rebuild does not reshuffle every governorate page, the dropdown and the sitemap.
+    Edit the file to change the order.
+    """
+    with open(os.path.join(HERE, 'gov_order.txt'), encoding='utf-8') as fh:
+        return [line.strip() for line in fh if line.strip()]
+
+
+def read_tpl(name):
+    with open(os.path.join(TPL, name), encoding='utf-8') as fh:
+        return fh.read()
+
+
+def fill(template, tokens):
+    out = template
+    for key, value in tokens.items():
+        out = out.replace('{{%s}}' % key, value)
+    left = re.findall(r'\{\{[A-Z_]+\}\}', out)
+    if left:
+        raise SystemExit('unfilled template tokens: %s' % ', '.join(sorted(set(left))))
+    return out
+
+
+def is_registry(rec):
+    """Records imported from a published directory carry imported=true; everything else,
+    including owner-supplied rows that were folded into a registry record, shows the
+    registry as its source."""
+    return not rec.get('imported')
+
+
+def source_line(rec, date_ar):
+    if is_registry(rec):
+        return 'مأخوذ من السجل المنشور · %s' % date_ar
+    return 'من مصدر منشور · %s' % (rec.get('source_name') or '').strip()
+
+
+def address_line(rec):
+    return (rec.get('addr_ar') or rec.get('addr_display') or '').strip()
+
+
+def card(rec, date_ar):
+    name = esc(rec.get('name_ar') or '')
+    addr = esc(address_line(rec))
+    doctor = esc((rec.get('doctor_ar') or '').strip())
+    parts = ['<li><span class="nm">%s</span>' % name]
+    if doctor:
+        parts.append('<span class="ad">الطبيب: %s</span>' % doctor)
+    if addr:
+        parts.append('<span class="ad">%s</span>' % addr)
+    parts.append('<span class="meta">%s</span>' % source_line(rec, date_ar))
+    query = ' '.join(x for x in (name, addr, esc(rec.get('gov_ar') or '')) if x)
+    parts.append('<a class="ad" href="https://www.google.com/maps/search/?api=1&query=%s"'
+                 ' target="_blank" rel="noopener">الموقع</a></li>' % query)
+    return ''.join(parts)
+
+
+def main():
+    with open(STORE, encoding='utf-8') as fh:
+        store = json.load(fh)
+
+    records = store['records']
+    specs = store['specs']
+    cats = store['cats']
+    gov_points = store['gov_points']
+
+    verified_at = max((r.get('verified_at') or '') for r in records)
+    date_ar = arabic_date(verified_at)
+
+    gov_counts = Counter(r['gov'] for r in records)
+    gov_meta = OrderedDict()
+    for r in records:
+        gov_meta.setdefault(r['gov'], (r.get('gov_ar') or r['gov'], r.get('gov_en') or r['gov']))
+    govs = [{'code': code, 'ar': gov_meta[code][0], 'en': gov_meta[code][1], 'n': gov_counts[code]}
+            for code in gov_order() if code in gov_meta]
+
+    by_spec = Counter(r.get('spec') or 'unknown' for r in records)
+    stats_rich = OrderedDict()
+    stats_rich['total'] = len(records)
+    stats_rich['by_spec'] = OrderedDict((k, by_spec.get(k, 0)) for k in specs)
+    stats_rich['cairo'] = gov_counts.get('cairo', 0)
+    stats_rich['giza'] = gov_counts.get('giza', 0)
+
+    # area buckets: every (governorate, area) pair that is not the unspecified bucket
+    area_order = OrderedDict()
+    for r in records:
+        area = (r.get('area_ar') or UNSPECIFIED).strip()
+        if area == UNSPECIFIED:
+            continue
+        key = (r['gov'], area)
+        area_order.setdefault(key, []).append(r)
+    stats_rich['areas'] = len(area_order)
+    stats_rich['phones'] = sum(1 for r in records if r.get('phones'))
+
+    stats_pub = OrderedDict([('total', len(records)), ('verified_at', verified_at)])
+
+    # ---------------- data files ----------------
+    write('data-all.json', jdump(OrderedDict([
+        ('records', records), ('stats', stats_pub), ('specs', specs),
+        ('cats', cats), ('gov_points', gov_points)])))
+
+    write('data.json', jdump(OrderedDict([
+        ('govs', govs), ('records', records[:24]),
+        ('stats', stats_rich), ('specs', specs), ('cats', cats)])))
+
+    for g in govs:
+        sub = [r for r in records if r['gov'] == g['code']]
+        write('data-%s.json' % g['code'], jdump(OrderedDict([
+            ('records', sub), ('stats', OrderedDict([('total', len(sub)), ('verified_at', verified_at)])),
+            ('specs', specs), ('cats', cats), ('gov_points', gov_points)])))
+
+    cg = [r for r in records if r['gov'] in ('cairo', 'giza')]
+    write('data-cg.json', jdump(OrderedDict([
+        ('records', cg), ('stats', OrderedDict([('total', len(cg)), ('verified_at', verified_at)])),
+        ('specs', specs), ('cats', cats), ('gov_points', gov_points)])))
+
+    # ---------------- area pages ----------------
+    area_rows = []
+    for (gov, area), rows in area_order.items():
+        area_rows.append((gov, area, len(rows), slug(area), rows))
+    for gov, area, n, stem, rows in area_rows:
+        gov_ar = gov_meta[gov][0]
+        groups = []
+        for spec_key in specs:
+            spec_recs = sorted((r for r in rows if (r.get('spec') or 'unknown') == spec_key),
+                               key=lambda r: r.get('name_ar') or '')
+            if not spec_recs:
+                continue
+            label = specs[spec_key][0]
+            groups.append('<li style="background:none;border:0;padding:6px 2px 0">'
+                          '<b style="font-size:14px">%s (%d)</b></li>' % (label, len(spec_recs)))
+            groups.extend(card(r, date_ar) for r in spec_recs)
+        page = fill(read_tpl('page_area.html'), {
+            'TITLE': 'عيادات خاصة في %s — %s | FindTabibi' % (area, gov_ar),
+            'DESC': '%d عيادة خاصة في %s (%s) بعناوينها وتخصصاتها، مأخوذة من سجل المنشآت '
+                    'الطبية المنشور بنقابة أطباء مصر.' % (n, area, gov_ar),
+            'CANON': '%s/areas/%s-%s.html' % (BASE, gov, stem),
+            'CRUMB': '<a href="../">FindTabibi</a> › %s › %s' % (gov_ar, area),
+            'H1': 'عيادات خاصة في %s' % area,
+            'LEAD': '%d عيادة خاصة في %s — الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة '
+                    'أطباء مصر، ومن مصادر منشورة أخرى (بيانات مستشفيات جامعية وأدلة عيادات '
+                    'وروابط خرائط أرسلها صاحب الدليل)، بتاريخ %s. كل عيادة مكتوب تحتها مصدرها.'
+                    % (n, gov_ar, date_ar),
+            'CARDS': ''.join(groups),
+            'FOOTER': 'الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر ومن مصادر '
+                      'منشورة أخرى، وكل عيادة مكتوب تحتها مصدرها. التليفون والمواعيد لسه مش '
+                      'متحققة، عشان كده مش مكتوبة إلا لو المصدر نفسه نشرها.',
+        })
+        write('areas/%s-%s.html' % (gov, stem), page)
+
+    # ---------------- governorate pages ----------------
+    for g in govs:
+        code, gov_ar, n = g['code'], g['ar'], g['n']
+        sub = [r for r in records if r['gov'] == code]
+        gov_spec = Counter(r.get('spec') or 'unknown' for r in sub)
+        spec_rows = ''.join(
+            '<tr><th>%s</th><td>%d</td></tr>' % (specs[k][0], gov_spec.get(k, 0))
+            for k in specs if gov_spec.get(k, 0))
+        gov_areas = [(area, len(rows), rows) for (gv, area), rows in area_order.items() if gv == code]
+        first_seen = {}
+        for i, r in enumerate(sub):
+            first_seen.setdefault((r.get('area_ar') or UNSPECIFIED).strip(), i)
+        gov_areas.sort(key=lambda t: (-t[1], first_seen.get(t[0], 0)))
+        chips = ' '.join('<a class="chip" href="../areas/%s-%s.html">%s <b>%d</b></a>'
+                         % (code, slug(area), area, cnt) for area, cnt, _ in gov_areas)
+        page = fill(read_tpl('page_gov.html'), {
+            'TITLE': 'عيادات خاصة في %s | FindTabibi' % gov_ar,
+            'DESC': 'دليل عيادات خاصة في %s — %d عيادة، الاسم والعنوان مأخوذان من سجل المنشآت '
+                    'الطبية المنشور بنقابة أطباء مصر.' % (gov_ar, n),
+            'CANON': '%s/gov/%s.html' % (BASE, code),
+            'CRUMB': '<a href="../">FindTabibi</a> › %s' % gov_ar,
+            'H1': 'عيادات خاصة في %s' % gov_ar,
+            'LEAD': '%d عيادة خاصة، الاسم والعنوان مأخوذان من سجل المنشآت الطبية المنشور بنقابة '
+                    'أطباء مصر، بتاريخ %s.' % (n, date_ar),
+            'SPECHEAD': 'التخصصات في %s' % gov_ar,
+            'SPECROWS': spec_rows,
+            'CHIPS': chips,
+            'FOOTER': 'الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر. التليفون '
+                      'والمواعيد لسه مش متحققة، عشان كده مش مكتوبة.',
+        })
+        write('gov/%s.html' % code, page)
+
+    # ---------------- homepage ----------------
+    grid_rows = [(gov, area, n, stem) for gov, area, n, stem, _ in area_rows]
+    grid_rows.sort(key=lambda t: (-t[2], t[1]))
+    areagrid = ' '.join('<a href="areas/%s-%s.html">عيادات %s (%d)</a>' % (gov, stem, area, n)
+                        for gov, area, n, stem in grid_rows)
+    data_blob = jdump(OrderedDict([
+        ('gov_points', gov_points), ('govs', govs),
+        ('records', sample_one_per_gov(records)), ('cats', cats), ('specs', specs),
+        ('verified_at', verified_at),
+        ('source', store.get('source') or DEFAULT_SOURCE),
+        ('stats', stats_rich)]))
+    write('index.html', fill(read_tpl('index.html'), {'DATA': data_blob, 'AREAGRID': areagrid}))
+
+    # ---------------- sitemap, robots, static ----------------
+    urls = ['%s/' % BASE]
+    urls += ['%s/gov/%s.html' % (BASE, code) for code in gov_points if code in gov_meta]
+    urls += ['%s/areas/%s-%s.html' % (BASE, gov, stem) for gov, area, n, stem in grid_rows]
+    urls += ['%s/?clinic=%s&amp;gov=%s' % (BASE, r.get('id'), r['gov']) for r in records]
+    urls += ['%s/terms.html' % BASE, '%s/privacy.html' % BASE]
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sitemap += ['  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (u, verified_at) for u in urls]
+    sitemap.append('</urlset>')
+    write('sitemap.xml', '\n'.join(sitemap))
+
+    write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % BASE)
+
+    for name in sorted(os.listdir(STATIC)):
+        src = os.path.join(STATIC, name)
+        dst = os.path.join(OUT, name)
+        if os.path.isdir(src):
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+        else:
+            os.makedirs(OUT, exist_ok=True)
+            shutil.copy(src, dst)
+
+    print('built %d records, %d governorates, %d area pages into %s'
+          % (len(records), len(govs), len(area_rows), OUT))
+
+
+def sample_one_per_gov(records, cap=24):
+    """The homepage's first screen: the first record of each governorate, capped."""
+    seen = OrderedDict()
+    for r in records:
+        seen.setdefault(r['gov'], r)
+    return list(seen.values())[:cap]
+
+
+if __name__ == '__main__':
+    main()
