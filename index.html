@@ -113,6 +113,10 @@ body[dir=ltr] .arealinks a{margin:0 8px 0 0}
 .cat.on{border-color:var(--gold);background:rgba(255,204,61,.08)}
 .catn{font-size:19px;font-weight:800;color:var(--gold);line-height:1.2}
 .catl{font-size:13px;color:var(--ink-2);font-weight:600}
+.catall{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;color:var(--ink);font-size:13.5px;font-weight:600}
+.catall b{color:var(--gold);font-size:16px}
+.catall.on{border-color:var(--gold);background:rgba(255,204,61,.08)}
+.catnote{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
 .areagrid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .areagrid a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
 .areagrid a:hover{border-color:var(--gold);color:var(--gold)}
@@ -221,6 +225,7 @@ body[dir=ltr] .rtl-flip{transform:none}
   <section class="wrap band reveal">
     <div class="sec-head"><h2 id="catHead">التخصصات</h2></div>
     <div class="catgrid" id="catGrid"></div>
+    <div id="catAllWrap"></div>
   </section>
 
   <section class="wrap band reveal">
@@ -283,6 +288,7 @@ const DATA = {"records":[{"name_ar":"ايهاب ابراهيم ابو العيو
       sub:"بيانات متحققة من سجل المنشآت الطبية بنقابة أطباء مصر — القاهرة، الجيزة، الإسكندرية، الغربية، أسيوط.",
       ph:"اكتب اسم العيادة أو المنطقة… مثل: جلدية مدينة نصر",
       allGov:"كل المحافظات", allArea:"كل المناطق", allCat:"كل التخصصات", govCG:"القاهرة والجيزة",
+      allClinics:"كل العيادات في النطاق", knownNote:"منها {{k}} عيادة بتخصص مذكور في السجل، والباقي تخصصه غير مذكور.",
       nearest:"الأقرب الأول", count:"عيادة متحققة",
       countOf:"من إجمالي {{total}} في الدليل",
       verified:"متحقق", on:"في", source:"المصدر",
@@ -333,6 +339,7 @@ const DATA = {"records":[{"name_ar":"ايهاب ابراهيم ابو العيو
       sub:"Verified against the Egyptian Medical Syndicate's facility registry — Cairo, Giza, Alexandria, Gharbia and Assiut.",
       ph:"Search a clinic or area…",
       allGov:"All governorates", allArea:"All areas", allCat:"All specialties", govCG:"Cairo and Giza",
+      allClinics:"All clinics in scope", knownNote:"{{k}} of them have a specialty stated in the registry; the rest do not.",
       nearest:"Nearest first", count:"verified clinics",
       countOf:"of {{total}} in the directory",
       verified:"Verified", on:"on", source:"Source",
@@ -566,16 +573,23 @@ const DATA = {"records":[{"name_ar":"ايهاب ابراهيم ابو العيو
     DATA.records.forEach(r=>{ if(!inGov(r)) return; total++; counts[r.spec]=(counts[r.spec]||0)+1; });
     const top = Object.keys(counts).filter(k=>k!=="unknown").sort((a,b)=>counts[b]-counts[a]).slice(0,6)
       .map(k=>[k, (SPECS[k]||[k,k])[lang==="ar"?0:1]]);
-    const items = top.concat([["all", t.catAll]]);
+    const items = top;
     $("catGrid").innerHTML = items.map(([k,label])=>{
       const n = k==="all" ? total : (counts[k]||0);
       const on = (k==="all" ? state.cat==="all" : state.cat===k);
       return `<button type="button" class="cat${on?" on":""}" data-cat="${k}"><span class="catn">${n}</span><span class="catl">${esc(label)}</span></button>`;
     }).join("");
     $("catGrid").querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{
-      state.cat=b.dataset.cat; render();
+      state.cat=b.dataset.cat; state.shown=24; render();
       const g=document.getElementById("grid"); if(g) g.scrollIntoView({behavior:"smooth",block:"start"});
     }));
+    const knownTotal = items.reduce((n,it)=>n+(counts[it[0]]||0), 0);
+    $("catAllWrap").innerHTML = `<button type="button" class="catall${state.cat==="all"?" on":""}" id="catAll">` +
+      `<span>${esc(t.allClinics)}</span><b>${total}</b></button>` +
+      `<p class="catnote">${esc(t.knownNote.replace("{{k}}", knownTotal))}</p>`;
+    const ca = document.getElementById("catAll");
+    if(ca) ca.addEventListener("click", ()=>{ state.cat="all"; state.shown=24; render();
+      const g=document.getElementById("grid"); if(g) g.scrollIntoView({behavior:"smooth",block:"start"}); });
   }
   function selText(id){ const el=$(id); return el && el.selectedOptions[0] ? el.selectedOptions[0].textContent : ""; }
 
