@@ -620,7 +620,8 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     $("footSourceH").textContent = t.footSourceH;
     $("footClaimH").textContent = t.footClaimH;
     $("footNote").textContent = t.footNote;
-    $("heroMeta").textContent = t.heroMeta.replace("{{n}}", DATA.records.length).replace("{{a}}", DATA.stats.areas)
+    const _areaCount = new Set(DATA.records.map(r=>r.gov+"|"+r.area_ar)).size;
+    $("heroMeta").textContent = t.heroMeta.replace("{{n}}", DATA.records.length).replace("{{a}}", _areaCount)
       .replace("{{g}}", state.gov==="cg" ? t.govCG : (state.gov==="all" ? t.allGov : (selText("fGov")||t.allGov)));
     buildCats();
     renderGuide();
