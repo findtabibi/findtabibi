@@ -9,89 +9,91 @@
 <meta property="og:title" content="FindTabibi — دليل العيادات الخاصة في القاهرة والجيزة">
 <meta property="og:description" content="بيانات متحققة من سجل نقابة أطباء مصر. ابحث بالمنطقة والتخصص.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c7b'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d63b0'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
-  --ink:#0f2b33; --muted:#5b7379; --teal:#0e7c7b; --teal-d:#0a5f5e; --mint:#e8f4f2;
-  --sand:#f7faf9; --line:#dce8e6; --warn:#a8641a; --ok:#147d4f; --card:#ffffff;
-  --shadow:0 1px 2px rgba(15,43,51,.06),0 8px 24px rgba(15,43,51,.06);
+  --ink:#102a43; --ink-2:#334e68; --muted:#5c7189; --blue:#0d63b0; --blue-d:#0a4c88;
+  --tint:#e9f2fb; --tint-2:#f4f9fd; --sand:#f7fafd; --line:#dce7f3; --line-2:#eef3f9;
+  --warn:#9a6516; --ok:#137a4d; --card:#fff;
+  --shadow:0 1px 2px rgba(16,42,67,.05),0 10px 28px rgba(16,42,67,.06);
+  --shadow-2:0 2px 6px rgba(16,42,67,.07),0 16px 40px rgba(16,42,67,.09);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:15px}
 body[dir=ltr]{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
-a{color:var(--teal-d)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hrow{display:flex;align-items:center;gap:12px;height:64px}
+a{color:var(--blue-d)}
+h1,h2,h3{letter-spacing:-.2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo svg{width:34px;height:34px;flex:0 0 auto}
-.logo b{font-size:19px;letter-spacing:.2px}
-.logo span{display:block;font-size:11.5px;color:var(--muted);font-weight:400;line-height:1.2}
+.logo svg{width:32px;height:32px;flex:0 0 auto;border-radius:9px}
+.logo b{font-size:18px;font-weight:700;letter-spacing:.1px}
+.logo span{display:block;font-size:11px;color:var(--muted);font-weight:400;line-height:1.2}
 .spacer{flex:1}
-.lang{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
-.lang:hover{border-color:var(--teal);color:var(--teal-d)}
-.hero{padding:30px 0 8px}
-.hero h1{font-size:clamp(23px,3.4vw,34px);line-height:1.35;margin:0 0 8px;letter-spacing:-.2px}
-.hero p{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:60ch}
+.lang{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+.lang:hover{border-color:var(--blue);color:var(--blue-d);background:var(--tint-2)}
+.hero{padding:26px 0 4px}
+.hero h1{font-size:clamp(22px,4.6vw,32px);line-height:1.32;margin:0 0 8px;font-weight:700}
+.hero p{margin:0 0 16px;color:var(--muted);font-size:14.5px;max-width:62ch}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--tint);color:var(--blue-d);border:1px solid #c9dff6;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:600;margin-bottom:12px}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
 .searchbar{position:relative}
-.searchbar input{width:100%;padding:16px 48px 16px 16px;border:1px solid var(--line);border-radius:14px;font-size:16px;background:#fff;box-shadow:var(--shadow);outline:none;font-family:inherit;color:var(--ink)}
-body[dir=ltr] .searchbar input{padding:16px 16px 16px 48px}
-.searchbar input:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--mint)}
-.searchbar .ic{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);opacity:.45;pointer-events:none}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
-select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235b7379' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-position:left 12px center;border:1px solid var(--line);border-radius:11px;padding:11px 14px;padding-left:34px;font-size:14px;color:var(--ink);font-family:inherit;cursor:pointer;min-width:150px}
-body[dir=ltr] select{background-position:right 12px center;padding:11px 34px 11px 14px}
-select:focus{outline:none;border-color:var(--teal)}
-.sortbtn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 14px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
-.sortbtn[aria-pressed=true]{background:var(--mint);border-color:var(--teal);color:var(--teal-d);font-weight:600}
-.count{color:var(--muted);font-size:13.5px;margin:16px 0 12px}
-.count b{color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:28px}
-@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
-.card h3{margin:0;font-size:16.5px;line-height:1.4}
-.doc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--teal-d)}
-.doc b{font-weight:600}
-.wanum{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.wanum a{color:var(--teal-d);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--teal)}
+.searchbar input{width:100%;height:50px;padding:0 44px 0 16px;border:1px solid var(--line);border-radius:14px;font-size:15.5px;background:#fff;box-shadow:var(--shadow);outline:none;font-family:inherit;color:var(--ink);transition:.15s}
+body[dir=ltr] .searchbar input{padding:0 16px 0 44px}
+.searchbar input:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--tint)}
+.searchbar .ic{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+@media(min-width:760px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+select{appearance:none;width:100%;height:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2363787f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-position:left 12px center;border:1px solid var(--line);border-radius:12px;padding:0 14px;padding-left:32px;font-size:13.5px;color:var(--ink-2);font-family:inherit;cursor:pointer}
+body[dir=ltr] select{background-position:right 12px center;padding:0 32px 0 14px}
+select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--tint)}
+.sortbtn{border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;padding:0 12px;font-size:13.5px;font-family:inherit;color:var(--ink-2);cursor:pointer;transition:.15s}
+.sortbtn:hover{border-color:#c7d9ec}
+.sortbtn[aria-pressed=true]{background:var(--tint);border-color:#b7d3ef;color:var(--blue-d);font-weight:700}
+.count{color:var(--muted);font-size:12.5px;margin:18px 0 12px;display:flex;align-items:center;gap:6px}
+.count b{color:var(--ink);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;padding-bottom:26px}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr;gap:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:.16s}
+.card:hover{box-shadow:var(--shadow-2);border-color:#cbdcef;transform:translateY(-1px)}
+.card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;color:var(--ink)}
+.doc{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--blue-d);background:var(--tint);border-radius:8px;padding:3px 8px;align-self:flex-start}
+.doc b{font-weight:700}
+.wanum{font-size:11.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wanum a{color:var(--blue-d);font-weight:700;text-decoration:none;border-bottom:1px dotted #9cc3e8}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--mint);color:var(--teal-d);font-weight:600}
-.chip.area{background:#eef2f7;color:#3a4d63}
-.addr{display:flex;gap:7px;color:var(--muted);font-size:13.5px;line-height:1.55}
-.addr svg{flex:0 0 auto;margin-top:3px;opacity:.6}
-.verify{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ok);border-top:1px dashed var(--line);padding-top:9px;margin-top:auto}
-.verify .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.verify a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}
-.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
-.btn.primary:hover{background:var(--teal-d)}
-.btn.wa{background:#e7f7ee;border-color:#bfe6d0;color:#12703f}
+.chip{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--blue-d);font-weight:600}
+.chip.area{background:#eef2f7;color:#3c5266}
+.addr{display:flex;gap:7px;color:var(--muted);font-size:13px;line-height:1.55}
+.addr svg{flex:0 0 auto;margin-top:3px;opacity:.5}
+.verify{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ok);border-top:1px solid var(--line-2);padding-top:9px;margin-top:auto}
+.verify .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+.verify a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #b9c9c6}
+.actions{display:flex;flex-wrap:wrap;gap:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;height:38px;padding:0 13px;font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:#c7d9ec;background:#fbfdff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.wa{background:var(--tint);border-color:#c3dcf5;color:var(--blue-d);flex:1 0 100%}
+.btn.wa:hover{background:#dcebfa;border-color:#a9cdf0}
 .btn.ghost{color:var(--muted)}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-.empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
-.note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:8px 0 26px;font-size:13.5px;color:var(--muted)}
-.note h2{font-size:14.5px;margin:0 0 8px;color:var(--ink)}
+.empty{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:12px}
+.empty h3{margin:0 0 6px;font-size:15.5px}
+.empty p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.6}
+.empty .btn{flex:0 0 auto}
+.note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:8px 0 24px;font-size:12.5px;color:var(--muted)}
+.note h2{font-size:13.5px;margin:0 0 8px;color:var(--ink);font-weight:700}
 .note ul{margin:0;padding-inline-start:18px}
-.note li{margin:5px 0}
-footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;color:var(--muted);font-size:12.5px}
-footer a{color:var(--teal-d)}
-.modal{position:fixed;inset:0;background:rgba(15,43,51,.45);display:none;align-items:flex-start;justify-content:center;padding:18px;z-index:50;overflow-y:auto}
-.modal[open]{display:flex}
-.modal .box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-.modal h3{margin:0 0 6px;font-size:17px}
-.modal p{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
-.modal label{display:block;font-size:12.5px;margin:8px 0 4px;color:var(--ink);font-weight:600}
-.modal input,.modal textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;color:var(--ink)}
-.modal textarea{min-height:76px;resize:vertical}
-.modal .row{display:flex;gap:8px;margin-top:14px}
-.arealinks{margin-top:14px;line-height:2.1}
-.arealinks a{display:inline-block;margin:0 0 0 8px;font-size:12.5px;color:var(--teal-d);text-decoration:none;border-bottom:1px dotted #cfe0dd}
+.note li{margin:4px 0}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;color:var(--muted);font-size:12px}
+footer p{margin:0 0 6px}
+footer a{color:var(--blue-d)}
+.arealinks{margin-top:14px;line-height:2.2}
+.arealinks a{display:inline-block;margin:0 0 0 8px;font-size:11.5px;color:var(--blue-d);text-decoration:none;border-bottom:1px dotted #cfe0f5}
 body[dir=ltr] .arealinks a{margin:0 8px 0 0}
-.claimbadge{background:#eef7ff;border:1px solid #cfe3f5;color:#1f5b86;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.5}
-.modal label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:12px}
-.modal label.check input{width:auto;margin-top:2px}
+.claimbadge{background:#eef6ff;border:1px solid #d3e4f6;color:#1f5b86;border-radius:10px;padding:6px 10px;font-size:11.5px;line-height:1.5}
 .rtl-flip{transform:scaleX(-1)}
 body[dir=ltr] .rtl-flip{transform:none}
 </style>
@@ -100,7 +102,7 @@ body[dir=ltr] .rtl-flip{transform:none}
 <header>
   <div class="wrap hrow">
     <a class="logo" href="./" aria-label="FindTabibi">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0e7c7b"/><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14.5 24.5h3.6l1.9-3.4 2.4 6 1.7-2.6h2.4" stroke="#bfeee9" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d63b0"/><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14.5 24.5h3.6l1.9-3.4 2.4 6 1.7-2.6h2.4" stroke="#cfe7fb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span><b>FindTabibi</b><span id="tagline">دليل عيادات خاصة متحققة</span></span>
     </a>
     <div class="spacer"></div>
@@ -110,6 +112,7 @@ body[dir=ltr] .rtl-flip{transform:none}
 
 <main class="wrap">
   <section class="hero">
+    <div class="badge"><i></i><span id="badgeTxt">بيانات متحققة من سجل نقابة أطباء مصر</span></div>
     <h1 id="h1">دوّر على عيادة خاصة قريبة منك</h1>
     <p id="sub">أطفال، جلدية، باطنة — بيانات متحققة من سجل المنشآت الطبية بنقابة أطباء مصر، القاهرة والجيزة.</p>
     <div class="searchbar">
@@ -166,7 +169,12 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       waLine:"أو ابعت واتساب على",
       hoursUnknown:"المواعيد مش متحققة", price:"الكشف",
       claimedOn:"بيانات مقدمة من العيادة في", selfReported:"مش متحقق منها من طرفنا لسه",
-      empty:"مفيش نتايج بالبحث ده. جرّب منطقة تانية أو اسم أقصر.",
+      badge:"بيانات متحققة من سجل نقابة أطباء مصر",
+      emptyTitle:"مفيش نتيجة لـ «{{q}}»",
+      emptyBody:"مفيش عيادة بالاسم ده في الدليل. دي أقرب العيادات {{where}} — ولو العيادة اللي بتدور عليها ناقصة، ابعتلنا اسمها.",
+      emptyWa:"ابعتلنا اسم العيادة على واتساب",
+      whereArea:"في {{area}}", whereGov:"في {{gov}}", whereAll:"حوالين القاهرة والجيزة",
+      empty:"مفيش نتايج بالبحث ده.",
       noteTitle:"إيه اللي متحقق وإيه اللي لسه",
       notes:[
         "الاسم والعنوان ونوع المنشأة: من سجل المنشآت الطبية الرسمي بنقابة أطباء مصر، متحقق بتاريخ {{d}}.",
@@ -202,7 +210,12 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
       waLine:"Or message us on WhatsApp",
       hoursUnknown:"Hours not verified", price:"Fee",
       claimedOn:"Supplied by the clinic on", selfReported:"not independently checked yet",
-      empty:"No matches. Try another area or a shorter name.",
+      badge:"Verified against the Egyptian Medical Syndicate registry",
+      emptyTitle:"Nothing matched “{{q}}”",
+      emptyBody:"No clinic in the directory has that name. These are the nearest clinics {{where}} — if the clinic you want is missing, send us its name.",
+      emptyWa:"Send us the clinic name on WhatsApp",
+      whereArea:"in {{area}}", whereGov:"in {{gov}}", whereAll:"around Cairo and Giza",
+      empty:"No matches.",
       noteTitle:"What is verified and what is not",
       notes:[
         "Name, address and facility type come from the Egyptian Medical Syndicate's official facility registry, verified on {{d}}.",
@@ -242,7 +255,11 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     ["بيبي","اطفال"],["عيان","اطفال"],["عيال","اطفال"],["مواليد","حديثي الولاده"],
     ["هيليوبوليس","مصر الجديده"],["مصر الجديده","مصر الجديده"],["نصر","مدينه نصر"],
     ["6 اكتوبر","اكتوبر"],["٦ اكتوبر","اكتوبر"],["السادس من اكتوبر","اكتوبر"],["زايد","الشيخ زايد"],
-    ["معادي","المعادي"],["مهندسين","المهندسين"],["دقي","الدقي"],["هرم","الهرم"]
+    ["معادي","المعادي"],["مهندسين","المهندسين"],["دقي","الدقي"],["هرم","الهرم"],
+    ["بيبى","اطفال"],["عيل","اطفال"],["طفال","اطفال"],["رضع","اطفال"],["حضانه","اطفال"],["مبتسرين","اطفال"],
+    ["درم","جلديه"],["جلد","جلديه"],["حساسيه","جلديه"],["ليزر","جلديه"],["تجميل","جلديه"],["شعر","جلديه"],
+    ["داخلي","باطنه"],["سكر","باطنه"],["ضغط","باطنه"],["قلب","باطنه"],["كبد","باطنه"],["هضمي","باطنه"],["مناعه","باطنه"],
+    ["pediatric","pediatrics"],["pediatrician","pediatrics"],["skin","dermatology"],["dermatologist","dermatology"],["internal","internal medicine"]
   ];
   function lev(a,b){
     if(Math.abs(a.length-b.length)>2) return 9;
@@ -263,7 +280,8 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     if(!q) return true;
     let nq = norm(q);
     SYN.forEach(([a,b])=>{ nq = nq.split(" ").map(t=>t===norm(a)?norm(b):t).join(" "); });
-    const hay = norm([r.name_ar, r.addr_ar, r.area_ar, r.area_en, r.gov_ar, r.gov_en, CATS[r.cat][0], CATS[r.cat][1]].join(" "));
+    const sp = SPECS[r.spec] || ["",""], ct = CATS[r.cat] || ["",""];
+    const hay = norm([r.name_ar, r.doctor_ar||"", r.addr_ar, r.area_ar, r.area_en, r.gov_ar, r.gov_en, sp[0], sp[1], ct[0], ct[1]].join(" "));
     return nq.split(" ").filter(Boolean).every(t => hit(t, hay));
   }
   function distKm(a,b,c,d){
@@ -366,6 +384,20 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     $("fCat").value = state.cat;
   }
 
+  function fallbackRows(){
+    const base = DATA.records.filter(r => (state.gov==="all"||r.gov===state.gov) && (state.cat==="all"||r.spec===state.cat));
+    let pool = base.filter(r => state.area==="all" || (r.gov+"|"+r.area_ar)===state.area);
+    if(pool.length < 3) pool = base;
+    if(pool.length < 3) pool = DATA.records.slice();
+    const [a,b] = refPoint();
+    return pool.map(r=>({r, d:distKm(a,b,r.lat,r.lng)})).sort((x,y)=>x.d-y.d).slice(0,6).map(x=>({...x.r, _d:x.d}));
+  }
+  function waReport(q, where){
+    const msg = "السلام عليكم، عايز أضيف عيادة مش موجودة في FindTabibi" + (q ? ": «"+q+"»" : "") + " (" + where + ").";
+    return "https://wa.me/201211422324?text=" + encodeURIComponent(msg);
+  }
+  function selText(id){ const el=$(id); return el && el.selectedOptions[0] ? el.selectedOptions[0].textContent : ""; }
+
   function render(){
     const t=T[lang];
     document.documentElement.lang = lang;
@@ -384,11 +416,22 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
     $("foot2").textContent = t.foot2;
     $("foot3").textContent = t.foot3;
     fillSelects();
+    $("badgeTxt").textContent = t.badge;
     const rows = filtered();
+    if(rows.length === 0){
+      const where = state.area!=="all" ? t.whereArea.replace("{{area}}", selText("fArea"))
+                  : (state.gov!=="all" ? t.whereGov.replace("{{gov}}", selText("fGov")) : t.whereAll);
+      const qtext = state.q.trim();
+      $("count").innerHTML = "";
+      $("empty").hidden = false;
+      $("empty").innerHTML = `<h3>${esc(t.emptyTitle.replace("{{q}}", qtext))}</h3><p>${esc(t.emptyBody.replace("{{where}}", where))}</p><a class="btn wa" style="flex:0 0 auto" href="${waReport(qtext, where)}" target="_blank" rel="noopener">${esc(t.emptyWa)}</a>`;
+      $("grid").innerHTML = fallbackRows().map(card).join("");
+      return;
+    }
+    $("empty").hidden = true;
+    $("empty").innerHTML = "";
     $("count").innerHTML = `<b>${rows.length}</b> ${esc(t.count)}` + (rows.length < DATA.records.length ? ` — ${esc(t.countOf.replace("{{total}}", DATA.records.length))}` : "");
     $("grid").innerHTML = rows.map(card).join("");
-    $("empty").hidden = rows.length>0;
-    $("empty").textContent = t.empty;
   }
 
   $("langBtn").addEventListener("click", ()=>{ lang = lang==="ar"?"en":"ar"; localStorage.setItem("fd_lang",lang); render(); });
