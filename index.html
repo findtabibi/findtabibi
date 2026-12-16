@@ -750,7 +750,8 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     if(!state.geo){ el.hidden = true; return; }
     const all = DATA.records || [];
     const own = all.filter(r=>ownCoord(r)).length;
-    el.textContent = t.geoOnly.replace("{{n}}", own).replace("{{t}}", all.length);
+    const L = T[lang] || T.ar;
+    el.textContent = L.geoOnly.replace("{{n}}", own).replace("{{t}}", all.length);
     el.hidden = false;
   }
 
@@ -758,7 +759,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     const btn = $("geoBtn");
     if(state.geo){ state.geo=null; btn.setAttribute("aria-pressed","false"); setGeoNote(); render(); return; }
     if(!navigator.geolocation){
-      $("geoNote").textContent = t.geoNeed; $("geoNote").hidden = false; return;
+      $("geoNote").textContent = (T[lang]||T.ar).geoNeed; $("geoNote").hidden = false; return;
     }
     btn.disabled = true;
     navigator.geolocation.getCurrentPosition(pos=>{
@@ -769,7 +770,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       setGeoNote(); render();
     }, ()=>{
       btn.disabled = false;
-      $("geoNote").textContent = t.geoNeed; $("geoNote").hidden = false;
+      $("geoNote").textContent = (T[lang]||T.ar).geoNeed; $("geoNote").hidden = false;
     }, {enableHighAccuracy:false, timeout:8000, maximumAge:300000});
   });
 
