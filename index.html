@@ -333,7 +333,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       alsoRegistry:"ومسجلة كذلك في سجل النقابة",
       publishedNote:"بيانات من مصدر منشور، مش من سجل النقابة، ومحتاجة تأكيد",
       allClinics:"كل العيادات في النطاق", knownNote:"منها {{k}} عيادة بتخصص مذكور في السجل، والباقي تخصصه غير مذكور.",
-      nearest:"الأقرب الأول", count:"عيادة في الدليل",
+      nearest:"الأقرب الأول", count:"عيادة في الدليل", countOne:"عيادة في الدليل", countHosp:"مستشفى", countHospOne:"مستشفى",
       countOf:"من إجمالي {{total}} في الدليل",
       verified:"مأخوذ من السجل المنشور", on:"بتاريخ", source:"المصدر",
       directions:"الاتجاهات على الخريطة", call:"اتصال", page:"صفحة العيادة الرسمية", location:"الموقع",
@@ -401,7 +401,7 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
       alsoRegistry:"also in the syndicate registry",
       publishedNote:"Published-source data, not the syndicate registry; unconfirmed",
       allClinics:"All clinics in scope", knownNote:"{{k}} of them have a specialty stated in the registry; the rest do not.",
-      nearest:"Nearest first", count:"clinics in the directory",
+      nearest:"Nearest first", count:"clinics in the directory", countOne:"clinic in the directory", countHosp:"hospitals", countHospOne:"hospital",
       countOf:"of {{total}} in the directory",
       verified:"From the published registry", on:"dated", source:"Source",
       directions:"Directions", call:"Call", page:"Clinic's official page", location:"Location",
@@ -756,7 +756,8 @@ const DATA = {"gov_points":{"cairo":[30.0444,31.2357],"giza":[30.0131,31.2089],"
     $("empty").innerHTML = "";
     const _clinicPool = DATA.records.filter(r=>r.spec!=="hospital").length;
     const _isHosp = state.cat==="hospital";
-    const _label = _isHosp ? (lang==="ar" ? "مستشفى" : "hospitals") : t.count;
+    const _label = _isHosp ? (rows.length===1 ? t.countHospOne : t.countHosp)
+                           : (rows.length===1 ? t.countOne : t.count);
     $("count").innerHTML = `<b>${rows.length}</b> ${esc(_label)}` +
       (!_isHosp && rows.length < _clinicPool ? ` — ${esc(t.countOf.replace("{{total}}", _clinicPool))}` : "");
     const slice = rows.slice(0, state.shown);
