@@ -583,7 +583,7 @@ const DATA = {"records":[{"name_ar":"ايهاب ابراهيم ابو العيو
       state.cat=b.dataset.cat; state.shown=24; render();
       const g=document.getElementById("grid"); if(g) g.scrollIntoView({behavior:"smooth",block:"start"});
     }));
-    const knownTotal = items.reduce((n,it)=>n+(counts[it[0]]||0), 0);
+    const knownTotal = Object.keys(counts).filter(k=>k!=="unknown").reduce((n,k)=>n+counts[k], 0);
     $("catAllWrap").innerHTML = `<button type="button" class="catall${state.cat==="all"?" on":""}" id="catAll">` +
       `<span>${esc(t.allClinics)}</span><b>${total}</b></button>` +
       `<p class="catnote">${esc(t.knownNote.replace("{{k}}", knownTotal))}</p>`;
