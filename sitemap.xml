@@ -59,6 +59,7 @@
   <url><loc>https://findtabibi.github.io/findtabibi/areas/qalyubia-بنها.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/minya-مغاغة.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/giza-الدقي.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-ديروط.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/alex-المنتزة.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/redsea-الغردقة.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/gharbia-السنطة.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -68,7 +69,6 @@
   <url><loc>https://findtabibi.github.io/findtabibi/areas/giza-العجوزة.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/beheira-كفر-الدوار.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-اول-اسيوط.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-ديروط.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/qena-نجع-حمادي.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-أسيوط.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/dakahlia-الدور-الاول-علوي.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -364,6 +364,7 @@
   <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-ش-جمال-عبد-الناصر.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/alex-ش-ملك-حفني.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/sharqia-شرقية.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-صنبو.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/cairo-عزبة-النخل.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/menoufia-غرفة-واحدة.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/alex-غيط-العنب.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -382,7 +383,6 @@
   <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-الناصرية.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/cairo-بدر.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-دشلوط.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-صنبو.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-كودية-الإسلام.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/assiut-كوم-أنجاشة.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/areas/matrouh-مرسي-مطروح.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -10952,6 +10952,18 @@
   <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10519&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10520&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10521&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10522&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10523&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10524&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10525&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10526&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10527&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10528&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10529&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10530&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10531&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10532&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://findtabibi.github.io/findtabibi/?clinic=fd-10533&amp;gov=assiut</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/terms.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://findtabibi.github.io/findtabibi/privacy.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
