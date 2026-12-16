@@ -42,6 +42,7 @@ def main():
     budget = int(sys.argv[4]) if len(sys.argv) > 4 else 400
 
     state_path = out_path.replace('.jsonl', '.done.txt')
+    queue_path = out_path.replace('.jsonl', '.queue.txt')
     done = set()
     if os.path.exists(state_path):
         with open(state_path, encoding='utf-8') as fh:
@@ -51,17 +52,35 @@ def main():
     requests = 0
     written = 0
     queue = [(t, p) for t in TYPES for p in LETTERS if '%s|%s' % (t, p) not in done]
+    if os.path.exists(queue_path):
+        with open(queue_path, encoding='utf-8') as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or '|' not in line:
+                    continue
+                t, p = line.split('|', 1)
+                if line not in done and (t, p) not in queue:
+                    queue.append((t, p))
     out = open(out_path, 'a', encoding='utf-8')
     state = open(state_path, 'a', encoding='utf-8')
 
     while queue and requests < budget:
         clinic_type, prefix = queue.pop(0)
-        try:
-            rows = query(gov_ar, clinic_type, prefix)
-        except Exception as exc:                     # network hiccup: skip, do not retry-loop
-            print('ERR', clinic_type, prefix, exc, file=sys.stderr)
+        rows = None
+        for attempt in range(3):
+            try:
+                rows = query(gov_ar, clinic_type, prefix)
+            except Exception as exc:                 # network hiccup: skip, do not retry-loop
+                print('ERR', clinic_type, prefix, exc, file=sys.stderr)
+                rows = None
+            requests += 1
+            if rows:
+                break
+            # The API answers 200 with an empty list when it is throttling, so an empty
+            # result is unknown, not zero. Re-ask before believing it.
+            time.sleep(1.5 + attempt)
+        if rows is None:
             continue
-        requests += 1
         state.write('%s|%s\n' % (clinic_type, prefix))
         state.flush()
         for row in rows:
@@ -87,6 +106,9 @@ def main():
 
     out.close()
     state.close()
+    with open(queue_path, 'w', encoding='utf-8') as fh:
+        for t, p in queue:
+            fh.write('%s|%s\n' % (t, p))
     print('done: requests', requests, 'rows', written, 'still queued', len(queue))
 
 
