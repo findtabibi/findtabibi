@@ -123,10 +123,32 @@ body[dir=ltr] .arealinks a{margin:0 8px 0 0}
 .footcol b{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}
 .footcol p{margin:0 0 6px;font-size:12px;color:var(--muted);line-height:1.7}
 .footline{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line-2);padding:12px 0 30px;color:var(--muted);font-size:11.5px;flex-wrap:wrap}
+
+.motion .reveal{opacity:0;transform:translateY(12px)}
+.motion .reveal.in{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .45s cubic-bezier(.22,.61,.36,1)}
+.motion .hero .wrap > *{animation:heroIn .5s cubic-bezier(.22,.61,.36,1) both}
+.motion .hero .wrap > *:nth-child(2){animation-delay:.05s}
+.motion .hero .wrap > *:nth-child(3){animation-delay:.1s}
+.motion .hero .wrap > *:nth-child(4){animation-delay:.15s}
+.motion .hero .wrap > *:nth-child(5){animation-delay:.2s}
+@keyframes heroIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.motion .grid .card{animation:cardIn .24s ease both}
+.motion .grid .card:nth-child(2){animation-delay:.03s}
+.motion .grid .card:nth-child(3){animation-delay:.06s}
+.motion .grid .card:nth-child(4){animation-delay:.09s}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn:active,.cat:active,.sortbtn:active,.lang:active{transform:translateY(1px) scale(.995)}
+.card:active{transform:scale(.997)}
+select,.searchbar input,.btn,.cat,.sortbtn{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .motion .reveal{opacity:1!important;transform:none!important}
+}
 .rtl-flip{transform:scaleX(-1)}
 body[dir=ltr] .rtl-flip{transform:none}
 </style>
 </head>
+<script>document.documentElement.classList.add("motion")</script>
 <body dir="rtl">
 <header>
   <div class="wrap hrow">
@@ -159,23 +181,23 @@ body[dir=ltr] .rtl-flip{transform:none}
     </div>
   </section>
 
-  <section class="wrap band">
+  <section class="wrap band reveal">
     <div class="sec-head"><h2 id="catHead">التخصصات</h2></div>
     <div class="catgrid" id="catGrid"></div>
   </section>
 
-  <section class="wrap band">
+  <section class="wrap band reveal">
     <div class="sec-head"><h2 id="resHead">عيادات متحققة</h2><span class="count" id="count"></span></div>
     <div class="empty" id="empty" hidden></div>
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="wrap band">
+  <section class="wrap band reveal">
     <div class="sec-head"><h2 id="areasHead">دوّر بالمنطقة</h2></div>
     <div class="areagrid" id="areaGrid"><a href="areas/cairo-nasr-city.html">عيادات مدينة نصر (18)</a> <a href="areas/giza-mohandessin.html">عيادات المهندسين (17)</a> <a href="areas/cairo-heliopolis.html">عيادات مصر الجديدة (14)</a> <a href="areas/giza-6th-of-october.html">عيادات 6 أكتوبر (13)</a> <a href="areas/cairo-maadi.html">عيادات المعادي (11)</a> <a href="areas/giza-haram.html">عيادات الهرم (10)</a> <a href="areas/cairo-new-cairo.html">عيادات القاهرة الجديدة (8)</a> <a href="areas/giza-dokki.html">عيادات الدقي (7)</a> <a href="areas/giza-faisal.html">عيادات فيصل (6)</a> <a href="areas/cairo-kasr-el-aini.html">عيادات قصر العيني (6)</a> <a href="areas/cairo-el-zeitoun.html">عيادات الزيتون (5)</a> <a href="areas/giza-omraneya.html">عيادات العمرانية (5)</a> <a href="areas/cairo-helwan.html">عيادات حلوان (5)</a> <a href="areas/cairo-downtown.html">عيادات وسط البلد (5)</a> <a href="areas/giza-imbaba.html">عيادات إمبابة (4)</a> <a href="areas/giza-giza-city.html">عيادات الجيزة (4)</a> <a href="areas/giza-agouza.html">عيادات العجوزة (4)</a> <a href="areas/cairo-el-marg.html">عيادات المرج (4)</a> <a href="areas/giza-badr-city.html">عيادات بدر (4)</a> <a href="areas/cairo-hadayek-el-kobba.html">عيادات حدائق القبة (4)</a> <a href="areas/giza-hawamdeya.html">عيادات الحوامدية (3)</a> <a href="areas/cairo-el-darb-el-ahmar.html">عيادات الدرب الأحمر (3)</a> <a href="areas/cairo-el-zawya-el-hamra.html">عيادات الزاوية الحمراء (3)</a> <a href="areas/cairo-el-sayeda-zeinab.html">عيادات السيدة زينب (3)</a> <a href="areas/cairo-el-abbassia.html">عيادات العباسية (3)</a> <a href="areas/cairo-moqattam.html">عيادات المقطم (3)</a> <a href="areas/cairo-gisr-el-suez.html">عيادات جسر السويس (3)</a> <a href="areas/cairo-ain-shams.html">عيادات عين شمس (3)</a> <a href="areas/cairo-rehab-city.html">عيادات الرحاب (2)</a> <a href="areas/giza-sheikh-zayed.html">عيادات الشيخ زايد (2)</a> <a href="areas/cairo-el-zaher.html">عيادات الظاهر (2)</a> <a href="areas/giza-ayat.html">عيادات العياط (2)</a> <a href="areas/cairo-manial.html">عيادات المنيل (2)</a> <a href="areas/giza-el-nozha.html">عيادات النزهة (2)</a> <a href="areas/cairo-el-nozha.html">عيادات النزهة (2)</a> <a href="areas/cairo-shubra.html">عيادات شبرا (2)</a> <a href="areas/giza-kafr-tohormos.html">عيادات كفر طهرمس (2)</a> <a href="areas/cairo-el-salam-city.html">عيادات مدينة السلام (2)</a> <a href="areas/giza-manshiyet-el-qanater.html">عيادات منشأة القناطر (2)</a> <a href="areas/giza-abu-el-nomros.html">عيادات أبو النمرس (1)</a> <a href="areas/giza-ard-el-lewa.html">عيادات أرض اللواء (1)</a> <a href="areas/giza-awsim.html">عيادات أوسيم (1)</a> <a href="areas/cairo-el-khalifa.html">عيادات الخليفة (1)</a> <a href="areas/cairo-zamalek.html">عيادات الزمالك (1)</a> <a href="areas/giza-el-saff.html">عيادات الصف (1)</a> <a href="areas/giza-moneeb.html">عيادات المنيب (1)</a> <a href="areas/cairo-badr-city.html">عيادات بدر (1)</a> <a href="areas/giza-boulaq-el-dakrour.html">عيادات بولاق الدكرور (1)</a> <a href="areas/giza-hadayek-el-ahram.html">عيادات حدائق الأهرام (1)</a> <a href="areas/giza-helwan.html">عيادات حلوان (1)</a> <a href="areas/cairo-ezbet-el-nakhl.html">عيادات عزبة النخل (1)</a> <a href="areas/cairo-madinaty.html">عيادات مدينتي (1)</a> <a href="areas/cairo-old-cairo.html">عيادات مصر القديمة (1)</a> <a href="areas/giza-downtown.html">عيادات وسط البلد (1)</a></div>
   </section>
 
-  <section class="claimband">
+  <section class="claimband reveal">
     <div class="wrap claiminner">
       <div class="claimtext">
         <h2 id="claimHead">عيادتك مش موجودة؟</h2>
@@ -185,7 +207,7 @@ body[dir=ltr] .rtl-flip{transform:none}
     </div>
   </section>
 
-  <section class="note wrap">
+  <section class="note wrap reveal">
     <h2 id="noteTitle">إيه اللي متحقق وإيه اللي لسه</h2>
     <ul id="noteList"></ul>
   </section>
@@ -541,6 +563,14 @@ const DATA = {"records":[{"name_ar":"المركز التخصصي للاطفال 
   $("fCat").addEventListener("change", e=>{ state.cat=e.target.value; render(); });
   $("sortBtn").addEventListener("click", ()=>{ state.nearest=!state.nearest; render(); });
   render();
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{rootMargin:"0px 0px -6% 0px",threshold:0.08});
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+  }
 })();
 </script>
 </body>
