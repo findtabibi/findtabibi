@@ -82,6 +82,8 @@ select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255
 .btn.primary{background:var(--gold);border-color:var(--gold);color:#0a1120}
 .btn.primary:hover{background:var(--gold-d);border-color:var(--gold-d);color:#0a1120}
 .altaddr{font-size:12px;color:#6b7280;margin:2px 0 6px}
+.btn.tel.plain{background:transparent;border:1px dashed var(--line);color:var(--muted);cursor:default}
+.phnote{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
 .btn.tel{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
 .btn.wa{background:rgba(255,204,61,.12);border-color:rgba(255,204,61,.45);color:var(--gold);flex:1 0 100%}
 .btn.wa:hover{background:rgba(255,204,61,.2)}
@@ -295,6 +297,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       allGov:"كل المحافظات", allArea:"كل المناطق", allCat:"كل التخصصات", govCG:"القاهرة والجيزة",
       publishedBadge:"من مصدر منشور — يحتاج تأكيد",
       publishedAddr:"العنوان في المصدر المنشور",
+      asPublished:"الرقم كما نُشر",
       alsoRegistry:"ومسجلة كذلك في سجل النقابة",
       publishedNote:"بيانات من مصدر منشور، مش من سجل النقابة، ومحتاجة تأكيد",
       allClinics:"كل العيادات في النطاق", knownNote:"منها {{k}} عيادة بتخصص مذكور في السجل، والباقي تخصصه غير مذكور.",
@@ -350,6 +353,7 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       allGov:"All governorates", allArea:"All areas", allCat:"All specialties", govCG:"Cairo and Giza",
       publishedBadge:"From a published source — needs confirmation",
       publishedAddr:"Address in the published source",
+      asPublished:"Number as published",
       alsoRegistry:"also in the syndicate registry",
       publishedNote:"Published-source data, not the syndicate registry; unconfirmed",
       allClinics:"All clinics in scope", knownNote:"{{k}} of them have a specialty stated in the registry; the rest do not.",
@@ -490,7 +494,16 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
     const y=p[0], m=parseInt(p[1],10), d=parseInt(p[2],10);
     return lang==="ar" ? (d+" "+MON.ar[m-1]+" "+y) : (d+" "+MON.en[m-1]+" "+y);
   }
-  function telHref(p){ return "tel:" + String(p).replace(/[^0-9+]/g,""); }
+  function phoneInfo(p){
+    // stated rule: only numbers we can dial get a tel: link
+    const raw = String(p).trim(), d = raw.replace(/[^0-9]/g,"");
+    if(raw.charAt(0)==="+" && d.indexOf("20")===0) return {dial:"+"+d, show:raw, raw:raw, adj:false};
+    if(d.length===11 && d.charAt(0)==="0") return {dial:d, show:d, raw:raw, adj:false};
+    if(d.length===10 && d.charAt(0)==="1") return {dial:"0"+d, show:"0"+d, raw:raw, adj:true};
+    if(d.length===10 && d.charAt(0)==="0") return {dial:d, show:d, raw:raw, adj:false};
+    if((d.length===7||d.length===8) && d.charAt(0)!=="0") return {dial:"+2088"+d, show:d, raw:raw, adj:true};
+    return {dial:null, show:raw, raw:raw, adj:false};
+  }
   function waHref(r){
     const msg = "السلام عليكم، عايز أستلم عيادتي على FindTabibi:\n" + r.name_ar + "\n" + r.addr_ar + "\nرقم السجل: " + r.id +
       "\nأنا المسؤول عن العيادة أو مفوّض منها، ومعايا:\n1) مواعيد العمل\n2) أسماء الدكاترة والتخصصات\n3) رقم التواصل\n4) صور العيادة";
@@ -526,11 +539,14 @@ const DATA = {"govs":[{"code":"cairo","ar":"القاهرة","en":"Cairo","n":161
       ${r.fee_text ? `<div class="addr" style="font-size:12.5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>${esc(t.price)}: ${esc(r.fee_text)}</span></div>` : ""}
       <div class="actions">
         <a class="btn primary" href="${maps}" target="_blank" rel="noopener">${esc(t.location)}</a>
-        ${(r.phones && r.phones.length) ? r.phones.map(p=>`<a class="btn tel" href="${telHref(p)}" dir="ltr">${esc(p)}</a>`).join("")
+        ${(r.phones && r.phones.length) ? r.phones.map(p=>{const pi=phoneInfo(p); return pi.dial
+                  ? `<a class="btn tel" href="tel:${pi.dial}" dir="ltr">${esc(pi.show)}</a>`
+                  : `<span class="btn tel plain" dir="ltr">${esc(pi.show)}</span>`;}).join("")
                 : `<span class="chip" style="background:#fdf3e6;color:#a8641a;align-self:center">${esc(t.noPhone)}</span>`}
         ${r.page_url ? `<a class="btn" href="${r.page_url}" target="_blank" rel="noopener">${esc(t.page)}</a>` : ""}
         <a class="btn wa" href="${waHref(r)}" target="_blank" rel="noopener">${esc(t.fix)}</a>
       </div>
+      ${(r.phones||[]).some(p=>phoneInfo(p).adj) ? `<div class="phnote">${esc(t.asPublished)}: ${(r.phones||[]).filter(p=>phoneInfo(p).adj).map(p=>esc(p)).join(" · ")}</div>` : ""}
       ${r.imported
         ? `<div class="verify verify-src"><span class="dot"></span>${esc(r.source_note || t.publishedNote)}${r.merged ? " · " + esc(t.alsoRegistry) : ""}</div>`
         : `<div class="verify"><span class="dot"></span>${esc(t.verified)} ${esc(t.on)} ${esc(dt)} · <a href="${r.source}" target="_blank" rel="noopener">${esc(t.source)}</a></div>`}
