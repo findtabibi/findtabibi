@@ -119,6 +119,14 @@ def main():
     # carrying the other address as a visible line. --import-second writes those rows too.
     do_second = '--import-second' in sys.argv
 
+    # a reviewed row is one a human (the agent, with the evidence written down) has checked
+    # against its nearest store records and called new, or a second clinic of a listed doctor.
+    approved = {}
+    if '--approved' in sys.argv:
+        approved_path = sys.argv[sys.argv.index('--approved') + 1]
+        for a in json.load(open(approved_path, encoding='utf-8')):
+            approved[(norm(a['name']), norm(a['address']))] = a.get('note') or a.get('why') or 'reviewed'
+
     sys.path.insert(0, HERE)
     from dairut_report import mentions
     from doctor_name import derive_doctor
@@ -152,10 +160,18 @@ def main():
             continue
         if next((v for v in villages if mentions(addr, v)), None):
             continue                                  # village rows belong to the other importer
-        if not re.search(r'(^|[^\u0621-\u064A])ديروط([^\u0621-\u064A]|$)', addr + ' ' + name):
+        # «بديروط» and «بندرديروط» are the same town with a preposition or بندر glued on;
+        # without this those rows are dropped before anything can look at them
+        probe = (addr + ' ' + name).replace('بندرديروط', 'بندر ديروط').replace('بديروط', ' ديروط')
+        if not re.search(r'(^|[^\u0621-\u064A])ديروط([^\u0621-\u064A]|$)', probe):
             continue
         if (norm(name), norm(addr)) in exact:
             dupes.append((name, addr, 'an identical name and address'))
+            continue
+        if (norm(name), norm(addr)) in approved:
+            row['_why'] = approved[(norm(name), norm(addr))]
+            clear.append(row)
+            prepared.append((tokens(name), streets(addr), TOWN, addr))
             continue
         ct, cs = tokens(name), streets(addr)
         clash = same_doc = None
@@ -212,7 +228,8 @@ def main():
             'price': None, 'photos': [], 'hours_text': None, 'owner_hours': False,
             'registry_spec': None, 'registry_name': None, 'fee_text': None,
             'imported': False, 'owner_added': False, 'source_name': None,
-            'source_note': None, 'source_url': REGISTRY,
+            'source_note': row.get('_why'),
+            'source_url': REGISTRY,
             'verified_at': '2026-12-15', 'source': REGISTRY,
             'id': 'fd-%04d' % next_id, 'page_url': None, 'phone_source': None,
             'claimed_at': None, 'claimed_role': None,
