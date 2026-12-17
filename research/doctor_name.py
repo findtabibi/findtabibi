@@ -17,7 +17,7 @@ import re
 ORG_STEMS = (
     'عياد', 'مركز', 'مستشف', 'مستوص', 'وحده', 'وحدا', 'معمل', 'معام', 'صيدل', 'دار',
     'جمعي', 'شرك', 'مؤسس', 'كلينيك', 'حضان', 'مطران', 'كنيس', 'مسجد', 'لاب', 'مكتب',
-    'مجمع', 'مستشفي', 'عياده',
+    'مجمع', 'مستشفي', 'عياده', 'كلينك', 'سنتر', 'جروب',
 )
 PREFIXES = ('', 'ال', 'وال', 'بال', 'كال', 'لل', 'و', 'ب', 'ل', 'ك', 'ف')
 ARABIC = re.compile(r'^[\u0621-\u064A\s]+$')
@@ -51,7 +51,7 @@ def derive_doctor(name_ar):
     if is_organisation(name):
         return None
     tokens = name.split()
-    if not (3 <= len(tokens) <= 5):
+    if not (2 <= len(tokens) <= 7):
         return None
     if any(len(t) < 2 for t in tokens):
         return None

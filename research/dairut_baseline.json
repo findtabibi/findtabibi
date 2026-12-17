@@ -152,7 +152,7 @@
    "village": "دشلوط",
    "records": 5,
    "hospitals": 0,
-   "doctor": 3,
+   "doctor": 4,
    "phone": 0,
    "fee": 0
   },
@@ -352,7 +352,7 @@
  "totals": {
   "clinics": 35,
   "hospitals": 1,
-  "with_doctor": 25,
+  "with_doctor": 26,
   "with_phone": 7,
   "with_fee": 0
  },
