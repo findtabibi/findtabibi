@@ -68,7 +68,7 @@ def main():
         clinic_type, prefix = queue.pop(0)
         rows = None
         # long prefixes rarely hold anything; one re-ask is enough there, three for short ones
-        tries = 3 if len(prefix) <= 2 else 2
+        tries = 3 if len(prefix) <= 2 else 1
         for attempt in range(tries):
             try:
                 rows = query(gov_ar, clinic_type, prefix)
