@@ -173,6 +173,8 @@ def qualifier_notes(rec):
     notes = []
     if (rec.get('spec_pub') or '').strip():
         notes.append('التخصص كما نشره المصدر: %s' % esc(rec['spec_pub'].strip()))
+    if (rec.get('facility_type_pub') or '').strip():
+        notes.append('نوع المرفق كما نشره المصدر: %s' % esc(rec['facility_type_pub'].strip()))
     if (rec.get('registry_spec') or '').strip():
         line = 'التخصص المسجل في النقابة: %s' % esc(rec['registry_spec'].strip())
         if (rec.get('registry_name') or '').strip():
@@ -182,6 +184,8 @@ def qualifier_notes(rec):
         notes.append('المواعيد من صاحب الدليل، مش منشورة')
     if (rec.get('phone_source') or '').strip():
         notes.append('التليفون من: %s' % esc(rec['phone_source'].strip()))
+    if (rec.get('source_note') or '').strip():
+        notes.append('ملاحظة: %s' % esc(rec['source_note'].strip()))
     return notes
 
 
