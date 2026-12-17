@@ -262,9 +262,9 @@
   },
   {
    "village": "مسارة",
-   "records": 4,
+   "records": 5,
    "hospitals": 1,
-   "doctor": 4,
+   "doctor": 5,
    "phone": 0,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 64,
+  "clinics": 65,
   "hospitals": 1,
-  "with_doctor": 54,
+  "with_doctor": 55,
   "with_phone": 7,
   "with_fee": 0
  },
