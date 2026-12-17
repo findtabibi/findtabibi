@@ -44,3 +44,18 @@ the registry and to read their registered specialty.
 
 The inquiry page's own JavaScript calls exactly two endpoints, `api/inquiry/clinic` and
 `api/inquiry/doctor?name=`, so there is no hidden branch or address search to find.
+
+## Open question: «نزلة مصطفى» in registry addresses
+
+The registry row «العيادات التخصصية للراهبات الاليزابتين | نزلة مصطفى - ديروط - اسيوط» names a
+place the village list does not hold exactly: it has «نزلة مصطفى عبد الحليم», and `mentions` only
+matches the full name. Two readings are possible, and the difference decides whether the row is a
+village record or a town record:
+
+1. «نزلة مصطفى» is the everyday short form of «نزلة مصطفى عبد الحليم».
+2. It is a separate hamlet in the markaz that the village list (built from ar.wikipedia «قرى ديروط»)
+   does not list.
+
+Do not import it either way until the village list is checked against another source. If it turns
+out to be the same village, add «نزلة مصطفى» as an alias in dairut_villages.json rather than a new
+village, and give the alias its source in the file.
