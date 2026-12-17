@@ -542,7 +542,11 @@ const DATA = {{DATA}};
       out.sort((x,y)=> x._own===y._own ? (x._own ? x._d-y._d : x._ad-y._ad) : (x._own?-1:1));
     } else if(state.nearest){
       const [a,b]=refPoint();
-      out = out.map(r=>({r, d:distKm(a,b,r.lat,r.lng)})).sort((x,y)=>x.d-y.d).map(x=>({...x.r, _d:x.d}));
+      // a record with no coordinate has an unknown distance: it goes after the located ones
+      const located = r => isFinite(r.lat) && isFinite(r.lng);
+      out = out.map(r=>({r, d: located(r) ? distKm(a,b,r.lat,r.lng) : null}))
+               .sort((x,y)=> (x.d===null && y.d===null) ? 0 : (x.d===null ? 1 : (y.d===null ? -1 : x.d-y.d)))
+               .map(x=>({...x.r, _d:x.d}));
     } else {
       out = out.slice().sort((x,y)=> x.gov.localeCompare(y.gov) || x.area_ar.localeCompare(y.area_ar,"ar") || x.name_ar.localeCompare(y.name_ar,"ar"));
     }
@@ -661,7 +665,10 @@ const DATA = {{DATA}};
     if(pool.length < 3) pool = base;
     if(pool.length < 3) pool = DATA.records.slice();
     const [a,b] = refPoint();
-    return pool.map(r=>({r, d:distKm(a,b,r.lat,r.lng)})).sort((x,y)=>x.d-y.d).slice(0,6).map(x=>({...x.r, _d:x.d}));
+    // never offer a clinic as "nearest" when its distance is unknown
+    return pool.filter(r=>isFinite(r.lat) && isFinite(r.lng))
+               .map(r=>({r, d:distKm(a,b,r.lat,r.lng)})).sort((x,y)=>x.d-y.d)
+               .slice(0,6).map(x=>({...x.r, _d:x.d}));
   }
   function waReport(q, where){
     const msg = "السلام عليكم، عايز أضيف عيادة مش موجودة في FindTabibi" + (q ? ": «"+q+"»" : "") + " (" + where + ").";
@@ -855,12 +862,12 @@ const DATA = {{DATA}};
     const f = _dataFile();
     if(_loaded === f) return;
     _loaded = f;
-    fetch(f, {cache:"force-cache"}).then(r=>r.json()).then(d=>{
+    fetch(f, {cache:"no-cache"}).then(r=>r.json()).then(d=>{
       if(d && d.records){ DATA.records = d.records; state.shown = 24; render(); }
     }).catch(()=>{ _loaded = "seed"; });
   };
   const _load = ()=>{
-    fetch(_dataFile(), {cache:"force-cache"}).then(r=>r.json()).then(d=>{
+    fetch(_dataFile(), {cache:"no-cache"}).then(r=>r.json()).then(d=>{
       if(d && d.records && d.records.length){
         DATA.records = d.records; DATA.stats = d.stats || DATA.stats; FULL = true;
         _loaded = _dataFile(); state.shown = 24; render();
