@@ -32,11 +32,17 @@ STREETS = ['بورسعيد', 'الجمهورية', 'سعد زغلول', 'الم�
            'السلام', 'الدلجاوي', 'الشريفة', 'الترعة', 'الساحة', 'العهد', 'التجارة', 'جمال الدين']
 
 
+STREETS_RAW = STREETS
+
+
 def norm(text):
     s = re.sub(r'[\u064B-\u0652\u0640]', '', (text or ''))
     s = re.sub(r'[إأآ]', 'ا', s)
     s = s.replace('ة', 'ه').replace('ى', 'ي')
     return re.sub(r'\s+', ' ', s).strip()
+
+
+STREETS = [norm(x) for x in STREETS_RAW]
 
 
 def tokens(name):
