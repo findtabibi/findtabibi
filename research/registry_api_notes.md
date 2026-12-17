@@ -27,3 +27,20 @@ most governorates returned 19–20 facilities that are **not** in our records at
 Suez, Beni Suef, Port Said, Damietta, Sharqia, South Sinai, Kafr el-Sheikh, Matrouh, Luxor,
 Qena, North Sinai, Sohag). Cairo, Giza, Alexandria and Assiut showed none in that sample,
 which fits them being the governorates the earlier crawl covered.
+
+## Doctor search endpoint: name only, no address
+
+`https://www.ems.org.eg/api/inquiry/doctor?name=<substring>` answers, and `name` is the only
+parameter it honours. `governorate` is accepted silently and ignored: `name=م` returns the same
+nationwide rows with and without it. Rows carry `ID`, `DOCTORNAME`, `SPECIALIZATION_ARABIC_NAME`,
+`CONSULTANT_TYPE`, `REG_YEAR` and nothing else: no clinic, no address, no phone. There is no
+detail route (`?id=` and `/doctor/<id>` both answer "اسم الطبيب مطلوب" or 404), so a name cannot be
+turned into a location.
+
+Matching is substring, not prefix, and capped like the clinic endpoint. Because no row carries an
+address, this endpoint cannot place a doctor in a village and is not a discovery source for the
+directory. It is only usable to confirm that a doctor name taken from a clinic record exists in
+the registry and to read their registered specialty.
+
+The inquiry page's own JavaScript calls exactly two endpoints, `api/inquiry/clinic` and
+`api/inquiry/doctor?name=`, so there is no hidden branch or address search to find.
