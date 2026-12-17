@@ -230,9 +230,9 @@
   },
   {
    "village": "كودية الإسلام",
-   "records": 2,
+   "records": 3,
    "hospitals": 0,
-   "doctor": 1,
+   "doctor": 2,
    "phone": 0,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 60,
+  "clinics": 61,
   "hospitals": 1,
-  "with_doctor": 50,
+  "with_doctor": 51,
   "with_phone": 7,
   "with_fee": 0
  },
