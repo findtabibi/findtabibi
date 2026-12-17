@@ -198,9 +198,9 @@
   },
   {
    "village": "صنبو",
-   "records": 12,
+   "records": 13,
    "hospitals": 0,
-   "doctor": 10,
+   "doctor": 11,
    "phone": 2,
    "fee": 0
   },
@@ -262,9 +262,9 @@
   },
   {
    "village": "مسارة",
-   "records": 1,
+   "records": 2,
    "hospitals": 1,
-   "doctor": 1,
+   "doctor": 2,
    "phone": 0,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 41,
+  "clinics": 43,
   "hospitals": 1,
-  "with_doctor": 32,
+  "with_doctor": 34,
   "with_phone": 7,
   "with_fee": 0
  },

@@ -67,7 +67,9 @@ def main():
     while queue and requests < budget:
         clinic_type, prefix = queue.pop(0)
         rows = None
-        for attempt in range(3):
+        # long prefixes rarely hold anything; one re-ask is enough there, three for short ones
+        tries = 3 if len(prefix) <= 2 else 2
+        for attempt in range(tries):
             try:
                 rows = query(gov_ar, clinic_type, prefix)
             except Exception as exc:                 # network hiccup: skip, do not retry-loop
