@@ -6,9 +6,9 @@
  "villages": [
   {
    "village": "أبو الهدر",
-   "records": 0,
+   "records": 1,
    "hospitals": 0,
-   "doctor": 0,
+   "doctor": 1,
    "phone": 0,
    "fee": 0
   },
@@ -134,9 +134,9 @@
   },
   {
    "village": "جرف سرحان",
-   "records": 0,
+   "records": 1,
    "hospitals": 0,
-   "doctor": 0,
+   "doctor": 1,
    "phone": 0,
    "fee": 0
   },
@@ -198,9 +198,9 @@
   },
   {
    "village": "صنبو",
-   "records": 15,
+   "records": 16,
    "hospitals": 0,
-   "doctor": 13,
+   "doctor": 14,
    "phone": 2,
    "fee": 0
   },
@@ -350,14 +350,13 @@
   }
  ],
  "totals": {
-  "clinics": 50,
+  "clinics": 53,
   "hospitals": 1,
-  "with_doctor": 41,
+  "with_doctor": 44,
   "with_phone": 7,
   "with_fee": 0
  },
  "empty": [
-  "أبو الهدر",
   "أبو كريم",
   "الحوطا الشرقية",
   "الحوطا الغربية",
@@ -370,7 +369,6 @@
   "باويط",
   "ببلاو",
   "بني يحيى بحري",
-  "جرف سرحان",
   "خارفة",
   "زاوية هارون",
   "ساو",
