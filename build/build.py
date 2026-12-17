@@ -128,6 +128,36 @@ def source_line(rec, date_ar):
     return 'مأخوذ من السجل المنشور · %s' % date_ar
 
 
+def name_key(rec):
+    """Same person, same key: normalised name inside one governorate."""
+    s = re.sub(r'[\u064B-\u0652\u0640]', '', rec.get('name_ar') or '')
+    s = re.sub(r'[إأآ]', 'ا', s).replace('ة', 'ه').replace('ى', 'ي')
+    s = re.sub(r'[^\u0621-\u064A0-9 ]', ' ', s)
+    return (rec.get('gov') or '', re.sub(r'\s+', ' ', s).strip())
+
+
+def other_clinics(records):
+    """name_key -> the other addresses the same doctor holds, for the «عنوان تاني» line.
+
+    The owner's rule (17 Dec): a doctor with two clinics gets two cards, each one naming the
+    other address, so a reader in the next street is not left wondering why the name repeats.
+    Only exact normalised names inside one governorate are paired; two different doctors who
+    merely share a family name are never joined.
+    """
+    index = OrderedDict()
+    for r in records:
+        index.setdefault(name_key(r), []).append(r)
+    out = {}
+    for key, rows in index.items():
+        if len(rows) < 2:
+            continue
+        for r in rows:
+            others = [o for o in rows if o is not r and address_line(o) != address_line(r)]
+            if others:
+                out[id(r)] = others
+    return out
+
+
 def address_line(rec):
     return (rec.get('addr_ar') or rec.get('addr_display') or '').strip()
 
@@ -155,7 +185,7 @@ def qualifier_notes(rec):
     return notes
 
 
-def card(rec, date_ar):
+def card(rec, date_ar, others=None):
     name = esc(rec.get('name_ar') or '')
     addr = esc(address_line(rec))
     doctor = esc((rec.get('doctor_ar') or '').strip())
@@ -164,6 +194,11 @@ def card(rec, date_ar):
         parts.append('<span class="ad">الطبيب: %s</span>' % doctor)
     if addr:
         parts.append('<span class="ad">%s</span>' % addr)
+    for o in (others or []):
+        where = ' — '.join(x for x in ((o.get('area_ar') or '').strip(),
+                                       address_line(o)) if x)
+        parts.append('<span class="ad" style="display:block;color:#9fd0ff;margin-top:2px">'
+                     'نفس الطبيب له عنوان تاني: %s</span>' % esc(where))
     for note in qualifier_notes(rec):
         parts.append('<span class="ad" style="display:block;color:#ffcc3d;margin-top:4px">%s</span>' % note)
     parts.append('<span class="meta">%s</span>' % source_line(rec, date_ar))
@@ -181,6 +216,8 @@ def main():
     specs = store['specs']
     cats = store['cats']
     gov_points = store['gov_points']
+
+    others_map = other_clinics(records)
 
     verified_at = max((r.get('verified_at') or '') for r in records)
     date_ar = arabic_date(verified_at)
@@ -252,7 +289,7 @@ def main():
             label = specs[spec_key][0]
             groups.append('<li style="background:none;border:0;padding:6px 2px 0">'
                           '<b style="font-size:14px">%s (%d)</b></li>' % (label, len(spec_recs)))
-            groups.extend(card(r, date_ar) for r in spec_recs)
+            groups.extend(card(r, date_ar, others_map.get(id(r))) for r in spec_recs)
         clinics_n = sum(1 for r in rows if (r.get('spec') or '') != 'hospital')
         hosp_n = len(rows) - clinics_n
         if hosp_n and not clinics_n:

@@ -115,6 +115,9 @@ def same_doctor(cand_tokens, rec_tokens):
 def main():
     path = sys.argv[1]
     do_import = '--import' in sys.argv
+    # the owner's decision (17 Dec, via main): a doctor with two clinics has two cards, each
+    # carrying the other address as a visible line. --import-second writes those rows too.
+    do_second = '--import-second' in sys.argv
 
     sys.path.insert(0, HERE)
     from dairut_report import mentions
@@ -184,6 +187,9 @@ def main():
     for n, a, area in dupes:
         print('  =', n, '|', a[:45], '| looks like a record in', area)
 
+    if do_second:
+        for n, a, area, oaddr in second:
+            clear.append({'type': '', 'name': n, 'address': a})
     if not do_import or not clear:
         return
     next_id = max(int(r['id'].split('-')[1]) for r in records) + 1
