@@ -1,0 +1,23 @@
+@font-face{font-family:"FT Naskh";src:url("../fonts/naskh.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"FT Sans";src:url("../fonts/plex.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:"FT Sans","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;color:#f2f6fc;background:#0a1120;line-height:1.8}
+.wrap{max-width:820px;margin:0 auto;padding:22px 18px 40px}
+a{color:#63a4ff}
+.crumb{font-size:13px;color:#a8b8cf;margin-bottom:14px}
+h1{font-family:"FT Naskh","Noto Naskh Arabic",Georgia,serif;font-weight:500;font-size:clamp(24px,5vw,34px);margin:0 0 8px;line-height:1.28;color:#f2f6fc}
+h2{font-family:"FT Naskh","Noto Naskh Arabic",Georgia,serif;font-weight:500;font-size:19px;margin:26px 0 10px;color:#f2f6fc}
+.lead{color:#a8b8cf;font-size:14px;margin:0 0 18px}
+dl.facts{margin:0 0 6px;padding:14px 16px;background:#131d30;border:1px solid #243149;border-radius:14px}
+dl.facts dt{color:#8fa3bf;font-size:12px;margin-top:10px}
+dl.facts dt:first-child{margin-top:0}
+dl.facts dd{margin:2px 0 0;font-size:15px}
+.note{color:#ffcc3d;font-size:13px;display:block;margin-top:6px}
+.meta{font-size:12px;color:#5fd394;display:block;margin-top:12px}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{background:#131d30;border:1px solid #243149;border-radius:14px;padding:13px 15px;margin-bottom:10px}
+.nm{font-family:"FT Naskh","Noto Naskh Arabic",Georgia,serif;font-weight:500;font-size:17px;display:block;margin-bottom:4px;color:#f2f6fc}
+.ad{color:#a8b8cf;font-size:13.5px;display:block}
+.cta{display:inline-block;margin-top:16px;background:#ffcc3d;color:#0a1120;text-decoration:none;padding:11px 18px;border-radius:11px;font-size:14px;font-weight:700}
+.cta2{display:inline-block;margin:16px 0 0 10px;color:#63a4ff;text-decoration:none;font-size:14px}
+footer{margin-top:26px;font-size:12px;color:#a8b8cf;border-top:1px solid #243149;padding-top:14px}

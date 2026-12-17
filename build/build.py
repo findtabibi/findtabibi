@@ -320,6 +320,91 @@ def main():
         })
         write('areas/%s-%s.html' % (gov, stem), page)
 
+    # ---------------- one page per clinic ----------------
+    # Ten thousand records that only exist inside the single-page app cannot rank for a doctor
+    # or a street; each one gets its own static page here, built from the same card data and the
+    # same source and caveat lines, so it can never say more than the card says.
+    by_area = {}
+    for r in records:
+        by_area.setdefault((r['gov'], (r.get('area_ar') or '').strip()), []).append(r)
+    # one shared stylesheet for the ten thousand clinic pages instead of eleven kilobytes of
+    # inline CSS in each of them
+    write('c/clinic.css', read_tpl('clinic.css'))
+    sample = int(os.environ.get('CLINIC_SAMPLE') or 0)
+    made = 0
+    for r in records:
+        if sample and made >= sample:
+            break
+        gov = r['gov']
+        gov_ar = gov_meta[gov][0]
+        area = (r.get('area_ar') or UNSPECIFIED).strip()
+        spec_key = r.get('spec') or 'unknown'
+        spec_ar = specs.get(spec_key, ('',))[0]
+        if 'غير مذكور' in spec_ar or spec_ar in ('غير محدد', 'غير معروف'):
+            spec_ar = ''          # never print an invented specialty into a title
+        is_hosp = spec_key == 'hospital'
+        if is_hosp:
+            spec_ar = 'مستشفى'
+        name = (r.get('name_ar') or '').strip()
+        addr = address_line(r)
+        title = ' — '.join([name, ('%s في %s، %s' % (spec_ar, area, gov_ar)) if spec_ar
+                            else ('في %s، %s' % (area, gov_ar))])
+        desc = '%s، %s%s. الاسم والعنوان من المصدر المنشور، وكل بيان على الصفحة مكتوب مصدره.' % (
+            area, gov_ar, (' — ' + addr) if addr else '')
+        facts = []
+        if r.get('doctor_ar'):
+            facts.append('<dt>الطبيب</dt><dd>%s</dd>' % esc(r['doctor_ar']))
+        if addr:
+            facts.append('<dt>العنوان</dt><dd>%s</dd>' % esc(addr))
+        facts.append('<dt>المنطقة</dt><dd><a href="../areas/%s-%s.html">%s</a>، %s</dd>' % (
+            gov, slug(area), esc(area), esc(gov_ar)))
+        if spec_ar:
+            facts.append('<dt>%s</dt><dd>%s</dd>' % ('النوع' if is_hosp else 'التخصص', esc(spec_ar)))
+        if r.get('phones'):
+            facts.append('<dt>التليفون</dt><dd>%s</dd>' % esc(' / '.join(r['phones'])))
+        if (r.get('hours_text') or '').strip():
+            facts.append('<dt>المواعيد</dt><dd>%s</dd>' % esc(r['hours_text']))
+        if (r.get('fee_text') or '').strip():
+            facts.append('<dt>الكشف</dt><dd>%s</dd>' % esc(r['fee_text']))
+        notes = ''.join('<span class="note">%s</span>' % n for n in qualifier_notes(r))
+        query = ' '.join(x for x in (name, addr, gov_ar) if x)
+        map_link = ('<a class="cta2" href="https://www.google.com/maps/search/?api=1&query=%s"'
+                    ' target="_blank" rel="noopener">الموقع على الخريطة</a>' % query)
+        near = [o for o in by_area[(gov, area)] if o is not r][:8]
+        nearby = ''.join(card(o, date_ar) for o in near) or '<li>لا توجد عيادات أخرى مسجلة في هذه المنطقة بعد.</li>'
+        ld = {'@context': 'https://schema.org',
+              '@type': 'MedicalClinic' if spec_key == 'hospital' else 'MedicalClinic',
+              'name': name,
+              'address': {'@type': 'PostalAddress', 'streetAddress': addr,
+                          'addressLocality': area, 'addressRegion': gov_ar, 'addressCountry': 'EG'},
+              'url': '%s/c/%s.html' % (BASE, r['id'])}
+        if r.get('phones'):
+            ld['telephone'] = r['phones'][0]
+        if spec_ar:
+            ld['medicalSpecialty'] = spec_ar
+        page = fill(read_tpl('page_clinic.html'), {
+            'TITLE': '%s | FindTabibi' % title,
+            'DESC': desc,
+            'CANON': '%s/c/%s.html' % (BASE, r['id']),
+            'CRUMB': '<a href="../">FindTabibi</a> › <a href="../gov/%s.html">%s</a> › '
+                     '<a href="../areas/%s-%s.html">%s</a>' % (gov, esc(gov_ar), gov, slug(area), esc(area)),
+            'H1': esc(name),
+            'LEAD': esc(desc),
+            'FACTS': ''.join(facts),
+            'SOURCE': source_line(r, date_ar),
+            'NOTES': notes,
+            'MAP': map_link,
+            'AREA': esc(area),
+            'NEARBY': nearby,
+            'JSONLD': json.dumps(ld, ensure_ascii=False),
+            'FOOTER': 'الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر ومن مصادر '
+                      'منشورة أخرى، وكل عيادة مكتوب تحتها مصدرها. التليفون والمواعيد لسه مش '
+                      'متحققة، عشان كده مش مكتوبة إلا لو المصدر نفسه نشرها.',
+        })
+        write('c/%s.html' % r['id'], page)
+        made += 1
+    print('clinic pages written: %d' % made)
+
     # ---------------- governorate pages ----------------
     for g in govs:
         code, gov_ar, n = g['code'], g['ar'], g['n']
@@ -382,6 +467,7 @@ def main():
     # them duplicates the homepage. Listing ten thousand URLs that canonicalise elsewhere spends
     # crawl budget on pages that cannot be indexed and reads as noise. The pages that carry the
     # content, and are indexable, are the governorate and area pages below.
+    urls += ['%s/c/%s.html' % (BASE, r['id']) for r in records]
     urls += ['%s/terms.html' % BASE, '%s/privacy.html' % BASE]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
