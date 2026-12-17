@@ -78,9 +78,9 @@
   },
   {
    "village": "المناشي",
-   "records": 0,
+   "records": 1,
    "hospitals": 0,
-   "doctor": 0,
+   "doctor": 1,
    "phone": 0,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 46,
+  "clinics": 47,
   "hospitals": 1,
-  "with_doctor": 37,
+  "with_doctor": 38,
   "with_phone": 7,
   "with_fee": 0
  },
@@ -365,7 +365,6 @@
   "الشراقوة",
   "المحمودية",
   "المطاوعة",
-  "المناشي",
   "النهاية",
   "بانوب ظهر الجمل",
   "باويط",
