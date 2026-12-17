@@ -355,10 +355,10 @@ def main():
             spec_ar = 'مستشفى'
         name = (r.get('name_ar') or '').strip()
         addr = address_line(r)
-        title = ' — '.join([name, ('%s في %s، %s' % (spec_ar, area, gov_ar)) if spec_ar
-                            else ('في %s، %s' % (area, gov_ar))])
-        desc = '%s، %s%s. الاسم والعنوان من المصدر المنشور، وكل بيان على الصفحة مكتوب مصدره.' % (
-            area, gov_ar, (' — ' + addr) if addr else '')
+        place = ('%s، %s' % (area, gov_ar)) if area_known else gov_ar
+        title = ' — '.join([name, ('%s في %s' % (spec_ar, place)) if spec_ar else ('في %s' % place)])
+        desc = '%s%s. الاسم والعنوان من المصدر المنشور، وكل بيان على الصفحة مكتوب مصدره.' % (
+            place, (' — ' + addr) if addr else '')
         facts = []
         if r.get('doctor_ar'):
             facts.append('<dt>الطبيب</dt><dd>%s</dd>' % esc(r['doctor_ar']))
