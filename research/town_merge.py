@@ -193,9 +193,14 @@ def main():
     if not do_import or not clear:
         return
     next_id = max(int(r['id'].split('-')[1]) for r in records) + 1
+    written = set()
     for row in clear:
         name = (row.get('name') or '').strip()
         addr = (row.get('address') or '').strip()
+        key = (norm(name), norm(addr))
+        if key in exact or key in written:
+            continue                      # belt and braces: never write the same row twice
+        written.add(key)
         is_hosp = 'مستشفى' in (row.get('type') or '')
         records.append({
             'name_ar': name, 'addr_ar': addr, 'addr_display': None,

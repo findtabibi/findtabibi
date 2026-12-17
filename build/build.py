@@ -337,6 +337,7 @@ def main():
     # one shared stylesheet for the ten thousand clinic pages instead of eleven kilobytes of
     # inline CSS in each of them
     write('c/clinic.css', read_tpl('clinic.css'))
+    name_counts = Counter((r['gov'], (r.get('name_ar') or '').strip()) for r in records)
     sample = int(os.environ.get('CLINIC_SAMPLE') or 0)
     made = 0
     for r in records:
@@ -357,6 +358,10 @@ def main():
         addr = address_line(r)
         place = ('%s، %s' % (area, gov_ar)) if area_known else gov_ar
         title = ' — '.join([name, ('%s في %s' % (spec_ar, place)) if spec_ar else ('في %s' % place)])
+        if name_counts[(gov, name)] > 1 and addr:
+            # several records share this name in this governorate; the address is the only thing
+            # that tells them apart, so it belongs in the title
+            title += ' — %s' % addr[:60]
         desc = '%s%s. الاسم والعنوان من المصدر المنشور، وكل بيان على الصفحة مكتوب مصدره.' % (
             place, (' — ' + addr) if addr else '')
         facts = []
