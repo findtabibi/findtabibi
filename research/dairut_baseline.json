@@ -158,9 +158,9 @@
   },
   {
    "village": "ديروط الشريف",
-   "records": 14,
+   "records": 15,
    "hospitals": 0,
-   "doctor": 13,
+   "doctor": 14,
    "phone": 5,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 57,
+  "clinics": 58,
   "hospitals": 1,
-  "with_doctor": 47,
+  "with_doctor": 48,
   "with_phone": 7,
   "with_fee": 0
  },
