@@ -362,8 +362,13 @@ def main():
             # several records share this name in this governorate; the address is the only thing
             # that tells them apart, so it belongs in the title
             title += ' — %s' % addr[:60]
-        desc = '%s%s. الاسم والعنوان من المصدر المنشور، وكل بيان على الصفحة مكتوب مصدره.' % (
-            place, (' — ' + addr) if addr else '')
+        if r.get('owner_added'):
+            # the owner gave this one, so the page must not call it a published source
+            desc_tail = 'الاسم والعنوان بمعرفة صاحب الدليل، وكل بيان على الصفحة مكتوب مصدره.'
+        else:
+            desc_tail = 'الاسم والعنوان من المصدر المنشور، وكل بيان على الصفحة مكتوب مصدره.'
+        desc = '%s%s. %s' % (
+            place, (' — ' + addr) if addr else '', desc_tail)
         facts = []
         if r.get('doctor_ar'):
             facts.append('<dt>الطبيب</dt><dd>%s</dd>' % esc(r['doctor_ar']))
