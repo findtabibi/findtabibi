@@ -251,6 +251,7 @@ def main():
     area_order = OrderedDict()
     for r in records:
         area = (r.get('area_ar') or UNSPECIFIED).strip()
+        area_known = area not in (UNSPECIFIED, '', 'غير محدد')
         if area == UNSPECIFIED:
             continue
         key = (r['gov'], area)
@@ -330,7 +331,9 @@ def main():
     # same source and caveat lines, so it can never say more than the card says.
     by_area = {}
     for r in records:
-        by_area.setdefault((r['gov'], (r.get('area_ar') or '').strip()), []).append(r)
+        a = (r.get('area_ar') or '').strip()
+        key = a if a not in (UNSPECIFIED, '', 'غير محدد') else '__gov__'
+        by_area.setdefault((r['gov'], key), []).append(r)
     # one shared stylesheet for the ten thousand clinic pages instead of eleven kilobytes of
     # inline CSS in each of them
     write('c/clinic.css', read_tpl('clinic.css'))
@@ -342,6 +345,7 @@ def main():
         gov = r['gov']
         gov_ar = gov_meta[gov][0]
         area = (r.get('area_ar') or UNSPECIFIED).strip()
+        area_known = area not in (UNSPECIFIED, '', 'غير محدد')
         spec_key = r.get('spec') or 'unknown'
         spec_ar = specs.get(spec_key, ('',))[0]
         if 'غير مذكور' in spec_ar or spec_ar in ('غير محدد', 'غير معروف'):
@@ -360,8 +364,13 @@ def main():
             facts.append('<dt>الطبيب</dt><dd>%s</dd>' % esc(r['doctor_ar']))
         if addr:
             facts.append('<dt>العنوان</dt><dd>%s</dd>' % esc(addr))
-        facts.append('<dt>المنطقة</dt><dd><a href="../areas/%s-%s.html">%s</a>، %s</dd>' % (
-            gov, slug(area), esc(area), esc(gov_ar)))
+        if area_known:
+            facts.append('<dt>المنطقة</dt><dd><a href="../areas/%s-%s.html">%s</a>، %s</dd>' % (
+                gov, slug(area), esc(area), esc(gov_ar)))
+        else:
+            # no area page exists for «غير محدد»; point at the governorate and say why
+            facts.append('<dt>المنطقة</dt><dd>غير محددة في المصدر — '
+                         '<a href="../gov/%s.html">%s</a></dd>' % (gov, esc(gov_ar)))
         if spec_ar:
             facts.append('<dt>%s</dt><dd>%s</dd>' % ('النوع' if is_hosp else 'التخصص', esc(spec_ar)))
         if r.get('phones'):
@@ -374,7 +383,7 @@ def main():
         query = ' '.join(x for x in (name, addr, gov_ar) if x)
         map_link = ('<a class="cta2" href="https://www.google.com/maps/search/?api=1&query=%s"'
                     ' target="_blank" rel="noopener">الموقع على الخريطة</a>' % query)
-        near = [o for o in by_area[(gov, area)] if o is not r][:8]
+        near = [o for o in by_area[(gov, area if area_known else '__gov__')] if o is not r][:8]
         nearby = ''.join(card(o, date_ar) for o in near) or '<li>لا توجد عيادات أخرى مسجلة في هذه المنطقة بعد.</li>'
         ld = {'@context': 'https://schema.org',
               '@type': 'MedicalClinic' if spec_key == 'hospital' else 'MedicalClinic',
@@ -390,15 +399,17 @@ def main():
             'TITLE': '%s | FindTabibi' % title,
             'DESC': desc,
             'CANON': '%s/c/%s.html' % (BASE, r['id']),
-            'CRUMB': '<a href="../">FindTabibi</a> › <a href="../gov/%s.html">%s</a> › '
-                     '<a href="../areas/%s-%s.html">%s</a>' % (gov, esc(gov_ar), gov, slug(area), esc(area)),
+            'CRUMB': ('<a href="../">FindTabibi</a> › <a href="../gov/%s.html">%s</a> › '
+                      '<a href="../areas/%s-%s.html">%s</a>' % (gov, esc(gov_ar), gov, slug(area), esc(area))
+                      if area_known else
+                      '<a href="../">FindTabibi</a> › <a href="../gov/%s.html">%s</a>' % (gov, esc(gov_ar))),
             'H1': esc(name),
             'LEAD': esc(desc),
             'FACTS': ''.join(facts),
             'SOURCE': source_line(r, date_ar),
             'NOTES': notes,
             'MAP': map_link,
-            'AREA': esc(area),
+            'AREA': esc(area if area_known else gov_ar),
             'NEARBY': nearby,
             'JSONLD': json.dumps(ld, ensure_ascii=False),
             'FOOTER': 'الاسم والعنوان من سجل المنشآت الطبية المنشور بنقابة أطباء مصر ومن مصادر '
