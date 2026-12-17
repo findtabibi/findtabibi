@@ -193,7 +193,11 @@ def card(rec, date_ar, others=None):
     name = esc(rec.get('name_ar') or '')
     addr = esc(address_line(rec))
     doctor = esc((rec.get('doctor_ar') or '').strip())
-    parts = ['<li><span class="nm">%s</span>' % name]
+    link = '../c/%s.html' % rec.get('id') if rec.get('id') else None
+    if link:
+        parts = ['<li><span class="nm"><a href="%s">%s</a></span>' % (link, name)]
+    else:
+        parts = ['<li><span class="nm">%s</span>' % name]
     if doctor:
         parts.append('<span class="ad">الطبيب: %s</span>' % doctor)
     if addr:
