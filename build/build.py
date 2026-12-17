@@ -377,7 +377,11 @@ def main():
     urls = ['%s/' % BASE]
     urls += ['%s/gov/%s.html' % (BASE, code) for code in gov_points if code in gov_meta]
     urls += ['%s/areas/%s-%s.html' % (BASE, gov, stem) for gov, area, n, stem in grid_rows]
-    urls += ['%s/?clinic=%s&amp;gov=%s' % (BASE, r.get('id'), r['gov']) for r in records]
+    # Clinic deep links are NOT in the sitemap. They all serve the same single-page shell and
+    # that shell declares one canonical, the site root, so a search engine is told every one of
+    # them duplicates the homepage. Listing ten thousand URLs that canonicalise elsewhere spends
+    # crawl budget on pages that cannot be indexed and reads as noise. The pages that carry the
+    # content, and are indexable, are the governorate and area pages below.
     urls += ['%s/terms.html' % BASE, '%s/privacy.html' % BASE]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
