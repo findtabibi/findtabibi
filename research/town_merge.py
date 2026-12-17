@@ -63,39 +63,53 @@ def streets(addr):
     return {s for s in STREETS if s in a}
 
 
-def similar(cand_tokens, rec_tokens, cand_streets, rec_streets, rec_area=''):
-    """True when the two look like the same clinic under a different spelling.
+def addr_tokens(addr):
+    a = norm(addr)
+    a = re.sub(r'[^\u0621-\u064A0-9 ]', ' ', a)
+    return {w for w in a.split() if len(w) > 1}
 
-    Common given names and patronymic words (محمد، احمد، عبد) are shared by thousands of people,
-    so they do not count: only distinctive tokens decide, and the family name has to agree.
+
+def similar(cand_tokens, rec_tokens, cand_streets, rec_streets, rec_area='', cand_addr='', rec_addr=''):
+    """True when the two rows describe the same clinic, not merely the same doctor.
+
+    The registry lists one row per clinic, and one doctor can hold two clinics on different
+    streets; those are two entries in a directory, not a duplicate. So the addresses have to
+    agree before a name match counts. A card is held back when the two addresses share at least
+    half their words (same building, same street, same village) and the names overlap at all.
     """
     if not cand_tokens or not rec_tokens:
         return False
     shared = (set(cand_tokens) & set(rec_tokens)) - COMMON
     if not shared:
         return False
-    if len(shared) >= 3:
+    a, b = addr_tokens(cand_addr), addr_tokens(rec_addr)
+    if not a or not b:
+        return False
+    jac = len(a & b) / float(len(a | b))
+    if jac < 0.5:
+        return False
+    if len(shared) >= 1:
         return True
-    # one name is the other with extra trailing names: «محمود سامي فؤاد» vs «محمود سامي فؤاد داود مرسي»
     n = min(len(cand_tokens), len(rec_tokens), 3)
     if n >= 3 and cand_tokens[:n] == rec_tokens[:n]:
         return True
-    # the same doctor listed under another clinic address: same distinctive given name
-    # looser rules only inside the town itself: a Cairo clinic on a street called الجمهورية is
-    # not the same clinic as one in ديروط
-    if rec_area == TOWN:
-        if cand_tokens[0] == rec_tokens[0] and cand_tokens[0] not in COMMON:
-            return True
-        if cand_streets & rec_streets:
-            return True
-    if cand_tokens[-1] == rec_tokens[-1]:
-        if len(shared) >= 2:
-            return True
-        if cand_streets & rec_streets:
-            return True
-    if len(shared) >= 2 and cand_streets & rec_streets:
+    return cand_tokens[-1] == rec_tokens[-1]
+
+
+def same_doctor(cand_tokens, rec_tokens):
+    """True when the two names are the same person, whatever the address says.
+
+    Only ever asked about records inside Dairut markaz, and it wants two distinctive words in
+    common or one name standing as the opening of the other. A shared family name alone is not
+    enough: a Cairo clinic run by another family with the same name is not this doctor.
+    """
+    if not cand_tokens or not rec_tokens:
+        return False
+    shared = (set(cand_tokens) & set(rec_tokens)) - COMMON
+    if len(shared) >= 2:
         return True
-    return False
+    n = min(len(cand_tokens), len(rec_tokens), 3)
+    return n >= 3 and cand_tokens[:n] == rec_tokens[:n]
 
 
 def main():
@@ -112,10 +126,11 @@ def main():
 
     exact = {(norm(r.get('name_ar', '')), norm(r.get('addr_ar', ''))) for r in records}
 
+    dairut_areas = set(villages) | {TOWN}
     prepared = []
     for r in records:
         prepared.append((tokens(r.get('name_ar', '')), streets(r.get('addr_ar', '')),
-                         r.get('area_ar') or ''))
+                         r.get('area_ar') or '', r.get('addr_ar') or ''))
 
     seen, rows = set(), []
     for line in open(path, encoding='utf-8'):
@@ -126,7 +141,7 @@ def main():
         seen.add(key)
         rows.append(row)
 
-    clear, dupes = [], []
+    clear, dupes, second = [], [], []
     for row in rows:
         name = (row.get('name') or '').strip()
         addr = (row.get('address') or '').strip()
@@ -140,19 +155,29 @@ def main():
             dupes.append((name, addr, 'an identical name and address'))
             continue
         ct, cs = tokens(name), streets(addr)
-        clash = None
-        for rt, rs, area in prepared:
-            if similar(ct, rt, cs, rs, area):
+        clash = same_doc = None
+        for rt, rs, area, oaddr in prepared:
+            if similar(ct, rt, cs, rs, area, addr, oaddr):
                 clash = area
                 break
+            if same_doc is None and area in dairut_areas and same_doctor(ct, rt):
+                same_doc = (area, oaddr)
         if clash:
             dupes.append((name, addr, clash))
+        elif same_doc:
+            # a second clinic for a doctor who is already listed somewhere else: a directory can
+            # hold both, but that is the owner's call, not the importer's
+            second.append((name, addr, same_doc[0], same_doc[1]))
         else:
             clear.append(row)
-            prepared.append((ct, cs, TOWN))
+            prepared.append((ct, cs, TOWN, addr))
 
-    print('clear additions: %d | possible duplicates of an existing record: %d'
-          % (len(clear), len(dupes)))
+    print('clear additions: %d | same doctor, another address: %d | possible duplicates: %d'
+          % (len(clear), len(second), len(dupes)))
+    if second:
+        print('--- same doctor already listed at another address (held for the owner):')
+        for n, a, area, oaddr in second:
+            print('  ~', n, '|', a[:45], '| already at', oaddr[:45], 'in', area)
     for row in clear:
         print('  +', row.get('type'), '|', row.get('name'), '|', (row.get('address') or '')[:55])
     print('--- held back as likely already listed:')
