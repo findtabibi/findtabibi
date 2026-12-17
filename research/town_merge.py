@@ -76,6 +76,10 @@ def similar(cand_tokens, rec_tokens, cand_streets, rec_streets, rec_area=''):
         return False
     if len(shared) >= 3:
         return True
+    # one name is the other with extra trailing names: «محمود سامي فؤاد» vs «محمود سامي فؤاد داود مرسي»
+    n = min(len(cand_tokens), len(rec_tokens), 3)
+    if n >= 3 and cand_tokens[:n] == rec_tokens[:n]:
+        return True
     # the same doctor listed under another clinic address: same distinctive given name
     # looser rules only inside the town itself: a Cairo clinic on a street called الجمهورية is
     # not the same clinic as one in ديروط
