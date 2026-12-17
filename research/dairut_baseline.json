@@ -198,9 +198,9 @@
   },
   {
    "village": "صنبو",
-   "records": 19,
+   "records": 20,
    "hospitals": 0,
-   "doctor": 17,
+   "doctor": 18,
    "phone": 2,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 63,
+  "clinics": 64,
   "hospitals": 1,
-  "with_doctor": 53,
+  "with_doctor": 54,
   "with_phone": 7,
   "with_fee": 0
  },
