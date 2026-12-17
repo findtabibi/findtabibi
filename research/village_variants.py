@@ -112,12 +112,15 @@ def main():
             time.sleep(0.8 + attempt)
         if rows is None:
             continue
-        wanted = {fold(var), fold(village)}
+        _ = var
         for row in rows:
             name = (row.get('NAME') or '').strip()
             addr = (row.get('CLINIC_DETAILS') or '').strip()
-            blob = fold(name + ' ' + addr)
-            if not any(w and w in blob for w in wanted):
+            # Accept only when the address itself names the village and places it in Dairut.
+            # A name match alone is worthless here: «الرياض» is also a street in Assiut city
+            # and a common family name, so a looser rule filled the file with the wrong town.
+            faddr = fold(addr)
+            if fold(village) not in faddr or 'ديروط' not in faddr:
                 continue
             k = (name, addr)
             if k in seen:
