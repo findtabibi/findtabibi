@@ -1,2 +1,4 @@
 {"ts": "2026-12-17T03:54:43", "tag": "start", "prefixes_done": 1350, "store": 10633, "town": 110, "assiut": 1100}
 {"ts": "2026-12-17T03:56:33", "tag": "after1", "prefixes_done": 1361, "store": 10633, "town": 110, "assiut": 1100}
+{"ts": "2026-12-17T04:10:37", "tag": "after-chunk", "prefixes_done": 1509, "store": 10634, "town": 111, "assiut": 1101}
+{"ts": "2026-12-17T04:19:50", "tag": "run-end", "prefixes_done": 1594, "store": 10634, "town": 111, "assiut": 1101}
