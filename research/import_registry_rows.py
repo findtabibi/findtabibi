@@ -40,7 +40,9 @@ def main():
     from doctor_name import derive_doctor
 
     with open(os.path.join(HERE, 'dairut_villages.json'), encoding='utf-8') as fh:
-        villages = json.load(fh)['villages']
+        vdata = json.load(fh)
+    villages = vdata['villages']
+    aliases = vdata.get('aliases') or {}
     with open(STORE, encoding='utf-8') as fh:
         store = json.load(fh)
     records = store['records']
@@ -56,6 +58,9 @@ def main():
         if not name:
             continue
         village = next((v for v in villages if mentions(addr, v)), None)
+        if not village:
+            # everyday short forms, each with its source in dairut_villages.json
+            village = next((canon for short, canon in aliases.items() if mentions(addr, short)), None)
         if not village:
             skipped_no_village += 1
             continue
