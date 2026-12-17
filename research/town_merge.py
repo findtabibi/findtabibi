@@ -106,6 +106,8 @@ def main():
     store = json.load(open(STORE, encoding='utf-8'))
     records = store['records']
 
+    exact = {(norm(r.get('name_ar', '')), norm(r.get('addr_ar', ''))) for r in records}
+
     prepared = []
     for r in records:
         prepared.append((tokens(r.get('name_ar', '')), streets(r.get('addr_ar', '')),
@@ -129,6 +131,9 @@ def main():
         if next((v for v in villages if mentions(addr, v)), None):
             continue                                  # village rows belong to the other importer
         if not re.search(r'(^|[^\u0621-\u064A])ديروط([^\u0621-\u064A]|$)', addr + ' ' + name):
+            continue
+        if (norm(name), norm(addr)) in exact:
+            dupes.append((name, addr, 'an identical name and address'))
             continue
         ct, cs = tokens(name), streets(addr)
         clash = None
