@@ -150,9 +150,9 @@
   },
   {
    "village": "دشلوط",
-   "records": 6,
+   "records": 7,
    "hospitals": 0,
-   "doctor": 5,
+   "doctor": 6,
    "phone": 0,
    "fee": 0
   },
@@ -198,9 +198,9 @@
   },
   {
    "village": "صنبو",
-   "records": 9,
+   "records": 12,
    "hospitals": 0,
-   "doctor": 7,
+   "doctor": 10,
    "phone": 2,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 36,
+  "clinics": 40,
   "hospitals": 1,
-  "with_doctor": 27,
+  "with_doctor": 31,
   "with_phone": 7,
   "with_fee": 0
  },
