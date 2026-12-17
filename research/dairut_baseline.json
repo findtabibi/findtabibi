@@ -86,9 +86,9 @@
   },
   {
    "village": "المندرة بحري",
-   "records": 0,
+   "records": 1,
    "hospitals": 0,
-   "doctor": 0,
+   "doctor": 1,
    "phone": 0,
    "fee": 0
   },
@@ -158,9 +158,9 @@
   },
   {
    "village": "ديروط الشريف",
-   "records": 13,
+   "records": 14,
    "hospitals": 0,
-   "doctor": 12,
+   "doctor": 13,
    "phone": 5,
    "fee": 0
   },
@@ -350,9 +350,9 @@
   }
  ],
  "totals": {
-  "clinics": 43,
+  "clinics": 45,
   "hospitals": 1,
-  "with_doctor": 34,
+  "with_doctor": 36,
   "with_phone": 7,
   "with_fee": 0
  },
@@ -366,7 +366,6 @@
   "المحمودية",
   "المطاوعة",
   "المناشي",
-  "المندرة بحري",
   "النهاية",
   "بانوب ظهر الجمل",
   "باويط",
