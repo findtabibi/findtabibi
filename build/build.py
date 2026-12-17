@@ -348,7 +348,9 @@ def main():
         area = (r.get('area_ar') or UNSPECIFIED).strip()
         area_known = area not in (UNSPECIFIED, '', 'غير محدد')
         spec_key = r.get('spec') or 'unknown'
-        spec_ar = specs.get(spec_key, ('',))[0]
+        # a record can carry the specialty exactly as its source published it, while spec stays
+        # the taxonomy key that groups and filters it (the owner's «طب نفسي وتربية الأبناء»)
+        spec_ar = (r.get('spec_label') or '').strip() or specs.get(spec_key, ('',))[0]
         if 'غير مذكور' in spec_ar or spec_ar in ('غير محدد', 'غير معروف'):
             spec_ar = ''          # never print an invented specialty into a title
         is_hosp = spec_key == 'hospital'
