@@ -513,6 +513,17 @@ def main():
             os.makedirs(OUT, exist_ok=True)
             shutil.copy(src, dst)
 
+    # a page the build no longer writes must not survive: a merged area or a removed record
+    # would keep serving an old page with old data next to the fresh ones
+    keep_areas = {'%s-%s.html' % (gov, stem) for gov, area, n, stem, _ in area_rows}
+    for name in os.listdir(os.path.join(OUT, 'areas')):
+        if name.endswith('.html') and name not in keep_areas:
+            os.remove(os.path.join(OUT, 'areas', name))
+    keep_clinics = {'%s.html' % r['id'] for r in records}
+    for name in os.listdir(os.path.join(OUT, 'c')):
+        if name.endswith('.html') and name not in keep_clinics:
+            os.remove(os.path.join(OUT, 'c', name))
+
     print('built %d records, %d governorates, %d area pages into %s'
           % (len(records), len(govs), len(area_rows), OUT))
 

@@ -52,6 +52,7 @@ select{appearance:none;width:100%;height:44px;background:var(--card) url("data:i
 body[dir=ltr] select{background-position:right 12px center;padding:0 32px 0 14px}
 select option{background:var(--card);color:var(--ink)}
 select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,204,61,.14)}
+.unkdiv{grid-column:1/-1;margin:18px 0 4px;padding:10px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink-2);font-size:13px;line-height:1.7}
 .sortbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;height:44px;padding:0 12px;font-size:13.5px;font-family:inherit;color:var(--ink-2);cursor:pointer;transition:.15s}
 .sortbtn:hover{border-color:#33456a}
 .sortbtn[aria-pressed=true]{background:rgba(255,204,61,.14);border-color:var(--gold);color:var(--gold);font-weight:700}
@@ -334,6 +335,7 @@ const DATA = {{DATA}};
       publishedNote:"بيانات من مصدر منشور، مش من سجل النقابة، ومحتاجة تأكيد",
       allClinics:"كل العيادات في النطاق", knownNote:"منها {{k}} عيادة بتخصص مذكور في السجل، والباقي تخصصه غير مذكور.",
       nearest:"الأقرب الأول", count:"عيادة في الدليل", countOne:"عيادة في الدليل", countHosp:"مستشفى", countHospOne:"مستشفى",
+      unkH:"سجل في المنطقة دي تخصصه مش مذكور في المصدر — ظاهرين تحت عشان يفضلوا موجودين",
       countOf:"من إجمالي {{total}} في الدليل",
       verified:"مأخوذ من السجل المنشور", on:"بتاريخ", source:"المصدر",
       directions:"الاتجاهات على الخريطة", call:"اتصال", page:"صفحة العيادة الرسمية", location:"الموقع",
@@ -402,6 +404,7 @@ const DATA = {{DATA}};
       publishedNote:"Published-source data, not the syndicate registry; unconfirmed",
       allClinics:"All clinics in scope", knownNote:"{{k}} of them have a specialty stated in the registry; the rest do not.",
       nearest:"Nearest first", count:"clinics in the directory", countOne:"clinic in the directory", countHosp:"hospitals", countHospOne:"hospital",
+      unkH:"records here have no published specialty — shown below so they stay findable",
       countOf:"of {{total}} in the directory",
       verified:"From the published registry", on:"dated", source:"Source",
       directions:"Directions", call:"Call", page:"Clinic's official page", location:"Location",
@@ -768,7 +771,16 @@ const DATA = {{DATA}};
     $("count").innerHTML = `<b>${rows.length}</b> ${esc(_label)}` +
       (!_isHosp && rows.length < _clinicPool ? ` — ${esc(t.countOf.replace("{{total}}", _clinicPool))}` : "");
     const slice = rows.slice(0, state.shown);
-    $("grid").innerHTML = slice.map(card).join("") + (rows.length > state.shown
+    // a specialty filter must not hide a clinic whose specialty the source never published:
+    // those come after a labelled divider, so they are findable but never look like a match
+    const unk = (state.cat !== "all" && state.cat !== "hospital") ? DATA.records.filter(r =>
+      inGov(r) && (state.area==="all" || (r.gov+"|"+r.area_ar)===state.area) &&
+      (r.spec||"unknown")==="unknown" && matches(r, state.q) && (!state.only || r.id===state.only)
+    ) : [];
+    const unkBlock = unk.length
+      ? `<div class="unkdiv">${esc(unk.length + " " + t.unkH)}</div>` + unk.slice(0, state.shown).map(card).join("")
+      : "";
+    $("grid").innerHTML = slice.map(card).join("") + unkBlock + (rows.length > state.shown
       ? `<button type="button" class="btn more" id="moreBtn">${esc(t.more)} (${rows.length - state.shown})</button>` : "");
     const mb = document.getElementById("moreBtn");
     if(mb) mb.addEventListener("click", ()=>{ state.shown += 24; render(); });
