@@ -1,0 +1,72 @@
+[
+ {
+  "gov": "cairo",
+  "variant": "المعادى",
+  "canonical": "المعادي"
+ },
+ {
+  "gov": "giza",
+  "variant": "الدقى",
+  "canonical": "الدقي"
+ },
+ {
+  "gov": "redsea",
+  "variant": "الغردقه",
+  "canonical": "الغردقة"
+ },
+ {
+  "gov": "beheira",
+  "variant": "كوم حماده",
+  "canonical": "كوم حمادة"
+ },
+ {
+  "gov": "gharbia",
+  "variant": "المحلة الكبري",
+  "canonical": "المحلة الكبرى"
+ },
+ {
+  "gov": "gharbia",
+  "variant": "المحله الكبرى",
+  "canonical": "المحلة الكبرى"
+ },
+ {
+  "gov": "gharbia",
+  "variant": "المحله الكبري",
+  "canonical": "المحلة الكبرى"
+ },
+ {
+  "gov": "gharbia",
+  "variant": "السنطه",
+  "canonical": "السنطة"
+ },
+ {
+  "gov": "gharbia",
+  "variant": "زفتى",
+  "canonical": "زفتي"
+ },
+ {
+  "gov": "assiut",
+  "variant": "أسيوط",
+  "canonical": "اسيوط"
+ },
+ {
+  "gov": "assiut",
+  "variant": "أبو تيج",
+  "canonical": "ابو تيج"
+ },
+ {
+  "gov": "assiut",
+  "variant": "ابنوب",
+  "canonical": "أبنوب"
+ },
+ {
+  "gov": "benisuef",
+  "variant": "بنى سويف",
+  "canonical": "بني سويف"
+ },
+ {
+  "gov": "luxor",
+  "variant": "محافظة الأقصر",
+  "canonical": "محافظة الاقصر"
+ }
+]

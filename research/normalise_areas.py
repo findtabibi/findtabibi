@@ -104,6 +104,13 @@ def main():
             derived[(r['gov'], best)] += 1
             break
 
+    merges = []
+    for gov, best, counts in merged:
+        for variant in counts:
+            if variant != best:
+                merges.append({'gov': gov, 'variant': variant, 'canonical': best})
+    json.dump(merges, open(os.path.join(HERE, 'area_merges.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
     print('area spellings merged: %d groups, %d records re-spelled' % (len(merged), changed_spelling))
     for gov, best, counts in sorted(merged, key=lambda x: -sum(x[2].values())):
         print('   %-12s -> %s  %s' % (gov, best, counts))

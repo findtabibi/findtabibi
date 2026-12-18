@@ -513,9 +513,28 @@ def main():
             os.makedirs(OUT, exist_ok=True)
             shutil.copy(src, dst)
 
+    # an old spelling of a merged area keeps its URL, as a redirect to the merged page, so a
+    # link someone already has does not dead-end
+    merges_path = os.path.join(HERE, '..', 'research', 'area_merges.json')
+    stubs = set()
+    if os.path.exists(merges_path):
+        for m in json.load(open(merges_path, encoding='utf-8')):
+            old_name = '%s-%s.html' % (m['gov'], slug(m['variant']))
+            new_name = '%s-%s.html' % (m['gov'], slug(m['canonical']))
+            if old_name == new_name:
+                continue
+            write('areas/%s' % old_name,
+                  '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                  '<title>%s</title><link rel="canonical" href="%s">'
+                  '<meta http-equiv="refresh" content="0; url=%s">'
+                  '<meta name="robots" content="noindex"></head><body>'
+                  '<p><a href="%s">%s</a></p></body></html>'
+                  % (esc(m['variant']), new_name, new_name, new_name, esc(m['canonical'])))
+            stubs.add(old_name)
+
     # a page the build no longer writes must not survive: a merged area or a removed record
     # would keep serving an old page with old data next to the fresh ones
-    keep_areas = {'%s-%s.html' % (gov, stem) for gov, area, n, stem, _ in area_rows}
+    keep_areas = {'%s-%s.html' % (gov, stem) for gov, area, n, stem, _ in area_rows} | stubs
     for name in os.listdir(os.path.join(OUT, 'areas')):
         if name.endswith('.html') and name not in keep_areas:
             os.remove(os.path.join(OUT, 'areas', name))
